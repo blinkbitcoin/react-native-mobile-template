@@ -43,8 +43,8 @@ to hide one finding: that hides the next one too.
 ### Advisories currently accepted
 
 These osv-scanner advisories are suppressed in `osv-scanner.toml` today, each
-with no clean upgrade available. The two `image-size` ids beside them are
-explained with `auditConfig.ignoreGhsas` in `pnpm-workspace.yaml`.
+with no clean upgrade available. The ones `auditConfig.ignoreGhsas` in
+`pnpm-workspace.yaml` also lists carry the same reasons there.
 
 - **`uuid@7.0.3`** (GHSA-w5hq-g745-h8pq, CVSS 7.5 high) - pulled in through
   `expo` > `@expo/config-plugins` > `xcode@3.0.1`, which hard-pins the dead
@@ -56,30 +56,16 @@ explained with `auditConfig.ignoreGhsas` in `pnpm-workspace.yaml`.
   the entry above, this one **is** reachable at runtime through
   `query-string.parse()` on an incoming deep link - a denial-of-service
   surface the owner has knowingly accepted, not one ruled out as unreachable.
-- **`node-forge@1.4.0`** (GHSA-86w9-cpqp-85rv, high) - pulled in through
-  `expo` > `@expo/cli`, directly and through
-  `@expo/code-signing-certificates`. No fixed release exists. Unreachable:
-  only the Expo CLI loads it, on a developer machine or CI runner, and it
-  verifies only signatures it made itself or certificates the developer
-  configured; the shipped app checks update signatures in native code.
-- **`braces@3.0.3`** (GHSA-vfj7-8cjw-p6xm, CVSS 7.5 high) - pulled in through
-  `micromatch@4.0.8`, whose dependents are Metro's file map, Jest, GraphQL
-  codegen, the Lingui CLI and `fast-glob`. No fixed release exists. Unreachable
-  from the app: a deeply nested brace pattern only makes a build, test or
-  codegen process exit, on a developer machine or CI runner, over patterns from
-  the repository's own configuration.
-- **`@graphql-tools/utils@11.2.2`** (GHSA-7mx3-vvmw-hjmv, high) - declared as
+- **`@graphql-tools/utils@11.2.2`** (GHSA-7mx3-vvmw-hjmv and GHSA-c4qx-w738-7hr3,
+  both high) - declared as
   `^11` by `graphql-yoga` (the mock API), the GraphQL codegen packages and
   `@graphql-tools/url-loader`'s `delegate` and `wrap`, all devDependencies.
   The 11.x line has no fixed release; the 12.x copies are on the fixed 12.0.3.
   Unreachable: the only `mergeDeep` caller is `@graphql-tools/delegate`, under
   `url-loader`, which codegen never uses (its schema is a local file), and the
-  mock API stitches nothing.
-- **`sprintf-js@1.0.3`** (GHSA-hp3w-g68c-fv3c, CVSS 5.3 medium) - pulled in
-  through Jest coverage's `@istanbuljs/load-nyc-config` > `js-yaml@3` >
-  `argparse@1`. No fixed release exists. Unreachable: only js-yaml's own
-  command-line binary loads `argparse`, nothing here runs it, and `argparse`
-  formats only its own templates.
+  mock API stitches nothing. The only `mergeIncrementalResult` caller is
+  `@graphql-tools/executor-http`, under the same `url-loader`, and the mock API
+  never sends incremental (`@defer`/`@stream`) results.
 
 ### Accepted findings in the other scanners
 
