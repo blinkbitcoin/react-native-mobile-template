@@ -81,13 +81,6 @@ trustPolicyExclude:
   # 0.7.29/0.8.0/1.0.0, which are unpublished entirely - `pnpm audit` finds
   # nothing against 1.0.41.
   - 'ua-parser-js@1.0.41'
-  # SDK 57 backports published after the SDK 58 line gained provenance
-  # (expo-build-properties@58.0.9, @expo/schema-utils@58.0.1, 2026-09-29), so
-  # the cross-major date comparison reads them as a trust downgrade. Neither
-  # 57.x release has provenance; they are Expo's own, pulled in by
-  # expo-build-properties, which the platform versions preset requires.
-  - 'expo-build-properties@57.0.24'
-  - '@expo/schema-utils@57.0.3'
 onlyBuiltDependencies:
   - '@biomejs/biome'
   - esbuild
@@ -102,15 +95,6 @@ allowBuilds:
   # run msw/node), but strictDepBuilds requires an explicit decision.
   msw: true
   unrs-resolver: true
-# image-size <=2.0.2 hangs on a zero-length ICNS entry or JXL/HEIF box
-# (GHSA-w3rx-r6r6-pgpr, GHSA-5p2g-fcmc-qvqq); 2.0.3 fixed both. metro, its only
-# dependent, still declares ^1.0.2, so this forces the major. metro's one call,
-# `(0, interop(require('image-size')).default)(buffer)` in src/Assets.js, works
-# against 2.x: its CommonJS build sets __esModule and a callable default, and
-# every file in assets/ measures the same under both. Delete this once metro's
-# own range reaches a fixed image-size.
-overrides:
-  image-size: ^2.0.4
 auditConfig:
   # One reasoned entry per advisory - id, the path that pulls it in, why it is
   # unreachable from this app, and what should make us look again. An id with

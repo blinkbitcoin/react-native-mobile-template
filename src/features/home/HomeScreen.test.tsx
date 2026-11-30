@@ -22,8 +22,7 @@ test('home shows the hello greeting from the (mock) API', async () => {
 test('tapping the details button routes to the details screen', async () => {
   // The pathname getters hang off the object `renderRouter` returns (which is
   // also the awaitable render result), not off `screen`.
-  const router = renderRouter(routes, { initialUrl: '/', wrapper: Providers });
-  await router;
+  const router = await renderRouter(routes, { initialUrl: '/', wrapper: Providers });
 
   await act(async () => {
     fireEvent.press(screen.getByTestId('home-open-details'));

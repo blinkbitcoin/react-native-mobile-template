@@ -8,7 +8,7 @@ import { Button } from './Button';
 // handlers rather than an `onPressIn` prop, so `fireEvent(el, 'pressIn')` never
 // reaches it. Granting the responder is the event that actually flips the flag.
 //
-// Shaped against react-native 0.86.3, whose Pressability grant path reads
+// Shaped against react-native 0.88.1, whose Pressability grant path reads
 // `persist()`, `currentTarget` and `nativeEvent`. An upgrade that reshapes that
 // payload fails this test loudly rather than passing silently: compare with
 // `Libraries/Pressability/Pressability.js` and extend the stub.
@@ -35,7 +35,7 @@ const responderEvent = {
 };
 
 const opacityOf = (testID: string) =>
-  StyleSheet.flatten(screen.getByTestId(testID).props.style as StyleProp<ViewStyle>).opacity;
+  StyleSheet.flatten(screen.getByTestId(testID).props.style as StyleProp<ViewStyle>)?.opacity;
 
 test('reports presses to onPress', async () => {
   const onPress = jest.fn();

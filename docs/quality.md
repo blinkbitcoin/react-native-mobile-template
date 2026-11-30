@@ -351,6 +351,8 @@ the ports unset and fails on an "Error loading" line.
 version in step with the SDK; pnpm hoists it for Babel (see
 [below](#publichoistpattern-and-babel-preset-expo)). Listing it in
 `package.json` would pin a second copy that the SDK no longer moves.
+`babel-jest` is there for the same reason: the shared Jest preset names it as a
+transform, and Jest resolves it from its own dependencies.
 
 ## Worktrees inside the checkout are not this checkout
 

@@ -46,16 +46,6 @@ These osv-scanner advisories are suppressed in `osv-scanner.toml` today, each
 with no clean upgrade available. The ones `auditConfig.ignoreGhsas` in
 `pnpm-workspace.yaml` also lists carry the same reasons there.
 
-- **`uuid@7.0.3`** (GHSA-w5hq-g745-h8pq, CVSS 7.5 high) - pulled in through
-  `expo` > `@expo/config-plugins` > `xcode@3.0.1`, which hard-pins the dead
-  7.x line. Unreachable: the only call is `uuid.v4()` during `expo prebuild`,
-  never in the shipped app, and `v4()` is not even an affected function.
-- **`decode-uri-component@0.2.2`** (GHSA-vcc3-ghjq-m6fr, CVSS 6.6 medium) -
-  pulled in through `expo-router` > `query-string@7.1.3`, which cannot take
-  the ESM-only 0.5.0 fix without breaking its own `require()` call. Unlike
-  the entry above, this one **is** reachable at runtime through
-  `query-string.parse()` on an incoming deep link - a denial-of-service
-  surface the owner has knowingly accepted, not one ruled out as unreachable.
 - **`@graphql-tools/utils@11.2.2`** (GHSA-7mx3-vvmw-hjmv and GHSA-c4qx-w738-7hr3,
   both high) - declared as
   `^11` by `graphql-yoga` (the mock API), the GraphQL codegen packages and

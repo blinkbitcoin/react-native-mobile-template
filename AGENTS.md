@@ -1,6 +1,6 @@
 # Agent guide
 
-Expo SDK 57 store-app template (React Native 0.86, expo-router, Apollo, Lingui,
+Expo SDK 58 store-app template (React Native 0.88, expo-router, Apollo, Lingui,
 TypeScript). Continuous Native Generation: `ios/` and `android/` are build
 output, never source. CI lives in a reusable-workflow repo
 (`blinkbitcoin/shared-workflows`); this repo only pins and calls it.
