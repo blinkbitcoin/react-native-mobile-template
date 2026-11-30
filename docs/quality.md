@@ -8,7 +8,7 @@ just the one that failed.
 
 | Tool | Owns | Config |
 | --- | --- | --- |
-| Biome | Formatting, import sorting, generic lint, the react and test rule domains, `noConsole`, restricted imports | `biome.json` |
+| Biome | Formatting, import sorting, generic lint, the react, reactNative, test and playwright<br>rule domains, `noConsole`, restricted imports | `biome.json` |
 | ESLint | React and Expo semantic rules only: `react-hooks` including the React Compiler rules, and the Expo env-var rules | `eslint.config.mjs` |
 | TypeScript | Types | `tsconfig.json` |
 | knip | Unused files, exports and dependencies | `knip.json` |
@@ -77,6 +77,18 @@ Two deliberate non-overlaps:
   is no real overlap.
 
 Add a rule to one side only, and record which side in the config comment.
+
+These settings in this app's `biome.json` follow from what Biome assumes:
+
+- `correctness/noReactNativeRawText` lists `AppText` and Lingui's `Trans` in
+  `skip`. Both render a `Text`, so text inside them is not raw. A new component
+  that wraps `Text` goes on that list.
+- The playwright domain is off under `scripts/`. Biome turns it on because
+  `@playwright/test` is a dependency, but only `e2e/web/` uses Playwright; the
+  scripts' tests are `node:test`, where an `async` describe callback is valid.
+- The Markdown and YAML formatters are off. Biome 2.6 added both; the Markdown
+  one rewrites `*` to `_` inside a skill's frontmatter (`allowed-tools`), and
+  neither format had a formatter before, so Biome formats what it did on 2.5.
 
 ## Every gate in `make check`
 
@@ -361,10 +373,15 @@ loads `playwright.config.ts` to find the specs under `e2e/web/`, and that
 config throws when `WEB_PREVIEW_PORT` is unset — deliberately, so a real run
 never guesses a port. knip only logs "Error loading playwright.config.ts" and
 still exits 0, with the specs no longer entries and `e2e/web/` unanalysed.
-`e2e/**/*.ts` is in knip's `project`, so an unused export there is reported,
-and `eval` is in `ignoreBinaries` because knip does not know the shell
-builtin. `scripts/check-unused-web.test.mjs` runs `pnpm check:unused` with
+`e2e/**/*.ts` is in knip's `project`, so an unused export there is reported.
+`scripts/check-unused-web.test.mjs` runs `pnpm check:unused` with
 the ports unset and fails on an "Error loading" line.
+
+`babel-preset-expo` is in `ignoreDependencies`. `babel.config.js` and
+`jest.config.ts` name it, but it is a dependency of `expo`, which keeps its
+version in step with the SDK; pnpm hoists it for Babel (see
+[below](#publichoistpattern-and-babel-preset-expo)). Listing it in
+`package.json` would pin a second copy that the SDK no longer moves.
 
 ## Worktrees inside the checkout are not this checkout
 

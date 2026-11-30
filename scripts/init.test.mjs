@@ -961,7 +961,7 @@ describe('init --yes --no-web', async () => {
     );
   });
 
-  test('runs knip without the ports, the eval allowance or the e2e/ glob', () => {
+  test('runs knip without the ports or the e2e/ glob', () => {
     // The ports were for playwright.config.ts, which is gone.
     const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
     assert.equal(pkg.scripts['check:unused'], 'knip');

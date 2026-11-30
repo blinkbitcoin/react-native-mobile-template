@@ -7,6 +7,7 @@
 // the permissions, the secrets and the inputs it passes, so this file holds
 // those, plus the release chain around them (cd-release.yml, the retry
 // listener, the beta gate and the push filter).
+// biome-ignore-all lint/suspicious/noTemplateCurlyInString: these tests assert literal GitHub Actions ${{ }} expressions in the workflow files
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';

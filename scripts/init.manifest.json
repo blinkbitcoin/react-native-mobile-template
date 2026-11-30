@@ -189,12 +189,30 @@
         "optional": true,
         "replace": [
           ["| `docs` | `e2e` | `web` | |", "| `docs` | `e2e` | | |"],
-          ["| `knip`, with the ports exported |", "| `knip` |"]
+          ["| `knip`, with the ports exported |", "| `knip` |"],
+          [
+            "reactNative, test and playwright<br>rule domains",
+            "reactNative and test<br>rule domains"
+          ],
+          [
+            "- The playwright domain is off under `scripts/`. Biome turns it on because\n  `@playwright/test` is a dependency, but only `e2e/web/` uses Playwright; the\n  scripts' tests are `node:test`, where an `async` describe callback is valid.\n",
+            ""
+          ]
         ],
         "paragraphs": ["^The script exports the ports before it calls knip:\n"]
       },
       {
-        "$comment": "check:unused exports the ports only because knip loads playwright.config.ts, which this run deletes; with it go the eval allowance and the e2e/ project glob. Both knip.json anchors occur in the source and in the rewritten JSON, and the closing format pass tidies the gap.",
+        "$comment": "Without @playwright/test, Biome no longer turns the playwright domain on, so the override that turns it off under scripts/ goes too.",
+        "path": "biome.json",
+        "replace": [
+          [
+            "    {\n      \"includes\": [\"scripts/**\"],\n      \"linter\": { \"domains\": { \"playwright\": \"none\" } }\n    },\n",
+            ""
+          ]
+        ]
+      },
+      {
+        "$comment": "check:unused exports the ports only because knip loads playwright.config.ts, which this run deletes; with it goes the e2e/ project glob. The knip.json anchor occurs in the source and in the rewritten JSON, and the closing format pass tidies the gap.",
         "path": "package.json",
         "replace": [
           [
@@ -205,7 +223,7 @@
       },
       {
         "path": "knip.json",
-        "replace": [["\"eval\",", ""], ["\"e2e/**/*.ts\",", ""]]
+        "replace": [["\"e2e/**/*.ts\",", ""]]
       },
       {
         "$comment": "Two web residues in .github/: an ignore rule for a dependency this run just deleted, and a Platform option for a target the app no longer has.",
