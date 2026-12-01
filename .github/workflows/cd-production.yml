@@ -26,7 +26,7 @@ on:
         description: Play staged-rollout percentage (rollout/resume; release uses it as the initial fraction)
         type: string
         required: false
-        default: "10"
+        default: '10'
       ios_phased_release:
         description: Use App Store phased release for action=release
         type: boolean

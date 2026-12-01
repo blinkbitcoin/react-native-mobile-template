@@ -22,15 +22,15 @@ make init
 
 It asks for seven things and validates each one:
 
-| Answer | Example | Rules |
-| --- | --- | --- |
-| App display name | `Acme Wallet` | 2-60 characters, one line |
-| Slug | `acme-wallet` | `^[a-z][a-z0-9-]{1,49}$` — the npm/Expo name |
-| iOS bundle identifier | `com.acme.wallet` | reverse-DNS, 2+ segments |
-| Android package | `com.acme.wallet` | lowercase reverse-DNS, 2+ segments |
-| Deep-link scheme | `acme` | `^[a-z][a-z0-9]{1,20}$` — replaces `rnmt://` |
-| GitHub owner | `acme` | the org or user that owns the repo |
-| Keep the web target? | `n` | see [what `--no-web` removes](#what---no-web-removes) |
+| Answer                | Example           | Rules                                                 |
+| --------------------- | ----------------- | ----------------------------------------------------- |
+| App display name      | `Acme Wallet`     | 2-60 characters, one line                             |
+| Slug                  | `acme-wallet`     | `^[a-z][a-z0-9-]{1,49}$` — the npm/Expo name          |
+| iOS bundle identifier | `com.acme.wallet` | reverse-DNS, 2+ segments                              |
+| Android package       | `com.acme.wallet` | lowercase reverse-DNS, 2+ segments                    |
+| Deep-link scheme      | `acme`            | `^[a-z][a-z0-9]{1,20}$` — replaces `rnmt://`          |
+| GitHub owner          | `acme`            | the org or user that owns the repo                    |
+| Keep the web target?  | `n`               | see [what `--no-web` removes](#what---no-web-removes) |
 
 Non-interactive (CI, or a scripted scratch copy). `--yes` requires an explicit
 `--web` or `--no-web`: there is no safe default for "should this app have a web
@@ -88,7 +88,7 @@ document and no message id), Biome's formatter (invoked directly, not through
 likely one — the run stops and prints what state the tree is in and what to
 type next. `scripts/init.mjs` is still there at that point and nothing has been
 committed, so `git checkout . && node scripts/init.mjs` starts over cleanly.
-That ordering is deliberate: the initialiser used to delete itself *before*
+That ordering is deliberate: the initialiser used to delete itself _before_
 these steps, which left a first adopter renamed, with nothing installed,
 nothing committed, and the one command that would redo the work already gone.
 

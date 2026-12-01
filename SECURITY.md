@@ -7,8 +7,8 @@ problem in a pull request.
 
 - Preferred: GitHub → **Security** → **Report a vulnerability** (private
   security advisory) on this repository.
-- Email: `security@blink.sv` *(placeholder — replace with the real address for
-  your fork before publishing this repository)*.
+- Email: `security@blink.sv` _(placeholder — replace with the real address for
+  your fork before publishing this repository)_.
 
 Include the affected version or commit, the platform (iOS/Android/web), and the
 smallest set of steps that reproduces the issue. Expect an acknowledgement
@@ -28,7 +28,7 @@ OTA update.
 - **Nothing secret goes in the repository.** Signing material (`*.jks`,
   `*.keystore`, `*.p8`, `*.p12`, `*.key`, `*.mobileprovision`, `*.pem`),
   service-account JSON and `fastlane/.env*` are gitignored. The one committed
-  `.pem` is the public expo-updates code-signing *certificate* (`certs/`), which
+  `.pem` is the public expo-updates code-signing _certificate_ (`certs/`), which
   is public by design.
 - **Nothing secret reaches the app bundle.** Only `EXPO_PUBLIC_*` variables are
   readable at runtime, they are parsed by `src/config/env`, and everything in

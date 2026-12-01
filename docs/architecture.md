@@ -7,25 +7,25 @@ below follows from that.
 
 ## Folder map
 
-| Path | Holds | Notes |
-| --- | --- | --- |
-| `src/app/` | Expo Router routes | File-based routing. Routes only compose screens (see below) |
-| `src/features/` | Screen-level feature code | `HomeScreen`, `DetailsScreen`, `SettingsScreen`, the dev menu, the native demo card |
-| `src/components/` | Shared presentational components | `AppText`, `Button`, `Card`, `Screen`, `TabIcon`, `NavigationTheme`, `ErrorFallback`, `Providers` |
-| `src/graphql/` | Apollo client, cache, links, generated documents | `generated/` is written by `make gen-graphql` and is never edited by hand |
-| `src/services/` | Cross-feature runtime services | `auth.ts`, `updates.ts` |
-| `src/lib/` | Thin wrappers over platform APIs | `logger`, `secure-store`, `storage`, `errors`, `crash-reporting`, `native-intent` |
-| `src/config/` | Build and runtime configuration | `env.ts` (zod-validated), `constants.ts` (build metadata) |
-| `src/theme/` | Tokens, `ThemeProvider`, `createStyles` | Plain `StyleSheet`, no styling framework |
-| `src/i18n/` | Lingui setup and compiled catalogs | `locales/**/messages.ts` is generated |
-| `src/test/` | Jest harness | `render.tsx`, `setup.ts`, `env.ts`, module mocks |
-| `modules/` | Local Expo modules | `hello-native` proves the JS to Swift/Kotlin path |
-| `plugins/` | Config plugins | Build stamp, Android release signing, Android release ABIs |
-| `mocks/` | The mock GraphQL API | One executable schema served by graphql-yoga and by MSW |
-| `scripts/` | Checks, doctor, e2e runners, release tooling | Called by the Makefile and by CI |
-| `fastlane/` | Store lanes and metadata | Exercised locally by `make check-release` |
-| `.maestro/` | E2E flows | Ordered explicitly in `.maestro/config.yaml` |
-| `e2e/web/` | Playwright web smoke | Web only |
+| Path              | Holds                                            | Notes                                                                                             |
+| ----------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `src/app/`        | Expo Router routes                               | File-based routing. Routes only compose screens (see below)                                       |
+| `src/features/`   | Screen-level feature code                        | `HomeScreen`, `DetailsScreen`, `SettingsScreen`, the dev menu, the native demo card               |
+| `src/components/` | Shared presentational components                 | `AppText`, `Button`, `Card`, `Screen`, `TabIcon`, `NavigationTheme`, `ErrorFallback`, `Providers` |
+| `src/graphql/`    | Apollo client, cache, links, generated documents | `generated/` is written by `make gen-graphql` and is never edited by hand                         |
+| `src/services/`   | Cross-feature runtime services                   | `auth.ts`, `updates.ts`                                                                           |
+| `src/lib/`        | Thin wrappers over platform APIs                 | `logger`, `secure-store`, `storage`, `errors`, `crash-reporting`, `native-intent`                 |
+| `src/config/`     | Build and runtime configuration                  | `env.ts` (zod-validated), `constants.ts` (build metadata)                                         |
+| `src/theme/`      | Tokens, `ThemeProvider`, `createStyles`          | Plain `StyleSheet`, no styling framework                                                          |
+| `src/i18n/`       | Lingui setup and compiled catalogs               | `locales/**/messages.ts` is generated                                                             |
+| `src/test/`       | Jest harness                                     | `render.tsx`, `setup.ts`, `env.ts`, module mocks                                                  |
+| `modules/`        | Local Expo modules                               | `hello-native` proves the JS to Swift/Kotlin path                                                 |
+| `plugins/`        | Config plugins                                   | Build stamp, Android release signing, Android release ABIs                                        |
+| `mocks/`          | The mock GraphQL API                             | One executable schema served by graphql-yoga and by MSW                                           |
+| `scripts/`        | Checks, doctor, e2e runners, release tooling     | Called by the Makefile and by CI                                                                  |
+| `fastlane/`       | Store lanes and metadata                         | Exercised locally by `make check-release`                                                         |
+| `.maestro/`       | E2E flows                                        | Ordered explicitly in `.maestro/config.yaml`                                                      |
+| `e2e/web/`        | Playwright web smoke                             | Web only                                                                                          |
 
 ## The routes-only rule
 
@@ -37,9 +37,9 @@ This is enforced, not advisory: `biome.json` has an override on `src/app/**`
 that turns those import paths into an error under
 `style/noRestrictedImports`. Two files are exempt from those patterns, by a second override:
 
-| Exempt file | Why |
-| --- | --- |
-| `src/app/_layout.tsx` | It mounts `Providers` and installs the global error handler |
+| Exempt file                  | Why                                                                        |
+| ---------------------------- | -------------------------------------------------------------------------- |
+| `src/app/_layout.tsx`        | It mounts `Providers` and installs the global error handler                |
 | `src/app/+native-intent.tsx` | It maps an incoming deep link through `@/lib/native-intent` before routing |
 
 Two more restricted imports apply everywhere in the app: `expo-secure-store`
@@ -79,23 +79,23 @@ Playwright suite runs against the yoga server itself, which
 
 Two separate channels, and mixing them is the classic mistake.
 
-| Channel | Read by | Reaches the JS bundle |
-| --- | --- | --- |
-| `EXPO_PUBLIC_*` | `src/config/env.ts` | Yes, inlined at build time, visible to users |
-| Everything else | `app.config.ts`, CI, fastlane | No |
+| Channel         | Read by                       | Reaches the JS bundle                        |
+| --------------- | ----------------------------- | -------------------------------------------- |
+| `EXPO_PUBLIC_*` | `src/config/env.ts`           | Yes, inlined at build time, visible to users |
+| Everything else | `app.config.ts`, CI, fastlane | No                                           |
 
 `app.config.ts` reads build-time variables and derives the native config:
 
-| Variable | Effect |
-| --- | --- |
-| `APP_VARIANT` | `production` or (default) `development`. Picks the app name and suffixes the bundle id and package with `.dev` |
-| `APP_VERSION` | `version`, and so `CFBundleShortVersionString` / `versionName`. Defaults to `0.0.0` |
-| `APP_BUILD_NUMBER` | iOS `buildNumber` and Android `versionCode`. Defaults to `1` |
-| `IOS_BUNDLE_ID`, `ANDROID_PACKAGE` | Identity. Both default to `sv.blink.reactnativemobiletemplate` |
-| `OTA_ENABLED` | `true` compiles the `updates` block in. Anything else compiles `updates: { enabled: false }` |
-| `EXPO_UPDATES_URL` | The update server origin, only used when OTA is on |
-| `GITHUB_SHA` | Feeds the build stamp (`<variant>-<sha7>-<date>`) |
-| `EXPO_PUBLIC_WEB_DOMAIN` | Adds the iOS associated domain and the Android app-link intent filter |
+| Variable                           | Effect                                                                                                         |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `APP_VARIANT`                      | `production` or (default) `development`. Picks the app name and suffixes the bundle id and package with `.dev` |
+| `APP_VERSION`                      | `version`, and so `CFBundleShortVersionString` / `versionName`. Defaults to `0.0.0`                            |
+| `APP_BUILD_NUMBER`                 | iOS `buildNumber` and Android `versionCode`. Defaults to `1`                                                   |
+| `IOS_BUNDLE_ID`, `ANDROID_PACKAGE` | Identity. Both default to `sv.blink.reactnativemobiletemplate`                                                 |
+| `OTA_ENABLED`                      | `true` compiles the `updates` block in. Anything else compiles `updates: { enabled: false }`                   |
+| `EXPO_UPDATES_URL`                 | The update server origin, only used when OTA is on                                                             |
+| `GITHUB_SHA`                       | Feeds the build stamp (`<variant>-<sha7>-<date>`)                                                              |
+| `EXPO_PUBLIC_WEB_DOMAIN`           | Adds the iOS associated domain and the Android app-link intent filter                                          |
 
 `extra` carries `variant`, `otaEnabled` and `buildStamp` into the app;
 `src/config/constants.ts` reads them back through `expo-constants`, together
@@ -132,13 +132,13 @@ quietly rendering the fallback.
 
 ## Error handling
 
-| Layer | What catches it | Where it goes |
-| --- | --- | --- |
-| Render errors | `ErrorBoundary` in `Providers` | `ErrorFallback` UI, plus `crashReporting.captureException` |
-| Errors outside React | `ErrorUtils.setGlobalHandler` in `src/app/_layout.tsx` | `crashReporting.captureException` with `isFatal`, then the previous handler |
-| GraphQL errors | `createErrorLink` in `src/graphql/links/error.ts` | A warning through `logger`.<br>An `UNAUTHENTICATED` extension also notifies `onUnauthenticated` subscribers,<br>which is how `src/services/auth.ts` signs the user out |
-| Network errors on an operation | the same link | `logger.error` plus `crashReporting.captureException` with the operation name |
-| Anything user-facing | `toUserMessage` in `src/lib/errors.ts` | One of three copy strings, keyed by the `AppError` code `NETWORK`, `UNAUTHENTICATED` or `UNKNOWN` |
+| Layer                          | What catches it                                        | Where it goes                                                                                                                                                          |
+| ------------------------------ | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Render errors                  | `ErrorBoundary` in `Providers`                         | `ErrorFallback` UI, plus `crashReporting.captureException`                                                                                                             |
+| Errors outside React           | `ErrorUtils.setGlobalHandler` in `src/app/_layout.tsx` | `crashReporting.captureException` with `isFatal`, then the previous handler                                                                                            |
+| GraphQL errors                 | `createErrorLink` in `src/graphql/links/error.ts`      | A warning through `logger`.<br>An `UNAUTHENTICATED` extension also notifies `onUnauthenticated` subscribers,<br>which is how `src/services/auth.ts` signs the user out |
+| Network errors on an operation | the same link                                          | `logger.error` plus `crashReporting.captureException` with the operation name                                                                                          |
+| Anything user-facing           | `toUserMessage` in `src/lib/errors.ts`                 | One of three copy strings, keyed by the `AppError` code `NETWORK`, `UNAUTHENTICATED` or `UNKNOWN`                                                                      |
 
 The global handler chains to the previous one, so the red box in development
 and the process termination in release both survive. `crashReporting` is a
@@ -147,10 +147,10 @@ no-op adapter until you wire a reporter: see
 
 ## Storage split
 
-| Wrapper | Backend | For |
-| --- | --- | --- |
+| Wrapper                   | Backend                                  | For                                                                           |
+| ------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------- |
 | `src/lib/secure-store.ts` | `expo-secure-store` (Keychain, Keystore) | Secrets. Keys come from the `SecureKey` enum, values are capped at 2048 bytes |
-| `src/lib/storage.ts` | `expo-sqlite/kv-store` | Non-secret JSON key/value data, including the Apollo cache snapshot |
+| `src/lib/storage.ts`      | `expo-sqlite/kv-store`                   | Non-secret JSON key/value data, including the Apollo cache snapshot           |
 
 Secure storage has no real web backend. On web the wrapper throws
 `UnsupportedPlatformError` unless `EXPO_PUBLIC_ALLOW_INSECURE_WEB_STORAGE` is

@@ -14,10 +14,10 @@ on:
     # (store-notes.prompt.md feeds the store notes this build ships) ends in
     # .md but is not documentation, and `paths-ignore` cannot take one back.
     paths:
-      - "**"
-      - "!docs/**"
-      - "!**.md"
-      - "**.prompt.md"
+      - '**'
+      - '!docs/**'
+      - '!**.md'
+      - '**.prompt.md'
   workflow_dispatch:
 permissions:
   contents: read

@@ -14,14 +14,14 @@ This page holds only what is this app's own choice.
 
 ## What this repository keeps
 
-| File | What it holds |
-| --- | --- |
+| File                     | What it holds                                                                                                                                                  |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `security-settings.json` | The settings: which jobs run, the severity threshold, the Android permission<br>and bundle allowlists. Every key and its default are in the package's own file |
-| `rules/` | The Semgrep rule for this app's storage wrapper, run after the package's React Native rules<br>(`jobs.code.rules`) |
-| `osv-scanner.toml` | Accepted dependency advisories, each with its reasoning |
-| `.mobsf` | Accepted mobsfscan findings |
-| `.gitleaks.toml` | Allowlisted test data for the secret scan |
-| `.github/zizmor.yml` | Accepted workflow findings |
+| `rules/`                 | The Semgrep rule for this app's storage wrapper, run after the package's React Native rules<br>(`jobs.code.rules`)                                             |
+| `osv-scanner.toml`       | Accepted dependency advisories, each with its reasoning                                                                                                        |
+| `.mobsf`                 | Accepted mobsfscan findings                                                                                                                                    |
+| `.gitleaks.toml`         | Allowlisted test data for the secret scan                                                                                                                      |
+| `.github/zizmor.yml`     | Accepted workflow findings                                                                                                                                     |
 
 In CI the same scanners run through the reusable `check-security.yml`, at the
 same commit as the package: the `security` job in `ci.yml` on every change and

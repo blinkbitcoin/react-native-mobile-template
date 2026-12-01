@@ -41,100 +41,100 @@ locally, `gen-` writes generated files, `fix-` rewrites source in place,
 `verify-` inspects a built artifact. `check`, `test` and `ci` are the
 aggregates.
 
-| Setup | |
-|---|---|
-| `make init` | Rename this template into your app, then delete itself (template only; `docs/template-usage.md`) |
-| `make setup` | Blank machine to ready, idempotent: toolchain, deps, Maestro, Android SDK + emulator, iOS (`ARGS="--yes --boot"` for CI) |
-| `make setup-toolchain` | mise + pinned tools, watchman, then `make install` |
-| `make setup-android` | Android SDK, build packages, the emulator; records `ANDROID_HOME` in `.env.local` |
-| `make setup-ios` | Xcode checks, the iOS simulator runtime, CocoaPods |
-| `make setup-maestro` | Maestro at the pinned version, from the checksummed release |
-| `make doctor` | Check the local toolchain (run this first) |
-| `make install` | Install dependencies (pnpm + Ruby gems) and git hooks |
-| `make clean` | Remove generated native projects, caches and build output |
-| `make reset` | clean + reinstall |
-| `make help` | Show every target with its description |
+| Setup                  |                                                                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `make init`            | Rename this template into your app, then delete itself (template only; `docs/template-usage.md`)                         |
+| `make setup`           | Blank machine to ready, idempotent: toolchain, deps, Maestro, Android SDK + emulator, iOS (`ARGS="--yes --boot"` for CI) |
+| `make setup-toolchain` | mise + pinned tools, watchman, then `make install`                                                                       |
+| `make setup-android`   | Android SDK, build packages, the emulator; records `ANDROID_HOME` in `.env.local`                                        |
+| `make setup-ios`       | Xcode checks, the iOS simulator runtime, CocoaPods                                                                       |
+| `make setup-maestro`   | Maestro at the pinned version, from the checksummed release                                                              |
+| `make doctor`          | Check the local toolchain (run this first)                                                                               |
+| `make install`         | Install dependencies (pnpm + Ruby gems) and git hooks                                                                    |
+| `make clean`           | Remove generated native projects, caches and build output                                                                |
+| `make reset`           | clean + reinstall                                                                                                        |
+| `make help`            | Show every target with its description                                                                                   |
 
-| Run | |
-|---|---|
-| `make ports` | Print the ports derived from `APP_PORT_BASE` |
-| `make dev` | Metro for the dev client (`APP_PORT_BASE`+1) |
-| `make dev-ios` | Prebuild if needed, build and launch on the iOS simulator |
-| `make dev-android` | Prebuild if needed, build and launch on an Android emulator |
-| `make dev-web` | Expo web dev server |
-| `make dev-api` | Local GraphQL mock API (`APP_PORT_BASE`+2) |
-| `make prebuild` | Regenerate `ios/`/`android/` locally (plugin debugging only) |
-| `make build-web` | Static web export into `dist/` |
+| Run                |                                                              |
+| ------------------ | ------------------------------------------------------------ |
+| `make ports`       | Print the ports derived from `APP_PORT_BASE`                 |
+| `make dev`         | Metro for the dev client (`APP_PORT_BASE`+1)                 |
+| `make dev-ios`     | Prebuild if needed, build and launch on the iOS simulator    |
+| `make dev-android` | Prebuild if needed, build and launch on an Android emulator  |
+| `make dev-web`     | Expo web dev server                                          |
+| `make dev-api`     | Local GraphQL mock API (`APP_PORT_BASE`+2)                   |
+| `make prebuild`    | Regenerate `ios/`/`android/` locally (plugin debugging only) |
+| `make build-web`   | Static web export into `dist/`                               |
 
-| Codegen | |
-|---|---|
-| `make gen-i18n` | Extract + compile Lingui catalogs |
-| `make gen-graphql` | Regenerate typed GraphQL documents |
-| `make gen-badges` | Render the CI badges into `coverage/badge/` (after `make test-coverage`; Security after `make check-security`) |
+| Codegen            |                                                                                                                |
+| ------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `make gen-i18n`    | Extract + compile Lingui catalogs                                                                              |
+| `make gen-graphql` | Regenerate typed GraphQL documents                                                                             |
+| `make gen-badges`  | Render the CI badges into `coverage/badge/` (after `make test-coverage`; Security after `make check-security`) |
 
-| Fixers | |
-|---|---|
-| `make fix-format` | Format everything with Biome (writes) |
-| `make fix-lint` | Apply Biome's and ESLint's own fixes (writes) |
+| Fixers                 |                                                                                        |
+| ---------------------- | -------------------------------------------------------------------------------------- |
+| `make fix-format`      | Format everything with Biome (writes)                                                  |
+| `make fix-lint`        | Apply Biome's and ESLint's own fixes (writes)                                          |
 | `make fix-tooling-pin` | Point the shared tooling packages at the commit the workflows pin, and relock (writes) |
 
-| Gates | |
-|---|---|
-| `make check` | Every static gate the `check` workflow runs (no tests/builds) |
-| `make ci` | Everything CI runs except E2E — `check` plus coverage and the script tests |
-| `make check-slow` | The minutes-long gates: prebuild output + the bundle scan (off by default in CI too) |
-| `make check-code` | `check-types` + `check-lint` + `check-format` + `check-unused` + `check-spell` |
-| `make check-types` | `tsc --noEmit` |
-| `make check-lint` | Biome lint + ESLint (React/Expo rules) |
-| `make check-format` | Check formatting without writing (`make fix-format` writes) |
-| `make check-unused` | Unused files, exports and dependencies |
-| `make check-spell` | Spell-check with typos |
-| `make check-generated` | Generated-file drift (i18n catalogs, GraphQL documents) |
-| `make check-expo-health` | Expo SDK drift (a warning), then expo-doctor |
-| `make check-audit` | Vulnerability audit of production dependencies + lockfile provenance |
-| `make check-licenses` | Production dependency licenses against the allowlist |
-| `make check-ci` | Shared CI lint (actionlint, zizmor, shellcheck) + workflow names + shell locale prefixes<br>+ ignored directories |
-| `make check-docs` | Docs freshness, this file's command table vs the Makefile, make target names, table widths,<br>mermaid blocks (the shared `check-docs`; its rules are in `app-tooling.json`) |
-| `make check-skills` | Only the offline skill tests under `.claude/skills/` (part of `make check-release`, which CI runs) |
-| `make check-prebuild` | Prebuild both platforms in a temp dir, assert plugin output |
-| `make check-release` | Ruby syntax + fastlane lane parse + lane unit tests + skill tests |
-| `make check-secrets` | gitleaks over the whole git history (the shared script); allowlisted test data in `.gitleaks.toml` |
-| `make check-security` | Every enabled security scanner, then the verdict (see `docs/security.md`) |
-| `make check-security-dependencies` | Known vulnerabilities and malicious packages in the lockfile (osv-scanner) |
-| `make check-security-code` | Semgrep over app source: TypeScript, secrets, OWASP packs plus `rules/` |
-| `make check-security-policy` | Assert the pnpm install policy: release cooldown, no implicit builds, no trust downgrade |
-| `make check-security-sbom` | CycloneDX bill of materials from the lockfile into `.security/sbom.cdx.json` |
-| `make check-security-bundle` | Export the bundle; flag private variable names, secrets and cleartext URLs in it |
-| `make check-security-mobile` | mobsfscan over a fresh prebuild of `android/` and `ios/` |
-| `make check-security-binaries` | MASTG checks over built binaries (`APK=...` and/or `IPA=...`) |
-| `make check-security-review` | LLM security review of the diff (off by default; needs `llm.provider` and a key) |
-| `make check-security-review-codebase` | LLM security review of the whole codebase with OpenAnt (off by default; needs `llm.provider` and a key) |
-| `make check-code-scanning` | CodeQL code scanning with the same config CI uses (needs a CodeQL CLI; not in `make check`) |
-| `make check-contract` | Everything the called shared workflows need from this repository, in one report<br>(CI runs it as `Checks / Contract`; not in `make check`) |
+| Gates                                 |                                                                                                                                                                              |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `make check`                          | Every static gate the `check` workflow runs (no tests/builds)                                                                                                                |
+| `make ci`                             | Everything CI runs except E2E — `check` plus coverage and the script tests                                                                                                   |
+| `make check-slow`                     | The minutes-long gates: prebuild output + the bundle scan (off by default in CI too)                                                                                         |
+| `make check-code`                     | `check-types` + `check-lint` + `check-format` + `check-unused` + `check-spell`                                                                                               |
+| `make check-types`                    | `tsc --noEmit`                                                                                                                                                               |
+| `make check-lint`                     | Biome lint + ESLint (React/Expo rules)                                                                                                                                       |
+| `make check-format`                   | Check formatting without writing (`make fix-format` writes)                                                                                                                  |
+| `make check-unused`                   | Unused files, exports and dependencies                                                                                                                                       |
+| `make check-spell`                    | Spell-check with typos                                                                                                                                                       |
+| `make check-generated`                | Generated-file drift (i18n catalogs, GraphQL documents)                                                                                                                      |
+| `make check-expo-health`              | Expo SDK drift (a warning), then expo-doctor                                                                                                                                 |
+| `make check-audit`                    | Vulnerability audit of production dependencies + lockfile provenance                                                                                                         |
+| `make check-licenses`                 | Production dependency licenses against the allowlist                                                                                                                         |
+| `make check-ci`                       | Shared CI lint (actionlint, zizmor, shellcheck) + workflow names + shell locale prefixes<br>+ ignored directories                                                            |
+| `make check-docs`                     | Docs freshness, this file's command table vs the Makefile, make target names, table widths,<br>mermaid blocks (the shared `check-docs`; its rules are in `app-tooling.json`) |
+| `make check-skills`                   | Only the offline skill tests under `.claude/skills/` (part of `make check-release`, which CI runs)                                                                           |
+| `make check-prebuild`                 | Prebuild both platforms in a temp dir, assert plugin output                                                                                                                  |
+| `make check-release`                  | Ruby syntax + fastlane lane parse + lane unit tests + skill tests                                                                                                            |
+| `make check-secrets`                  | gitleaks over the whole git history (the shared script); allowlisted test data in `.gitleaks.toml`                                                                           |
+| `make check-security`                 | Every enabled security scanner, then the verdict (see `docs/security.md`)                                                                                                    |
+| `make check-security-dependencies`    | Known vulnerabilities and malicious packages in the lockfile (osv-scanner)                                                                                                   |
+| `make check-security-code`            | Semgrep over app source: TypeScript, secrets, OWASP packs plus `rules/`                                                                                                      |
+| `make check-security-policy`          | Assert the pnpm install policy: release cooldown, no implicit builds, no trust downgrade                                                                                     |
+| `make check-security-sbom`            | CycloneDX bill of materials from the lockfile into `.security/sbom.cdx.json`                                                                                                 |
+| `make check-security-bundle`          | Export the bundle; flag private variable names, secrets and cleartext URLs in it                                                                                             |
+| `make check-security-mobile`          | mobsfscan over a fresh prebuild of `android/` and `ios/`                                                                                                                     |
+| `make check-security-binaries`        | MASTG checks over built binaries (`APK=...` and/or `IPA=...`)                                                                                                                |
+| `make check-security-review`          | LLM security review of the diff (off by default; needs `llm.provider` and a key)                                                                                             |
+| `make check-security-review-codebase` | LLM security review of the whole codebase with OpenAnt (off by default; needs `llm.provider` and a key)                                                                      |
+| `make check-code-scanning`            | CodeQL code scanning with the same config CI uses (needs a CodeQL CLI; not in `make check`)                                                                                  |
+| `make check-contract`                 | Everything the called shared workflows need from this repository, in one report<br>(CI runs it as `Checks / Contract`; not in `make check`)                                  |
 
-| Tests | |
-|---|---|
-| `make test` | Unit tests + code checks |
-| `make test-unit` | Unit + component tests |
-| `make test-scripts` | `node:test` for `scripts/**/*.test.mjs`, with the 100% coverage gate over `scripts/**/*.mjs` |
-| `make test-app` | The shared app suites against this app (the OTA fingerprint); `pnpm exec test-app --list` says which run |
-| `make test-coverage` | Tests with the coverage thresholds and the empty-row check CI enforces |
-| `make test-e2e-ios` | Maestro flows on iOS (needs `dev-api`, `dev`, `dev-ios`) |
-| `make test-e2e-android` | Maestro flows on Android (needs `dev-api`, `dev`, `dev-android`) |
-| `make test-e2e-web` | Web export (dev env, mock API) + Playwright smoke |
+| Tests                   |                                                                                                          |
+| ----------------------- | -------------------------------------------------------------------------------------------------------- |
+| `make test`             | Unit tests + code checks                                                                                 |
+| `make test-unit`        | Unit + component tests                                                                                   |
+| `make test-scripts`     | `node:test` for `scripts/**/*.test.mjs`, with the 100% coverage gate over `scripts/**/*.mjs`             |
+| `make test-app`         | The shared app suites against this app (the OTA fingerprint); `pnpm exec test-app --list` says which run |
+| `make test-coverage`    | Tests with the coverage thresholds and the empty-row check CI enforces                                   |
+| `make test-e2e-ios`     | Maestro flows on iOS (needs `dev-api`, `dev`, `dev-ios`)                                                 |
+| `make test-e2e-android` | Maestro flows on Android (needs `dev-api`, `dev`, `dev-android`)                                         |
+| `make test-e2e-web`     | Web export (dev env, mock API) + Playwright smoke                                                        |
 
-| Release | |
-|---|---|
-| `make version` | Print what CI would build for HEAD |
-| `make store-notes` | Preview store notes for HEAD (`TAG=vX.Y.Z` uses that release body, `PR=N` that release PR's body) |
-| `make verify-ios` | Verify a built .app/.ipa/.xcarchive (`ARTIFACT=...`) |
-| `make verify-android` | Verify AAB+APK (`AAB=... APK=...`) |
+| Release               |                                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------- |
+| `make version`        | Print what CI would build for HEAD                                                                |
+| `make store-notes`    | Preview store notes for HEAD (`TAG=vX.Y.Z` uses that release body, `PR=N` that release PR's body) |
+| `make verify-ios`     | Verify a built .app/.ipa/.xcarchive (`ARTIFACT=...`)                                              |
+| `make verify-android` | Verify AAB+APK (`AAB=... APK=...`)                                                                |
 
 ## Rules of the road
 
 - **Native output is never committed.** `ios/` and `android/` are gitignored
   prebuild output. `src/graphql/generated/**` and `src/i18n/locales/*/messages.ts`
-  *are* committed, but only ever as the output of `make gen-graphql` / `make gen-i18n` —
+  _are_ committed, but only ever as the output of `make gen-graphql` / `make gen-i18n` —
   never hand-edited; `make check-generated` fails on drift.
 - **Never `cp -R generated/. .`** when scaffolding from a generator: it clobbers
   `.git/`. Use `rsync -a --exclude .git generated/ .`.
@@ -209,19 +209,19 @@ and apply here unchanged. The ones to know before a first change:
 
 ## Testing map
 
-| Layer | Where | Run with |
-|---|---|---|
-| Units, components, router, Apollo (MSW) | `src/**/*.test.ts(x)`, one beside each module | `make test-unit` |
-| Routes (`src/app/`), one per route file | `src/__tests__/app/**/*.test.ts(x)` | `make test-unit` |
-| That every source file has a sibling test | `check-test-siblings`, rules in `app-tooling.json` | `make test-scripts` |
-| Config plugins | `plugins/*.test.ts` | `make test-unit` |
-| Node scripts (release, doctor, init, checks), 100% coverage | `scripts/**/*.test.mjs` | `make test-scripts` |
-| That a version bump moves neither platform's OTA fingerprint, and the shared fingerprint configuration holds | the `fingerprint` app suite in `@blinkbitcoin/app-tooling` | `make test-app` (CI's Checks / App suites) |
-| The native-setup skill's commands and paths | `.claude/skills/native-setup/tests/` | `make check-skills` |
-| Fastlane lanes | tested in shared-workflows; here `check-release` parses the Fastfile and lists the lanes | `make check-release` |
-| CD against the pinned shared workflows: every call's contract, the store-notes chain | `make check-contract` (the shared contract check),<br>the `store-notes` app suite (`make test-app`) | CI's Checks / Contract and Checks / App suites |
-| Native e2e | `.maestro/flows/` | `make test-e2e-ios`, `make test-e2e-android` |
-| Web e2e | `e2e/web/` | `make test-e2e-web` |
+| Layer                                                                                                        | Where                                                                                               | Run with                                       |
+| ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| Units, components, router, Apollo (MSW)                                                                      | `src/**/*.test.ts(x)`, one beside each module                                                       | `make test-unit`                               |
+| Routes (`src/app/`), one per route file                                                                      | `src/__tests__/app/**/*.test.ts(x)`                                                                 | `make test-unit`                               |
+| That every source file has a sibling test                                                                    | `check-test-siblings`, rules in `app-tooling.json`                                                  | `make test-scripts`                            |
+| Config plugins                                                                                               | `plugins/*.test.ts`                                                                                 | `make test-unit`                               |
+| Node scripts (release, doctor, init, checks), 100% coverage                                                  | `scripts/**/*.test.mjs`                                                                             | `make test-scripts`                            |
+| That a version bump moves neither platform's OTA fingerprint, and the shared fingerprint configuration holds | the `fingerprint` app suite in `@blinkbitcoin/app-tooling`                                          | `make test-app` (CI's Checks / App suites)     |
+| The native-setup skill's commands and paths                                                                  | `.claude/skills/native-setup/tests/`                                                                | `make check-skills`                            |
+| Fastlane lanes                                                                                               | tested in shared-workflows; here `check-release` parses the Fastfile and lists the lanes            | `make check-release`                           |
+| CD against the pinned shared workflows: every call's contract, the store-notes chain                         | `make check-contract` (the shared contract check),<br>the `store-notes` app suite (`make test-app`) | CI's Checks / Contract and Checks / App suites |
+| Native e2e                                                                                                   | `.maestro/flows/`                                                                                   | `make test-e2e-ios`, `make test-e2e-android`   |
+| Web e2e                                                                                                      | `e2e/web/`                                                                                          | `make test-e2e-web`                            |
 
 Coverage (the shared Jest preset that `jest.config.ts` calls) is 100% lines,
 branches, functions and statements, globally. New code needs a test in the same
