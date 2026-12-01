@@ -81,6 +81,13 @@ trustPolicyExclude:
   # 0.7.29/0.8.0/1.0.0, which are unpublished entirely - `pnpm audit` finds
   # nothing against 1.0.41.
   - 'ua-parser-js@1.0.41'
+  # SDK 57 backports published after the SDK 58 line gained provenance
+  # (expo-build-properties@58.0.9, @expo/schema-utils@58.0.1, 2026-09-29), so
+  # the cross-major date comparison reads them as a trust downgrade. Neither
+  # 57.x release has provenance; they are Expo's own, pulled in by
+  # expo-build-properties, which the platform versions preset requires.
+  - 'expo-build-properties@57.0.24'
+  - '@expo/schema-utils@57.0.3'
 onlyBuiltDependencies:
   - '@biomejs/biome'
   - esbuild
