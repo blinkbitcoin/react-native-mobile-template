@@ -78,7 +78,7 @@ jobs:
       # is usually private, where macOS bills at 10x, which is why the workflow
       # default is still off. scripts/ci-e2e-ios.test.mjs evaluates this line.
       ios: ${{ (github.event_name != 'pull_request' && vars.E2E_IOS == 'true') || contains(github.event.pull_request.labels.*.name, 'e2e:ios') }}
-      macos-runner: ${{ vars.WORKFLOWS_MACOS_RUNNER || 'macos-26' }}
+      macos-runner: ${{ vars.WORKFLOWS_MACOS_RUNNER || 'xcode-27' }}
       # Android only. The iOS suite runs a Release build below, which embeds the
       # bundle and has no dev launcher, so test-e2e.yml forces dev-client off there.
       dev-client: true

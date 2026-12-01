@@ -65,7 +65,7 @@ jobs:
       ios-signing-enabled: ${{ vars.IOS_SIGNING_ENABLED == 'true' }}
       android-signing-enabled: ${{ vars.ANDROID_SIGNING_ENABLED == 'true' }}
       xcode-version: ${{ vars.XCODE_VERSION }}
-      macos-runner: ${{ vars.WORKFLOWS_MACOS_RUNNER || 'macos-26' }}
+      macos-runner: ${{ vars.WORKFLOWS_MACOS_RUNNER || 'xcode-27' }}
       testflight-internal-group: ${{ vars.TESTFLIGHT_INTERNAL_GROUP }}
       play-update-priority: ${{ vars.PLAY_UPDATE_PRIORITY }}
       # `draft` until the Play app has been published once: Play refuses a

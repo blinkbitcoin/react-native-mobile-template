@@ -321,7 +321,7 @@ test-scripts`.
 
 Android runs on every run whose change can affect E2E (`android` defaults to `true`).
 
-`macos-runner` is passed as `${{ vars.WORKFLOWS_MACOS_RUNNER || 'macos-26' }}`:
+`macos-runner` is passed as `${{ vars.WORKFLOWS_MACOS_RUNNER || 'xcode-27' }}`:
 set the repo variable `WORKFLOWS_MACOS_RUNNER` to move iOS onto a different (e.g.
 self-hosted) macOS label without editing the workflow. `WORKFLOWS_MACOS_RUNNER` is a
 convention documented by the workflows repo, not a default any workflow applies
