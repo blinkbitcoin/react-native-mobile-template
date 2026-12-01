@@ -46,17 +46,6 @@ These osv-scanner advisories are suppressed in `osv-scanner.toml` today, each
 with no clean upgrade available. The ones `auditConfig.ignoreGhsas` in
 `pnpm-workspace.yaml` also lists carry the same reasons there.
 
-- **`@graphql-tools/utils@11.2.2`** (GHSA-7mx3-vvmw-hjmv and GHSA-c4qx-w738-7hr3,
-  both high) - declared as
-  `^11` by `graphql-yoga` (the mock API), the GraphQL codegen packages and
-  `@graphql-tools/url-loader`'s `delegate` and `wrap`, all devDependencies.
-  The 11.x line has no fixed release; the 12.x copies are on the fixed 12.0.3.
-  Unreachable: the only `mergeDeep` caller is `@graphql-tools/delegate`, under
-  `url-loader`, which codegen never uses (its schema is a local file), and the
-  mock API stitches nothing. The only `mergeIncrementalResult` caller is
-  `@graphql-tools/executor-http`, under the same `url-loader`, and the mock API
-  never sends incremental (`@defer`/`@stream`) results.
-
 - **`cross-spawn@7.0.6`** (GHSA-ghv9-86vm-4v8m, critical) - a Windows-only
   command injection, through react-native's debugger-shell and
   `@expo/spawn-async`. The fix, 7.1.0, is in range but a minor published

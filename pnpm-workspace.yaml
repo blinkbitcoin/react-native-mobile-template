@@ -104,47 +104,6 @@ auditConfig:
   # rejects more ("too many consecutive comments"), and that is a parse error.
   #
   ignoreGhsas:
-    # GHSA-7mx3-vvmw-hjmv (CVE-2026-104852, high, CWE-1321) -
-    # @graphql-tools/utils <=12.0.0: mergeDeep recursed through inherited
-    # properties, so response keys aliased to __proto__ or constructor while
-    # merging results from two subschemas overwrite Function.prototype. Fixed
-    # in 12.0.1, and the 12.x copies here are on 12.0.3; the 11.x line has no
-    # fixed release, and 11.2.2 is its newest.
-    #
-    # Path: graphql-yoga (the mock API) and the GraphQL codegen packages still
-    # declare ^11, and so do @graphql-tools/delegate and wrap under url-loader.
-    # All are devDependencies, and `pnpm audit --prod` does not report it.
-    #
-    # Unreachable from the app: none of it ships in the app binary. The only
-    # mergeDeep caller in the tree is @graphql-tools/delegate, reached through
-    # url-loader, which codegen.ts never uses (its schema is a local file),
-    # and the mock API serves one schema built by makeExecutableSchema, with
-    # nothing stitched or merged.
-    #
-    # Re-evaluate: when graphql-yoga and the codegen packages move to ^12.0.1
-    # (codegen 7.4.5 already has), or if this repository starts stitching or
-    # federating schemas.
-    - GHSA-7mx3-vvmw-hjmv
-    #
-    # GHSA-c4qx-w738-7hr3 (CVE-2026-114604, high) - @graphql-tools/utils
-    # >=10.10.1 <=12.0.1: mergeIncrementalResult walks a path from an
-    # incremental (@defer/@stream) response, and a non-primitive path segment
-    # pollutes Object.prototype. Fixed in 12.0.2, and the 12.x copies here are
-    # on 12.0.3; the 11.x line has no fixed release.
-    #
-    # Path: the same ^11 copy as GHSA-7mx3-vvmw-hjmv above, every dependent a
-    # devDependency; `pnpm audit --prod` does not report it.
-    #
-    # Unreachable from the app: none of it ships in the app binary. The only
-    # mergeIncrementalResult caller in the tree is @graphql-tools/executor-http,
-    # reached through url-loader, which codegen.ts never uses (its schema is a
-    # local file), and the mock API never sends incremental results.
-    #
-    # Re-evaluate: with GHSA-7mx3-vvmw-hjmv, when graphql-yoga and the codegen
-    # packages move to ^12, or if this repository starts loading a remote
-    # schema or serving @defer/@stream.
-    - GHSA-c4qx-w738-7hr3
-    #
     # GHSA-ghv9-86vm-4v8m (critical) - cross-spawn >=7.0.0 <7.1.0: command
     # injection on Windows when spawning a batch file. Path: react-native's
     # debugger-shell and @expo/spawn-async declare ^7.0.6, so 7.1.x is in
