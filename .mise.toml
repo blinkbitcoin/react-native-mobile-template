@@ -36,7 +36,7 @@ LANG = "{{ env.LANG | default(value='en_US.UTF-8') }}"
 # mise evaluates these directives top to bottom, and `_.path` below reads
 # ANDROID_HOME from it.
 _.file = [".env.local"]
-# Locally installed CLIs (biome, eslint, expo, ...) on PATH, so they run without
+# Locally installed CLIs (biome, oxlint, expo, ...) on PATH, so they run without
 # a `pnpm exec` prefix. This is the useful half of a direnv `.envrc`; see
 # https://github.com/blinkbitcoin/shared-workflows/blob/main/docs/decisions/app-0007-mise-not-nix.md.
 #

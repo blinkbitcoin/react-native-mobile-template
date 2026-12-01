@@ -31,50 +31,21 @@ from `make check` because they are external CLIs and cost minutes; see
 [security.md](security.md) for what each reads, where each runs, how to turn
 one off, and how to suppress a finding correctly.
 
-Nothing is enabled in two linters at once. The shared ESLint preset that
-`eslint.config.mjs` calls turns off every `eslint-config-expo` rule that
-duplicates a Biome rule, and the shared Biome preset that `biome.json` extends
-turns off the two Biome rules that would duplicate ESLint's hooks rules.
+Nothing is enabled in two linters at once. The shared oxlint preset that
+`oxlint.config.mts` calls switches oxlint's default categories off and turns on
+only the React, React Compiler and Expo rules Expo's ESLint preset enabled
+that Biome has no rule for, and the shared Biome preset that `biome.json`
+extends turns off the two Biome rules that would duplicate oxlint's hooks
+rules. The preset's own comments, in `@blinkbitcoin/app-tooling/presets/oxlint`,
+list every rule it carries over from ESLint and why each one it leaves out goes.
 
-### Biome and ESLint overlap
+### Biome and oxlint
 
-Turned off in ESLint because Biome already covers them:
-
-| ESLint rule                                                                             | Biome rule                                       |
-| --------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| `import/order`, `import/first`, `import/no-duplicates`, `prettier/prettier`             | Biome's formatter and `organizeImports` assist   |
-| `eqeqeq`                                                                                | `suspicious/noDoubleEquals`                      |
-| `no-dupe-args`                                                                          | `suspicious/noDuplicateParameters`               |
-| `no-dupe-class-members`, `@typescript-eslint/no-dupe-class-members`                     | `suspicious/noDuplicateClassMembers`             |
-| `no-dupe-keys`                                                                          | `suspicious/noDuplicateObjectKeys`               |
-| `no-duplicate-case`                                                                     | `suspicious/noDuplicateCase`                     |
-| `no-empty-pattern`                                                                      | `correctness/noEmptyPattern`                     |
-| `no-redeclare`, `@typescript-eslint/no-redeclare`                                       | `suspicious/noRedeclare`                         |
-| `no-unreachable`                                                                        | `correctness/noUnreachable`                      |
-| `no-unsafe-negation`                                                                    | `suspicious/noUnsafeNegation`                    |
-| `no-unused-labels`                                                                      | `correctness/noUnusedLabels`                     |
-| `no-unused-vars`, `@typescript-eslint/no-unused-vars`                                   | `correctness/noUnusedVariables`                  |
-| `no-with`                                                                               | `suspicious/noWith`                              |
-| `use-isnan`                                                                             | `correctness/useIsNan`                           |
-| `valid-typeof`                                                                          | `correctness/useValidTypeof`                     |
-| `@typescript-eslint/no-useless-constructor`                                             | `complexity/noUselessConstructor`                |
-| `@typescript-eslint/no-extra-non-null-assertion`                                        | `suspicious/noExtraNonNullAssertion`             |
-| `@typescript-eslint/no-empty-object-type`, `@typescript-eslint/no-wrapper-object-types` | `complexity/noBannedTypes`                       |
-| `react/jsx-key`                                                                         | `correctness/useJsxKeyInIterable`                |
-| `react/jsx-no-comment-textnodes`                                                        | `suspicious/noCommentText`                       |
-| `react/jsx-no-duplicate-props`                                                          | `suspicious/noDuplicateJsxProps`                 |
-| `react/no-children-prop`                                                                | `correctness/noChildrenProp`                     |
-| `react/no-danger-with-children`                                                         | `security/noDangerouslySetInnerHtmlWithChildren` |
-| `react/no-render-return-value`                                                          | `correctness/noRenderReturnValue`                |
-
-Two deliberate non-overlaps:
-
-- `react-hooks/*` stays with ESLint, so Biome turns
+- `react-hooks/*` stays with oxlint, so Biome turns
   `correctness/useExhaustiveDependencies` and `correctness/useHookAtTopLevel`
-  off. ESLint has the React Compiler rules and Biome has no equivalent.
-- `react/no-unknown-property` stays on. Biome's `correctness/noUnknownProperty`
-  validates CSS property names in stylesheets and cannot fire on JSX, so there
-  is no real overlap.
+  off. oxlint has the React Compiler rules and Biome has no equivalent.
+- Everything generic (formatting, import order, unused code, suspicious
+  patterns) is Biome's, so oxlint does not enable a rule Biome already has.
 
 Add a rule to one side only, and record which side in the config comment.
 
@@ -97,7 +68,7 @@ These settings in this app's `biome.json` follow from what Biome assumes:
 | Target                   | Runs                                                                                                                                                                                                                                                                                                              | Owns                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `make check-types`       | `tsc --noEmit`                                                                                                                                                                                                                                                                                                    | Types. `strict`, plus `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`,<br>`verbatimModuleSyntax`, `noImplicitOverride`, `noFallthroughCasesInSwitch`                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `make check-lint`        | `biome lint .` then `eslint . --max-warnings=0`                                                                                                                                                                                                                                                                   | Lint, both halves. Warnings are failures                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `make check-lint`        | `biome lint .` then `oxlint --deny-warnings .`                                                                                                                                                                                                                                                                    | Lint, both halves. Warnings are failures                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `make check-format`      | `biome format .`                                                                                                                                                                                                                                                                                                  | Formatting. `make fix-format` writes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `make check-unused`      | `knip`, with the ports exported                                                                                                                                                                                                                                                                                   | Unused files, exports, dependencies                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | `make check-spell`       | `typos`                                                                                                                                                                                                                                                                                                           | Spelling, Markdown included                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
@@ -262,7 +233,7 @@ Each gate has one supported escape hatch. Use it, with a comment saying why.
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
 | Biome lint                  | `// biome-ignore lint/<group>/<rule>: <reason>` on the line above. A reason is required                                                                                                                        | The code                         |
 | Biome, whole path           | An entry in `files.includes` with a `!` prefix, or an `overrides` entry that relaxes rules for a path                                                                                                          | `biome.json`                     |
-| ESLint                      | `// eslint-disable-next-line <rule> -- <reason>`                                                                                                                                                               | The code                         |
+| oxlint                      | `// oxlint-disable-next-line <rule> -- <reason>`                                                                                                                                                               | The code                         |
 | knip                        | An `ignore`, `ignoreDependencies`, `ignoreBinaries` or `ignoreUnresolved` entry, or the `knipignore` JSDoc tag on an export                                                                                    | `knip.json`                      |
 | typos                       | An entry under `[default.extend-words]`, or a path in `extend-exclude`                                                                                                                                         | `typos.toml`                     |
 | Vulnerability audit         | `auditConfig.ignoreGhsas`, one comment **per id** — the advisory, the dependency path that pulls it in,<br>why it is unreachable from app code, and what should make us look again                             | `pnpm-workspace.yaml`            |
@@ -387,7 +358,7 @@ Claude Code creates git worktrees under `.claude/worktrees/<name>/`, inside the
 repository. Each is a whole checkout with its own `node_modules`, so a tool that
 walks the tree finds a second copy of every file. Without an exclusion, Jest
 runs every worktree's suites too and fails with "Invalid hook call" (a second
-React), and ESLint reports errors in files nobody changed.
+React), and oxlint reports errors in files nobody changed.
 
 `.git/info/exclude` hides the directory from git, but it is per clone and not
 every tool reads it, so each one names it itself:
@@ -396,7 +367,7 @@ every tool reads it, so each one names it itself:
 | -------------------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Jest (both projects) | the shared preset `jest.config.ts` calls    | `<rootDir>/\.claude/worktrees/` in `testPathIgnorePatterns`,<br>`modulePathIgnorePatterns` and `coveragePathIgnorePatterns` |
 | Metro                | the shared preset `metro.config.js` calls   | a `resolver.blockList` entry, anchored to the project root                                                                  |
-| ESLint               | the shared preset `eslint.config.mjs` calls | `.claude/worktrees/**` in `globalIgnores`                                                                                   |
+| oxlint               | the shared preset `oxlint.config.mts` calls | `.claude/worktrees/**` in `ignorePatterns`                                                                                  |
 | Biome                | the shared preset `biome.json` extends      | `!!.claude/worktrees` in `files.includes`                                                                                   |
 | knip                 | `knip.json`                                 | none: its globs skip dot-directories and it reads `.gitignore`;<br>an `ignore` entry only draws a "Remove from ignore" hint |
 | tsc                  | `tsconfig.json`                             | `.claude/worktrees` in `exclude`                                                                                            |
@@ -420,7 +391,7 @@ to be the nearest directory holding a `.git` _directory_, and a worktree's
 `.git` is a file. So it reads the outer checkout's policy, or none at all if
 that branch has no `.github/zizmor.yml`. With no policy, `unpinned-uses` comes
 back on and fails every tag-pinned workflow. `make check-ci` therefore names the
-file with `--config .github/zizmor.yml`. Biome, ESLint, typos and shellcheck
+file with `--config .github/zizmor.yml`. Biome, oxlint, typos and shellcheck
 also walk up for theirs, but they start from the working directory or the file
 being checked. So they find the worktree's own file before they reach the outer
 checkout.
@@ -428,7 +399,7 @@ checkout.
 Each of these tools also skips `.workflows/`, since every CI job checks shared-workflows out there (see
 [ci.md](ci.md#workflows)). `check-ignored-directories` (from
 `@blinkbitcoin/app-tooling`, run by `make check-ci`) holds both directories'
-entries in place. It checks the Jest, Metro and ESLint entries by what
+entries in place. It checks the Jest, Metro and oxlint entries by what
 they match, loading this repository's own configuration, and the rest by what
 their files say. It also fails on a zizmor command without the `--config` flag.
 A new tool that walks the tree adds its entry here, and, when the shared check

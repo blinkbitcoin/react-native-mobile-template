@@ -525,7 +525,7 @@ reaches its scripts through `$WORKFLOWS_DIR`. Nothing in this repo references
 ignores it, in every place the consumer guide's
 [`.workflows/` ignore list](https://github.com/blinkbitcoin/shared-workflows/blob/main/docs/consumer-guide.md#workflows-ignore-list-for-consumers)
 names: `biome.json` (`!**/.workflows`, from the shared preset it extends),
-`eslint.config.mjs` (`.workflows/**`, from the shared preset),
+`oxlint.config.mts` (`.workflows/**`, from the shared preset),
 `tsconfig.json` (`exclude`), `knip.json` (every glob is rooted, so none reaches
 it), `typos.toml` (`extend-exclude`), `jest.config.ts`
 (`testPathIgnorePatterns`, `modulePathIgnorePatterns` and

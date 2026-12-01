@@ -149,7 +149,7 @@ APP_PORT_BASE=8090 make dev       # 8091
 
 A worktree may also live _inside_ the checkout: Claude Code puts its own under
 `.claude/worktrees/<name>/`. Every tool that walks the tree (Jest, Metro,
-ESLint, Biome, knip, tsc, typos, Semgrep, CodeQL) skips that directory, so
+oxlint, Biome, knip, tsc, typos, Semgrep, CodeQL) skips that directory, so
 `make check` and `make test-unit` in the main checkout see only its own files.
 See [quality.md](quality.md#worktrees-inside-the-checkout-are-not-this-checkout).
 
@@ -277,10 +277,10 @@ The repo commits `.editorconfig` (LF, UTF-8, two-space indent, tabs in the
 `Makefile`, four spaces in Swift, Kotlin and Gradle files) and no editor
 settings. Biome reads it, through `formatter.useEditorconfig`.
 
-For VS Code or Cursor, install the Biome extension and the ESLint extension,
-set Biome as the default formatter, and turn format-on-save on. The two are
-not interchangeable here: Biome formats and does the generic linting, ESLint
-only carries React and Expo semantic rules. The ownership split is in
+For VS Code or Cursor, install the Biome extension and the oxc extension
+(oxlint), set Biome as the default formatter, and turn format-on-save on. The
+two are not interchangeable here: Biome formats and does the generic linting,
+oxlint only carries React and Expo semantic rules. The ownership split is in
 [quality.md](quality.md).
 
 TypeScript path aliases (`@/*` to `src/*`) come from `tsconfig.json`, so any

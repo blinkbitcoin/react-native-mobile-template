@@ -122,7 +122,8 @@ generic convention.** `rules/app-storage-wrapper.test.tsx` is deliberately
 uninstantiable snippet code in Semgrep's `<rule-id>.test.tsx` fixture
 convention. Four tools exclude `rules/` for that reason, each with a comment:
 `tsconfig.json`'s `exclude`, `biome.json`'s `files.includes` (`!rules`),
-`eslint.config.mjs`'s `globalIgnores` and `jest.config.ts`'s
+`oxlint.config.mts`'s `ignorePatterns` (from the shared preset) and
+`jest.config.ts`'s
 `testPathIgnorePatterns`. All four are anchored to the repository root, so an
 adopter's own `src/rules/` stays linted and tested. A new tool that walks the
 repository by convention needs the same one-line, root-anchored entry.
