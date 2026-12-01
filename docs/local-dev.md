@@ -56,7 +56,7 @@ has not been told to trust.
 | pnpm     | 12         | installs. Any other package manager is refused by `only-allow pnpm` |
 | java     | temurin-17 | Gradle and Maestro                                                  |
 | ruby     | 3.3        | fastlane and CocoaPods                                              |
-| typos    | 1.50.1     | `make check-spell`                                                  |
+| typos    | 1.52.2     | `make check-spell`                                                  |
 | gitleaks | 8.30.1     | `make check-secrets`, the pre-commit hook                           |
 
 `typos` is pinned rather than `latest` so this repo and
@@ -64,7 +64,7 @@ has not been told to trust.
 
 mise's `[env]` block also exports `EXPO_NO_TELEMETRY=1`, `LANG=en_US.UTF-8` when
 your shell sets no locale (fastlane and CocoaPods need UTF-8), and `APP_PORT_BASE`
-(see [Ports](#ports)), puts `node_modules/.bin` on `PATH` (so `biome`, `eslint`
+(see [Ports](#ports)), puts `node_modules/.bin` on `PATH` (so `biome`, `oxlint`
 and `expo` run without a `pnpm exec` prefix), and loads `.env.local` if you have
 one — a gitignored file for per-machine overrides. There is no `.envrc`: see
 [ADR 0007](https://github.com/blinkbitcoin/shared-workflows/blob/main/docs/decisions/app-0007-mise-not-nix.md) for why direnv
@@ -233,7 +233,7 @@ that half.)
 
 | Hook                          | Runs                                                                                                                                                |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pre-commit`                  | Biome check with `--write` on staged files, ESLint on staged `src/**/*.{ts,tsx}`, typos on staged files,<br>gitleaks on the staged diff             |
+| `pre-commit`                  | Biome check with `--write` on staged files, oxlint on staged JavaScript and TypeScript, typos on staged files,<br>gitleaks on the staged diff       |
 | `commit-msg`                  | commitlint on the message                                                                                                                           |
 | `pre-push`                    | `pnpm check:types`, `pnpm check:unused`, and Jest limited to what changed since `origin/main`                                                       |
 | `post-merge`, `post-checkout` | Reinstall dependencies when the lockfile changed between the two revisions<br>(the shared tooling package's `hooks/install-if-lockfile-changed.sh`) |

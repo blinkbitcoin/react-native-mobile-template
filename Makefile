@@ -131,13 +131,13 @@ gen-graphql: ## Regenerate typed GraphQL documents
 check-types: ## tsc --noEmit
 	pnpm check:types
 
-check-lint: ## Biome lint + ESLint (React/Expo rules)
+check-lint: ## Biome lint + oxlint (React/Expo rules)
 	pnpm check:lint
 
 fix-format: ## Format everything with Biome (writes)
 	pnpm fix:format
 
-fix-lint: ## Apply Biome's and ESLint's own fixes (writes)
+fix-lint: ## Apply Biome's and oxlint's own fixes (writes)
 	pnpm fix:lint
 
 # Dependabot moves the workflow pins and cannot move the shared tooling package,

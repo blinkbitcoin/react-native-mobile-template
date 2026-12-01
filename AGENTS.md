@@ -75,7 +75,7 @@ aggregates.
 | Fixers                 |                                                                                        |
 | ---------------------- | -------------------------------------------------------------------------------------- |
 | `make fix-format`      | Format everything with Biome (writes)                                                  |
-| `make fix-lint`        | Apply Biome's and ESLint's own fixes (writes)                                          |
+| `make fix-lint`        | Apply Biome's and oxlint's own fixes (writes)                                          |
 | `make fix-tooling-pin` | Point the shared tooling packages at the commit the workflows pin, and relock (writes) |
 
 | Gates                                 |                                                                                                                                                                              |
@@ -85,7 +85,7 @@ aggregates.
 | `make check-slow`                     | The minutes-long gates: prebuild output + the bundle scan (off by default in CI too)                                                                                         |
 | `make check-code`                     | `check-types` + `check-lint` + `check-format` + `check-unused` + `check-spell`                                                                                               |
 | `make check-types`                    | `tsc --noEmit`                                                                                                                                                               |
-| `make check-lint`                     | Biome lint + ESLint (React/Expo rules)                                                                                                                                       |
+| `make check-lint`                     | Biome lint + oxlint (React/Expo rules)                                                                                                                                       |
 | `make check-format`                   | Check formatting without writing (`make fix-format` writes)                                                                                                                  |
 | `make check-unused`                   | Unused files, exports and dependencies                                                                                                                                       |
 | `make check-spell`                    | Spell-check with typos                                                                                                                                                       |
@@ -261,7 +261,7 @@ in-process; the entry itself is only an `import.meta.main` guard that sets
 - A machine that will not build or test natively: `make setup` first, then the
   symptom table in `.claude/skills/native-setup/SKILL.md`.
 - Local setup, first run and the Metro/pod/watchman troubleshooting table:
-  `docs/local-dev.md`. Tool ownership (Biome vs ESLint) and how to suppress a
+  `docs/local-dev.md`. Tool ownership (Biome vs oxlint) and how to suppress a
   rule correctly: `docs/quality.md`. Folder map and data flow:
   `docs/architecture.md`.
 - Contributing workflow and PR expectations: `CONTRIBUTING.md`. Vulnerability
