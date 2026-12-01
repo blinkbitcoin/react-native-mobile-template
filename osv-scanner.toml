@@ -18,3 +18,15 @@ reason = "@graphql-tools/utils@11.2.2, CVE-2026-104852, high, CWE-1321: mergeDee
 [[IgnoredVulns]]
 id = "GHSA-c4qx-w738-7hr3"
 reason = "@graphql-tools/utils@11.2.2, CVE-2026-114604, high: mergeIncrementalResult pollutes Object.prototype through a non-primitive path segment in an incremental (@defer/@stream) response. Fixed in 12.0.2, and every 12.x copy in the lockfile is on 12.0.3; the 11.x line has no fixed release. Path: the same ^11 copy as GHSA-7mx3-vvmw-hjmv, every dependent a devDependency. Unreachable from the app: none of it ships in the app binary; the only mergeIncrementalResult caller is @graphql-tools/executor-http under url-loader, which codegen.ts never uses because its schema is the local file mocks/schema.graphql, and the mock API never sends incremental results. Mirrored in auditConfig.ignoreGhsas. Re-evaluate with GHSA-7mx3-vvmw-hjmv, when graphql-yoga and the codegen packages move to ^12, or if this repository starts loading a remote schema or serving @defer/@stream."
+
+[[IgnoredVulns]]
+id = "GHSA-ghv9-86vm-4v8m"
+reason = "cross-spawn@7.0.6, critical: command injection on Windows when spawning a batch file. Path: react-native's debugger-shell and @expo/spawn-async declare ^7.0.6; 7.0.6 is the newest 7.0.x and the fix is not backported. The fixed 7.1.0 was published 2026-11-28, and a minor release waits 7 days here. Unreachable: the code path is Windows-only, every runner and machine this app builds on is macOS or Linux, and none of it ships in the app. Mirrored in auditConfig.ignoreGhsas. Re-evaluate on or after 2026-12-05: run `pnpm update --depth 100 cross-spawn` and delete this entry."
+
+[[IgnoredVulns]]
+id = "GHSA-mrhx-c7xc-m3w5"
+reason = "zod@3.25.76, high: validating an oversized constrained collection exhausts memory. The app's own zod and every 4.x copy are on the fixed 4.6.7; the 3.x line has no fixed release. Path: expo > @expo/cli@57 > zod@3.25.76, which validates the CLI's own configuration on a developer machine or a CI runner; it is not in the app bundle. Mirrored in auditConfig.ignoreGhsas. Re-evaluate at the Expo SDK 58 upgrade: @expo/cli 58 drops zod."
+
+[[IgnoredVulns]]
+id = "GHSA-qr28-fpjm-wq7f"
+reason = "decode-uri-component@0.2.2, high: quadratic replacement of percent-encoded runs, a denial of service. Path: expo-router@57 > query-string@7.1.3 > decode-uri-component@0.2.2, the copy GHSA-vcc3-ghjq-m6fr above accepts. The fix, 0.5.1, is ESM-only like 0.5.0: query-string/index.js:3 calls require('decode-uri-component') and gets the module namespace, not the function, so an override to 0.5.1 throws on the first deep link parsed. Reachable through queryString.parse() on an incoming deep link, and accepted as the same residual denial-of-service surface. Mirrored in auditConfig.ignoreGhsas. Re-evaluate at the Expo SDK 58 upgrade (expo-router 58 drops query-string), or if query-string publishes a 7.x on a CommonJS fix."

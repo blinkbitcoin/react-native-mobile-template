@@ -67,6 +67,21 @@ with no clean upgrade available. The ones `auditConfig.ignoreGhsas` in
   `@graphql-tools/executor-http`, under the same `url-loader`, and the mock API
   never sends incremental (`@defer`/`@stream`) results.
 
+- **`cross-spawn@7.0.6`** (GHSA-ghv9-86vm-4v8m, critical) - a Windows-only
+  command injection, through react-native's debugger-shell and
+  `@expo/spawn-async`. The fix, 7.1.0, is in range but a minor published
+  2026-11-28 waits 7 days; on or after 2026-12-05 run
+  `pnpm update --depth 100 cross-spawn` and delete both entries.
+- **`zod@3.25.76`** (GHSA-mrhx-c7xc-m3w5, high) - under `@expo/cli@57`, which
+  validates its own configuration on a laptop or runner; the 3.x line has no
+  fix, and every 4.x copy is on the fixed 4.6.7. Goes with the Expo SDK 58
+  upgrade, whose `@expo/cli` drops zod.
+- **`decode-uri-component@0.2.2`** (GHSA-qr28-fpjm-wq7f, high) - the same copy
+  and the same deep-link surface as GHSA-vcc3-ghjq-m6fr above. Its fix, 0.5.1,
+  is ESM-only too, so a pnpm override to it breaks `query-string`'s
+  `require()`. Goes with the Expo SDK 58 upgrade, whose `expo-router` drops
+  `query-string`.
+
 ### Accepted findings in the other scanners
 
 - **mobsfscan `android_task_hijacking1` and `android_task_hijacking2`**
