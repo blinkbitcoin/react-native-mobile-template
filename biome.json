@@ -9,10 +9,7 @@
   "linter": {
     "rules": {
       "correctness": {
-        "noReactNativeRawText": {
-          "level": "error",
-          "options": { "skip": ["AppText", "Trans"] }
-        }
+        "noReactNativeRawText": { "level": "error", "options": { "skip": ["AppText"] } }
       },
       "style": {
         "noRestrictedImports": {

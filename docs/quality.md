@@ -80,9 +80,10 @@ Add a rule to one side only, and record which side in the config comment.
 
 These settings in this app's `biome.json` follow from what Biome assumes:
 
-- `correctness/noReactNativeRawText` lists `AppText` and Lingui's `Trans` in
-  `skip`. Both render a `Text`, so text inside them is not raw. A new component
-  that wraps `Text` goes on that list.
+- `correctness/noReactNativeRawText` lists `AppText` in `skip`: it renders a
+  `Text`, so text inside it is not raw. The shared preset already skips Lingui's
+  `Trans`, and an app's list adds to the preset's. A new component that wraps
+  `Text` goes on this list.
 - The playwright domain is off under `scripts/`. Biome turns it on because
   `@playwright/test` is a dependency, but only `e2e/web/` uses Playwright; the
   scripts' tests are `node:test`, where an `async` describe callback is valid.
