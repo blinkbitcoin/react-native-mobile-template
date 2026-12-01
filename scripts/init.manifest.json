@@ -195,21 +195,11 @@
             "reactNative and test<br>rule domains"
           ],
           [
-            "- The playwright domain is off under `scripts/`. Biome turns it on because\n  `@playwright/test` is a dependency, but only `e2e/web/` uses Playwright; the\n  scripts' tests are `node:test`, where an `async` describe callback is valid.\n",
+            "- The shared preset turns the playwright domain on only under `e2e/web/`, so\n  the scripts' `node:test` suites, where an `async` describe callback is valid,\n  need no override here.\n",
             ""
           ]
         ],
         "paragraphs": ["^The script exports the ports before it calls knip:\n"]
-      },
-      {
-        "$comment": "Without @playwright/test, Biome no longer turns the playwright domain on, so the override that turns it off under scripts/ goes too.",
-        "path": "biome.json",
-        "replace": [
-          [
-            "    {\n      \"includes\": [\"scripts/**\"],\n      \"linter\": { \"domains\": { \"playwright\": \"none\" } }\n    },\n",
-            ""
-          ]
-        ]
       },
       {
         "$comment": "check:unused exports the ports only because knip loads playwright.config.ts, which this run deletes; with it goes the e2e/ project glob. The knip.json anchor occurs in the source and in the rewritten JSON, and the closing format pass tidies the gap.",

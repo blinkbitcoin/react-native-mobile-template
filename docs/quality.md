@@ -84,9 +84,9 @@ These settings in this app's `biome.json` follow from what Biome assumes:
   `Text`, so text inside it is not raw. The shared preset already skips Lingui's
   `Trans`, and an app's list adds to the preset's. A new component that wraps
   `Text` goes on this list.
-- The playwright domain is off under `scripts/`. Biome turns it on because
-  `@playwright/test` is a dependency, but only `e2e/web/` uses Playwright; the
-  scripts' tests are `node:test`, where an `async` describe callback is valid.
+- The shared preset turns the playwright domain on only under `e2e/web/`, so
+  the scripts' `node:test` suites, where an `async` describe callback is valid,
+  need no override here.
 
 ## Every gate in `make check`
 

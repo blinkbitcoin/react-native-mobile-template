@@ -24,10 +24,6 @@
   },
   "overrides": [
     {
-      "includes": ["scripts/**"],
-      "linter": { "domains": { "playwright": "none" } }
-    },
-    {
       "includes": ["src/lib/logger.ts"],
       "linter": { "rules": { "suspicious": { "noConsole": "off" } } }
     },
