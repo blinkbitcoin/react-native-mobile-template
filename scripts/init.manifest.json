@@ -188,8 +188,8 @@
         "path": "docs/quality.md",
         "optional": true,
         "replace": [
-          ["| `docs` | `e2e` | `web` | |", "| `docs` | `e2e` | | |"],
-          ["| `knip`, with the ports exported |", "| `knip` |"],
+          ["| `docs`   | `e2e`     | `web`    |", "| `docs`   | `e2e`     |          |"],
+          ["`knip`, with the ports exported", "`knip`"],
           [
             "reactNative, test and playwright<br>rule domains",
             "reactNative and test<br>rule domains"
@@ -230,7 +230,7 @@
         "path": ".github/dependabot.yml",
         "replace": [
           [
-            "\n      - dependency-name: react-dom\n        update-types:\n          ['version-update:semver-major', 'version-update:semver-minor']",
+            "\n      - dependency-name: react-dom\n        update-types: ['version-update:semver-major', 'version-update:semver-minor']",
             ""
           ]
         ]
@@ -252,8 +252,8 @@
         "lines": ["^\\| `WEB_PREVIEW_PORT` \\|"],
         "replace": [
           [
-            "three *outputs*, and so does the `check:unused` script, because knip loads\n`playwright.config.ts`.",
-            "three *outputs*."
+            "three _outputs_, and so does the `check:unused` script, because knip loads\n`playwright.config.ts`.",
+            "three _outputs_."
           ]
         ]
       },
@@ -281,13 +281,10 @@
         "optional": true,
         "replace": [
           [
-            "| `.maestro/`, `e2e/` | Maestro flows for device E2E, Playwright specs for web                               |",
-            "| `.maestro/`         | Maestro flows for device E2E                                                         |"
+            "| `.maestro/`, `e2e/` | Maestro flows for device E2E, Playwright specs for web",
+            "| `.maestro/` | Maestro flows for device E2E"
           ],
-          [
-            "dispatches beta and web at a cut release           |",
-            "dispatches beta at a cut release                   |"
-          ]
+          ["dispatches beta and web at a cut release", "dispatches beta at a cut release"]
         ]
       },
       {
@@ -335,8 +332,8 @@
           ],
           ["rollout lanes, latest, OTA, web)", "rollout lanes, latest, OTA)"],
           [
-            "on `release` the store jobs wait for `security`, and `web` redeploys Pages<br>with the same `base-url` as `ci-web.yml` |",
-            "on `release` the store jobs wait for `security` |"
+            "on `release` the store jobs wait for `security`, and `web` redeploys Pages<br>with the same `base-url` as `ci-web.yml`",
+            "on `release` the store jobs wait for `security`"
           ],
           [
             "Two script-contract details are load-bearing:",
@@ -357,11 +354,11 @@
             "runs the suite. Two consequences\nfollow:"
           ],
           [
-            "On a cut release, dispatches `cd-beta.yml` and `ci-web.yml` at the tag |",
-            "On a cut release, dispatches `cd-beta.yml` at the tag |"
+            "On a cut release, dispatches `cd-beta.yml` and `ci-web.yml` at the tag",
+            "On a cut release, dispatches `cd-beta.yml` at the tag"
           ],
           [
-            "**Coexistence with the web target.** `ci-web.yml` deploys the web export to GitHub\nPages through `actions/deploy-pages`, which is an *artifact* deploy and does not\nread any branch. The badges live on a `gh-pages` branch and are served from\n`raw.githubusercontent.com`, not from the Pages site, so the two do not collide\n— **as long as the repo's Pages source stays \"GitHub Actions\"**. Switching it to\n\"Deploy from a branch → gh-pages\" would make every web deploy fight the badge\ncommits and publish the badge directory as the site. Two repo settings go with\nthis: keep that Pages source, and exempt `gh-pages` from the PR-approval ruleset\nso the default `GITHUB_TOKEN` can push to it.",
+            "**Coexistence with the web target.** `ci-web.yml` deploys the web export to GitHub\nPages through `actions/deploy-pages`, which is an _artifact_ deploy and does not\nread any branch. The badges live on a `gh-pages` branch and are served from\n`raw.githubusercontent.com`, not from the Pages site, so the two do not collide\n— **as long as the repo's Pages source stays \"GitHub Actions\"**. Switching it to\n\"Deploy from a branch → gh-pages\" would make every web deploy fight the badge\ncommits and publish the badge directory as the site. Two repo settings go with\nthis: keep that Pages source, and exempt `gh-pages` from the PR-approval ruleset\nso the default `GITHUB_TOKEN` can push to it.",
             "**The badge branch needs one repository setting.** The badges live on a\n`gh-pages` branch and are served from `raw.githubusercontent.com`. Exempt\n`gh-pages` from the PR-approval ruleset so the default `GITHUB_TOKEN` can push\nto it."
           ]
         ],
