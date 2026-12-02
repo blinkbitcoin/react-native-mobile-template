@@ -61,7 +61,6 @@ jobs:
       # A production hotfix goes through the same required reviewer as a store
       # release; internal and beta do not gate.
       environment: ${{ inputs.channel == 'production' && 'production' || '' }}
-      ota-cli-version: ${{ vars.OTA_CLI_VERSION }}
       # The store build currently installed on the channel is the latest
       # published release that is not a `-build.N` pre-release; publish-ota
       # resolves `latest` itself. Its build-info.json is the fingerprint

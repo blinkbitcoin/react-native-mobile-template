@@ -67,11 +67,13 @@ ever receive an update. Leaving OTA off is a supported end state.
 | `OTA_ENABLED`       | repo variable           | `true`                                                               |
 | `EXPO_UPDATES_URL`  | repo variable           | the server's public origin, byte-identical to its `EOO_BASE_URL`     |
 | `EXPO_APP_ID`       | repo variable           | the app's identifier on the server, sent as the `expo-app-id` header |
-| `OTA_CLI_VERSION`   | repo variable           | the exact `eoas` version; the publish script refuses to run unpinned |
 | `OTA_PUBLISH_TOKEN` | secret, per environment | one of the server's `EOO_TOKENS`                                     |
 
 Scope `OTA_PUBLISH_TOKEN` to the `internal`, `beta` and `production` GitHub
-Environments, so a leaked internal token cannot publish to production.
+Environments, so a leaked internal token cannot publish to production. The
+`eoas` version is the one the shared workflows pin (their `ota-cli-version`
+default), so the callers pass none: an unset variable passed through would
+override that pin with an empty string.
 `EXPO_UPDATES_URL` also feeds the post-publish manifest check, which fails a
 publish that serves nothing.
 
