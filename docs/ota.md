@@ -30,7 +30,7 @@ One variable, `OTA_ENABLED`, read in three places:
 | `.github/workflows/cd-ota-hotfix.yml`                 | the publish job is skipped                                                                     |
 
 A repository variable is never automatically an environment variable, so the
-callers forward `OTA_ENABLED` and `EXPO_UPDATES_URL` through their
+callers forward `OTA_ENABLED`, `EXPO_UPDATES_URL` and `EXPO_APP_ID` through their
 `environment-variables` input. Without that, the binary would compile with
 updates off while the OTA jobs published happily, and no installed app would
 ever receive an update. Leaving OTA off is a supported end state.
@@ -66,6 +66,7 @@ ever receive an update. Leaving OTA off is a supported end state.
 | ------------------- | ----------------------- | -------------------------------------------------------------------- |
 | `OTA_ENABLED`       | repo variable           | `true`                                                               |
 | `EXPO_UPDATES_URL`  | repo variable           | the server's public origin, byte-identical to its `EOO_BASE_URL`     |
+| `EXPO_APP_ID`       | repo variable           | the app's identifier on the server, sent as the `expo-app-id` header |
 | `OTA_CLI_VERSION`   | repo variable           | the exact `eoas` version; the publish script refuses to run unpinned |
 | `OTA_PUBLISH_TOKEN` | secret, per environment | one of the server's `EOO_TOKENS`                                     |
 

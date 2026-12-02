@@ -65,7 +65,13 @@ export default ({ config }: ConfigContext): ExpoConfig =>
           ...(process.env.EXPO_UPDATES_URL ? { url: process.env.EXPO_UPDATES_URL } : {}),
           checkAutomatically: 'ON_LOAD',
           fallbackToCacheTimeout: 0,
-          requestHeaders: { 'expo-channel-name': 'production' },
+          // An expo-open-ota server (eoas 3.x) files every update under an app and
+          // refuses a request without `expo-app-id`; it comes from EXPO_APP_ID, the
+          // same build-time source as the URL, and is left out when unset.
+          requestHeaders: {
+            'expo-channel-name': 'production',
+            ...(process.env.EXPO_APP_ID ? { 'expo-app-id': process.env.EXPO_APP_ID } : {}),
+          },
           // Public certificate; the private key lives in the release secret
           // store and signs manifests at publish time. See certs/README.md.
           codeSigningCertificate: './certs/expo-updates-cert.pem',
