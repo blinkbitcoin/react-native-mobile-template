@@ -120,7 +120,9 @@ spelled out for readers (`AGENTS.md`, `CONTRIBUTING.md`, `docs/quality.md`,
 `.github/PULL_REQUEST_TEMPLATE.md`) — and `knip.json`'s `playwright` plugin; and
 removes the marker-delimited web blocks from `app.config.ts` (the `web` key and
 the `experiments.baseUrl` that `ci-web.yml` sets for GitHub Pages),
-`metro.config.js`, `.github/workflows/cd-production.yml` (the `web` job) and `.github/workflows/cd-release.yml` (its
+`metro.config.js`, `.github/workflows/cd-production.yml` (the `web` and `web-base-url` inputs; its
+`pages: write` and `id-token: write` grants stay, because GitHub checks a called
+job's permissions before the run starts, even one `web: false` skips) and `.github/workflows/cd-release.yml` (its
 dispatch of `ci-web.yml` at a cut release, with the docs that describe it), the
 web rows from the docs (the runbook's `github-pages` environment among them), the Pages half of `docs/ci.md`'s badge-branch paragraph
 (the ruleset exemption stays), the `react-dom` ignore from

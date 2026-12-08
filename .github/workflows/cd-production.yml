@@ -65,12 +65,13 @@ jobs:
       actions: read
       # The security gate uploads its verdict to code scanning.
       security-events: write
-      # init:web-start
       # The web redeploy's `deploy` job needs these, and a called job can only
-      # narrow the caller's token, never widen it.
+      # narrow the caller's token, never widen it. GitHub checks every called
+      # job's permissions before the run starts, a job `web: false` skips
+      # included, so an app without a website keeps them too; without them
+      # every production run is refused at startup.
       pages: write
       id-token: write
-      # init:web-end
     with:
       tag: ${{ inputs.tag }}
       action: ${{ inputs.action }}

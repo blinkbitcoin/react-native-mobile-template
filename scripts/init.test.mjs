@@ -16,11 +16,27 @@ import {
   symlinkSync,
   writeFileSync,
 } from 'node:fs';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { PassThrough, Writable } from 'node:stream';
 import test, { after, describe } from 'node:test';
 import { fileURLToPath } from 'node:url';
+
+// The scopes cd-production.yml's `production` job grants: its `permissions:`
+// block's `scope: level` lines, comments skipped.
+const productionGrants = (workflow) => {
+  const job = workflow.slice(workflow.indexOf('\n  production:\n'));
+  const block = job.slice(job.indexOf('\n    permissions:\n') + '\n    permissions:\n'.length);
+  const grants = {};
+  for (const line of block.split('\n')) {
+    if (/^ {6}#/.test(line)) continue;
+    const scope = /^ {6}([a-z-]+): ([a-z]+)$/.exec(line);
+    if (!scope) break;
+    grants[scope[1]] = scope[2];
+  }
+  return grants;
+};
 
 import {
   applyTokens,
@@ -864,12 +880,31 @@ describe('init --yes --no-web', async () => {
       assert.doesNotMatch(readFileSync(path.join(root, rel), 'utf8'), /init:web-(start|end)/, rel);
     }
     assert.doesNotMatch(readFileSync(path.join(root, 'app.config.ts'), 'utf8'), /^\s*web: \{/m);
-    // The web redeploy is an input of the production pipeline, with the two
-    // Pages scopes it needs; all three go with their markers.
+    // The web redeploy is two inputs of the production pipeline; both go with
+    // their markers.
     assert.doesNotMatch(
       readFileSync(path.join(root, '.github/workflows/cd-production.yml'), 'utf8'),
-      /^ {6}(?:web|web-base-url|pages|id-token):/m,
+      /^ {6}(?:web|web-base-url):/m,
     );
+  });
+
+  // GitHub checks a called job's permissions before the run starts, even a job
+  // `web: false` skips, so the caller still grants everything the shared
+  // contract says publish-production.yml always needs, the Pages scopes included.
+  test('keeps every grant the production pipeline always needs, with no website', () => {
+    const always = createRequire(import.meta.url)(
+      '@blinkbitcoin/app-tooling/caller-permissions.json',
+    ).workflows['publish-production.yml'].always;
+    const granted = productionGrants(
+      readFileSync(path.join(root, '.github/workflows/cd-production.yml'), 'utf8'),
+    );
+    assert.ok(always.pages && always['id-token'], 'the contract no longer names the Pages scopes');
+    for (const [scope, level] of Object.entries(always)) {
+      assert.ok(
+        granted[scope] === level || granted[scope] === 'write',
+        `cd-production.yml grants ${scope}: ${granted[scope] ?? 'nothing'}, and publish-production.yml needs ${level}`,
+      );
+    }
   });
 
   // Metro's web fixes come from the shared preset, which leaves them out when told.
