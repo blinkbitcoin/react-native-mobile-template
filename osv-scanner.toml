@@ -3,7 +3,3 @@
 # with no reason is not mergeable (docs/quality.md, "Suppressing something,
 # correctly"). These mirror auditConfig.ignoreGhsas in pnpm-workspace.yaml.
 
-[[IgnoredVulns]]
-id = "GHSA-ghv9-86vm-4v8m"
-reason = "cross-spawn@7.0.6, critical: command injection on Windows when spawning a batch file. Path: react-native's debugger-shell and @expo/spawn-async declare ^7.0.6; 7.0.6 is the newest 7.0.x and the fix is not backported. The fixed 7.1.0 was published 2026-11-28, and a minor release waits 7 days here. Unreachable: the code path is Windows-only, every runner and machine this app builds on is macOS or Linux, and none of it ships in the app. Mirrored in auditConfig.ignoreGhsas. Re-evaluate on or after 2026-12-05: run `pnpm update --depth 100 cross-spawn` and delete this entry."
-

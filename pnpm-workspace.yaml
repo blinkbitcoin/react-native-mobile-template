@@ -103,19 +103,7 @@ auditConfig:
   # shorten. Keep each run of comment lines under 32 - pnpm's YAML parser
   # rejects more ("too many consecutive comments"), and that is a parse error.
   #
-  ignoreGhsas:
-    # GHSA-ghv9-86vm-4v8m (critical) - cross-spawn >=7.0.0 <7.1.0: command
-    # injection on Windows when spawning a batch file. Path: react-native's
-    # debugger-shell and @expo/spawn-async declare ^7.0.6, so 7.1.x is in
-    # range, but 7.1.0 was published 2026-11-28 and a minor waits 7 days here
-    # (patches 1 day); 7.0.6 is the newest 7.0.x and the fix is not backported.
-    #
-    # Unreachable here: the code path is Windows-only, and every runner and
-    # machine this app builds on is macOS or Linux; none of it ships in the app.
-    #
-    # Re-evaluate: on or after 2026-12-05, run
-    # `pnpm update --depth 100 cross-spawn` and delete this entry.
-    - GHSA-ghv9-86vm-4v8m
+  ignoreGhsas: []
 
 # babel.config.js names `babel-preset-expo`, and @babel/core resolves a preset
 # from the config file's own directory -- which pnpm's strict node_modules does

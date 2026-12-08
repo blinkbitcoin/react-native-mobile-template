@@ -42,15 +42,9 @@ to hide one finding: that hides the next one too.
 
 ### Advisories currently accepted
 
-These osv-scanner advisories are suppressed in `osv-scanner.toml` today, each
-with no clean upgrade available. The ones `auditConfig.ignoreGhsas` in
-`pnpm-workspace.yaml` also lists carry the same reasons there.
-
-- **`cross-spawn@7.0.6`** (GHSA-ghv9-86vm-4v8m, critical) - a Windows-only
-  command injection, through react-native's debugger-shell and
-  `@expo/spawn-async`. The fix, 7.1.0, is in range but a minor published
-  2026-11-28 waits 7 days; on or after 2026-12-05 run
-  `pnpm update --depth 100 cross-spawn` and delete both entries.
+None. An advisory accepted here is suppressed in `osv-scanner.toml` and in
+`auditConfig.ignoreGhsas` in `pnpm-workspace.yaml`, with the same reason in
+both, and is listed in this section until its fix can be taken.
 
 ### Accepted findings in the other scanners
 
