@@ -1,3 +1,5 @@
+min_version = "2026.9.7"
+
 # Tool versions for humans and CI (jdx/mise-action reads this file).
 # Node/pnpm/java/ruby are what the app, Metro, Gradle and fastlane need;
 # the rest are linters used by `make check`.
