@@ -59,7 +59,7 @@ jobs:
   # `production` environment the store jobs run in.
   production:
     name: Production
-    uses: blinkbitcoin/shared-workflows/.github/workflows/publish-production.yml@d666696d192656b2a286eaafde04349b2b1b78de
+    uses: blinkbitcoin/shared-workflows/.github/workflows/publish-production.yml@9c4698d877ba0383914438f7f136cd4a133b0001 # v0.31.0
     permissions:
       contents: write
       actions: read

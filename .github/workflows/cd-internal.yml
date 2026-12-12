@@ -41,7 +41,7 @@ jobs:
   # concurrency group above, the permissions, and the secrets.
   internal:
     name: Internal
-    uses: blinkbitcoin/shared-workflows/.github/workflows/publish-internal.yml@d666696d192656b2a286eaafde04349b2b1b78de
+    uses: blinkbitcoin/shared-workflows/.github/workflows/publish-internal.yml@9c4698d877ba0383914438f7f136cd4a133b0001 # v0.31.0
     permissions:
       # `contents: write` for the reserved build tag and the pre-release;
       # `actions: read` for the green gate's `gh run list`.

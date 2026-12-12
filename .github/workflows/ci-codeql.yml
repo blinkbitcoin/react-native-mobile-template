@@ -35,4 +35,4 @@ jobs:
       contents: read
       actions: read # workflow metadata for the SARIF upload
       security-events: write # upload the SARIF results
-    uses: blinkbitcoin/shared-workflows/.github/workflows/check-code-scanning.yml@d666696d192656b2a286eaafde04349b2b1b78de
+    uses: blinkbitcoin/shared-workflows/.github/workflows/check-code-scanning.yml@9c4698d877ba0383914438f7f136cd4a133b0001 # v0.31.0

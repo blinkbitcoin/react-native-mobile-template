@@ -46,7 +46,7 @@ jobs:
   #   private consumer that finds it too much sets `ci-workflow: ''`.
   release-please:
     name: Release
-    uses: blinkbitcoin/shared-workflows/.github/workflows/pr-release.yml@d666696d192656b2a286eaafde04349b2b1b78de
+    uses: blinkbitcoin/shared-workflows/.github/workflows/pr-release.yml@9c4698d877ba0383914438f7f136cd4a133b0001 # v0.31.0
     permissions:
       contents: write
       pull-requests: write
@@ -75,7 +75,7 @@ jobs:
     name: Store notes
     needs: release-please
     if: ${{ needs.release-please.outputs.pr-number != '' }}
-    uses: blinkbitcoin/shared-workflows/.github/workflows/pr-store-notes.yml@d666696d192656b2a286eaafde04349b2b1b78de
+    uses: blinkbitcoin/shared-workflows/.github/workflows/pr-store-notes.yml@9c4698d877ba0383914438f7f136cd4a133b0001 # v0.31.0
     permissions:
       contents: read
       pull-requests: write
