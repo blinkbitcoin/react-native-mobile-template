@@ -14,14 +14,14 @@ This page holds only what is this app's own choice.
 
 ## What this repository keeps
 
-| File | What it holds |
-| --- | --- |
+| File                     | What it holds                                                                                                                                                  |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `security-settings.json` | The settings: which jobs run, the severity threshold, the Android permission<br>and bundle allowlists. Every key and its default are in the package's own file |
-| `rules/` | The Semgrep rule for this app's storage wrapper, run after the package's React Native rules<br>(`jobs.code.rules`) |
-| `osv-scanner.toml` | Accepted dependency advisories, each with its reasoning |
-| `.mobsf` | Accepted mobsfscan findings |
-| `.gitleaks.toml` | Allowlisted test data for the secret scan |
-| `.github/zizmor.yml` | Accepted workflow findings |
+| `rules/`                 | The Semgrep rule for this app's storage wrapper, run after the package's React Native rules<br>(`jobs.code.rules`)                                             |
+| `osv-scanner.toml`       | Accepted dependency advisories, each with its reasoning                                                                                                        |
+| `.mobsf`                 | Accepted mobsfscan findings                                                                                                                                    |
+| `.gitleaks.toml`         | Allowlisted test data for the secret scan                                                                                                                      |
+| `.github/zizmor.yml`     | Accepted workflow findings                                                                                                                                     |
 
 In CI the same scanners run through the reusable `check-security.yml`, at the
 same commit as the package: the `security` job in `ci.yml` on every change and
@@ -42,44 +42,9 @@ to hide one finding: that hides the next one too.
 
 ### Advisories currently accepted
 
-These osv-scanner advisories are suppressed in `osv-scanner.toml` today, each
-with no clean upgrade available. The two `image-size` ids beside them are
-explained with `auditConfig.ignoreGhsas` in `pnpm-workspace.yaml`.
-
-- **`uuid@7.0.3`** (GHSA-w5hq-g745-h8pq, CVSS 7.5 high) - pulled in through
-  `expo` > `@expo/config-plugins` > `xcode@3.0.1`, which hard-pins the dead
-  7.x line. Unreachable: the only call is `uuid.v4()` during `expo prebuild`,
-  never in the shipped app, and `v4()` is not even an affected function.
-- **`decode-uri-component@0.2.2`** (GHSA-vcc3-ghjq-m6fr, CVSS 6.6 medium) -
-  pulled in through `expo-router` > `query-string@7.1.3`, which cannot take
-  the ESM-only 0.5.0 fix without breaking its own `require()` call. Unlike
-  the entry above, this one **is** reachable at runtime through
-  `query-string.parse()` on an incoming deep link - a denial-of-service
-  surface the owner has knowingly accepted, not one ruled out as unreachable.
-- **`node-forge@1.4.0`** (GHSA-86w9-cpqp-85rv, high) - pulled in through
-  `expo` > `@expo/cli`, directly and through
-  `@expo/code-signing-certificates`. No fixed release exists. Unreachable:
-  only the Expo CLI loads it, on a developer machine or CI runner, and it
-  verifies only signatures it made itself or certificates the developer
-  configured; the shipped app checks update signatures in native code.
-- **`braces@3.0.3`** (GHSA-vfj7-8cjw-p6xm, CVSS 7.5 high) - pulled in through
-  `micromatch@4.0.8`, whose dependents are Metro's file map, Jest, GraphQL
-  codegen, the Lingui CLI and `fast-glob`. No fixed release exists. Unreachable
-  from the app: a deeply nested brace pattern only makes a build, test or
-  codegen process exit, on a developer machine or CI runner, over patterns from
-  the repository's own configuration.
-- **`@graphql-tools/utils@11.2.2`** (GHSA-7mx3-vvmw-hjmv, high) - declared as
-  `^11` by `graphql-yoga` (the mock API), the GraphQL codegen packages and
-  `@graphql-tools/url-loader`'s `delegate` and `wrap`, all devDependencies.
-  The 11.x line has no fixed release; the 12.x copies are on the fixed 12.0.3.
-  Unreachable: the only `mergeDeep` caller is `@graphql-tools/delegate`, under
-  `url-loader`, which codegen never uses (its schema is a local file), and the
-  mock API stitches nothing.
-- **`sprintf-js@1.0.3`** (GHSA-hp3w-g68c-fv3c, CVSS 5.3 medium) - pulled in
-  through Jest coverage's `@istanbuljs/load-nyc-config` > `js-yaml@3` >
-  `argparse@1`. No fixed release exists. Unreachable: only js-yaml's own
-  command-line binary loads `argparse`, nothing here runs it, and `argparse`
-  formats only its own templates.
+None. An advisory accepted here is suppressed in `osv-scanner.toml` and in
+`auditConfig.ignoreGhsas` in `pnpm-workspace.yaml`, with the same reason in
+both, and is listed in this section until its fix can be taken.
 
 ### Accepted findings in the other scanners
 
@@ -121,7 +86,8 @@ generic convention.** `rules/app-storage-wrapper.test.tsx` is deliberately
 uninstantiable snippet code in Semgrep's `<rule-id>.test.tsx` fixture
 convention. Four tools exclude `rules/` for that reason, each with a comment:
 `tsconfig.json`'s `exclude`, `biome.json`'s `files.includes` (`!rules`),
-`eslint.config.mjs`'s `globalIgnores` and `jest.config.ts`'s
+`oxlint.config.mts`'s `ignorePatterns` (from the shared preset) and
+`jest.config.ts`'s
 `testPathIgnorePatterns`. All four are anchored to the repository root, so an
 adopter's own `src/rules/` stays linted and tested. A new tool that walks the
 repository by convention needs the same one-line, root-anchored entry.

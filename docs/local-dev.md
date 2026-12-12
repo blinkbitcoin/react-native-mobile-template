@@ -15,12 +15,12 @@ are the shared tooling's scripts (`setup/` in `@blinkbitcoin/app-tooling`), so
 each target runs `make install` first to put them in `node_modules`. Each is
 idempotent, so re-running any of them on a ready machine changes nothing:
 
-| Target | What it does |
-| --- | --- |
-| `make setup-toolchain` | `mise trust` + `mise install`, watchman (macOS), then `make install` |
-| `make setup-maestro` | Maestro at the version the shared tooling pins (`lib/versions.sh`), into `~/.maestro`, without editing shell profiles |
-| `make setup-android` | SDK command-line tools, React Native's SDK pins, AGP's fallback packages, the `Pixel_10_API_36` emulator |
-| `make setup-ios` | Checks Xcode (selected, first launch, licence), installs the iOS runtime and CocoaPods |
+| Target                 | What it does                                                                                                          |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `make setup-toolchain` | `mise trust` + `mise install`, watchman (macOS), then `make install`                                                  |
+| `make setup-maestro`   | Maestro at the version the shared tooling pins (`lib/versions.sh`), into `~/.maestro`, without editing shell profiles |
+| `make setup-android`   | SDK command-line tools, React Native's SDK pins, AGP's fallback packages, the `Pixel_10_API_36` emulator              |
+| `make setup-ios`       | Checks Xcode (selected, first launch, licence), installs the iOS runtime and CocoaPods                                |
 
 `make setup-android` records `ANDROID_HOME` in `.env.local`, and `.mise.toml`
 derives the SDK's `platform-tools`, `emulator` and `cmdline-tools` directories
@@ -50,21 +50,21 @@ mise trust && mise install
 `mise trust` is needed once per clone: mise refuses to read a `.mise.toml` it
 has not been told to trust.
 
-| Tool | Pinned to | Needed by |
-| --- | --- | --- |
-| node | 24 | the app, Metro, every script |
-| pnpm | 12 | installs. Any other package manager is refused by `only-allow pnpm` |
-| java | temurin-17 | Gradle and Maestro |
-| ruby | 3.3 | fastlane and CocoaPods |
-| typos | 1.50.1 | `make check-spell` |
-| gitleaks | 8.30.1 | `make check-secrets`, the pre-commit hook |
+| Tool     | Pinned to  | Needed by                                                           |
+| -------- | ---------- | ------------------------------------------------------------------- |
+| node     | 24         | the app, Metro, every script                                        |
+| pnpm     | 12         | installs. Any other package manager is refused by `only-allow pnpm` |
+| java     | temurin-17 | Gradle and Maestro                                                  |
+| ruby     | 3.3        | fastlane and CocoaPods                                              |
+| typos    | 1.52.2     | `make check-spell`                                                  |
+| gitleaks | 8.30.1     | `make check-secrets`, the pre-commit hook                           |
 
 `typos` is pinned rather than `latest` so this repo and
 `shared-workflows` can never disagree about what counts as a typo.
 
 mise's `[env]` block also exports `EXPO_NO_TELEMETRY=1`, `LANG=en_US.UTF-8` when
 your shell sets no locale (fastlane and CocoaPods need UTF-8), and `APP_PORT_BASE`
-(see [Ports](#ports)), puts `node_modules/.bin` on `PATH` (so `biome`, `eslint`
+(see [Ports](#ports)), puts `node_modules/.bin` on `PATH` (so `biome`, `oxlint`
 and `expo` run without a `pnpm exec` prefix), and loads `.env.local` if you have
 one — a gitignored file for per-machine overrides. There is no `.envrc`: see
 [ADR 0007](https://github.com/blinkbitcoin/shared-workflows/blob/main/docs/decisions/app-0007-mise-not-nix.md) for why direnv
@@ -113,21 +113,21 @@ Nothing here hardcodes a port. Every one is `APP_PORT_BASE` (default `8080`)
 plus a fixed offset, so a second worktree of this repo runs side by side with
 the first by moving a single variable:
 
-| Variable | Default | Offset | What listens |
-| --- | --- | --- | --- |
-| `APP_PORT_BASE` | `8080` | — | the base every other port derives from |
-| `METRO_PORT` | `8081` | +1 | Metro / the Expo dev server (`make dev`) |
-| `MOCK_API_PORT` | `8082` | +2 | the graphql-yoga mock API (`make dev-api`) |
-| `WEB_PREVIEW_PORT` | `8083` | +3 | `expo serve dist`, the Playwright preview server (web target) |
+| Variable           | Default | Offset | What listens                                                  |
+| ------------------ | ------- | ------ | ------------------------------------------------------------- |
+| `APP_PORT_BASE`    | `8080`  | —      | the base every other port derives from                        |
+| `METRO_PORT`       | `8081`  | +1     | Metro / the Expo dev server (`make dev`)                      |
+| `MOCK_API_PORT`    | `8082`  | +2     | the graphql-yoga mock API (`make dev-api`)                    |
+| `WEB_PREVIEW_PORT` | `8083`  | +3     | `expo serve dist`, the Playwright preview server (web target) |
 
 Metro's offset is `+1` on purpose: `8081` is Expo's own default and the port the
 `expo-development-client` deep link assumes, so the default base leaves every
 existing instruction true.
 
 The `ports` program of `@blinkbitcoin/app-tooling` is the table, and it is the only thing that derives a port.
-`.mise.toml`'s `[env]` exports `APP_PORT_BASE` — the *input* — and nothing else;
+`.mise.toml`'s `[env]` exports `APP_PORT_BASE` — the _input_ — and nothing else;
 the Makefile's run targets `eval "$(pnpm exec ports --sh)"` to get the
-three *outputs*, and so does the `check:unused` script, because knip loads
+three _outputs_, and so does the `check:unused` script, because knip loads
 `playwright.config.ts`. Keeping one producer is not tidiness: a mirrored
 `METRO_PORT=8081` sitting in the environment is indistinguishable from a
 deliberate override, and `APP_PORT_BASE=8090` would then quietly do nothing.
@@ -147,13 +147,13 @@ APP_PORT_BASE=8090 make dev-api   # 8092
 APP_PORT_BASE=8090 make dev       # 8091
 ```
 
-A worktree may also live *inside* the checkout: Claude Code puts its own under
+A worktree may also live _inside_ the checkout: Claude Code puts its own under
 `.claude/worktrees/<name>/`. Every tool that walks the tree (Jest, Metro,
-ESLint, Biome, knip, tsc, typos, Semgrep, CodeQL) skips that directory, so
+oxlint, Biome, knip, tsc, typos, Semgrep, CodeQL) skips that directory, so
 `make check` and `make test-unit` in the main checkout see only its own files.
 See [quality.md](quality.md#worktrees-inside-the-checkout-are-not-this-checkout).
 
-`EXPO_PUBLIC_API_URL` is the one value that is *not* exported by mise either:
+`EXPO_PUBLIC_API_URL` is the one value that is _not_ exported by mise either:
 Expo bakes it into the bundle, so `.env.development` carries the mock API's
 default URL for a bare `expo start`, and the Makefile's run targets export the
 derived one over it.
@@ -231,11 +231,11 @@ app adds only the post-merge and post-checkout installs. (`make install` also
 runs `bundle install` into `vendor/bundle`; `NO_BUNDLE=1 make install` skips
 that half.)
 
-| Hook | Runs |
-| --- | --- |
-| `pre-commit` | Biome check with `--write` on staged files, ESLint on staged `src/**/*.{ts,tsx}`, typos on staged files,<br>gitleaks on the staged diff |
-| `commit-msg` | commitlint on the message |
-| `pre-push` | `pnpm check:types`, `pnpm check:unused`, and Jest limited to what changed since `origin/main` |
+| Hook                          | Runs                                                                                                                                                |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pre-commit`                  | Biome check with `--write` on staged files, oxlint on staged JavaScript and TypeScript, typos on staged files,<br>gitleaks on the staged diff       |
+| `commit-msg`                  | commitlint on the message                                                                                                                           |
+| `pre-push`                    | `pnpm check:types`, `pnpm check:unused`, and Jest limited to what changed since `origin/main`                                                       |
 | `post-merge`, `post-checkout` | Reinstall dependencies when the lockfile changed between the two revisions<br>(the shared tooling package's `hooks/install-if-lockfile-changed.sh`) |
 
 Escape hatches, for when a hook is wrong and you know why:
@@ -255,21 +255,21 @@ commits already passed the hook once.
 
 ## Troubleshooting
 
-| Symptom | Fix |
-| --- | --- |
-| Metro serves stale JS, or a module resolves oddly | `pnpm start --clear`, or `make clean` for the caches and generated projects |
-| `Watchman` errors, or file changes are not picked up | `watchman watch-del-all`, then restart Metro. `make doctor` checks watchman is installed |
-| iOS build fails on a pod that was just added | `make prebuild`, which reruns pod install, or delete `ios/` and let `make dev-ios` regenerate it |
-| `make check-expo-health` warns about Expo SDK drift | `pnpm expo install --check` is the fix path, once `minimumReleaseAge` lets the patch in. The drift is a warning,<br>not a failure: [ADR 0012](https://github.com/blinkbitcoin/shared-workflows/blob/main/docs/decisions/app-0012-expo-sdk-drift-is-advisory.md) says why. Genuine exceptions go in `expo.install.exclude` in `package.json` |
-| A `pnpm install` fails on a package that is too new | `minimumReleaseAge` in `pnpm-workspace.yaml` is 1 day.<br>Wait, or add an exact `name@version` entry to `minimumReleaseAgeExclude` with a comment saying why |
-| A `pnpm install` fails with a trust-policy / provenance-downgrade error | `trustPolicy: no-downgrade` in `pnpm-workspace.yaml`.<br>pnpm compares publish dates across every major of a package, so a later, stronger release can still read as a downgrade.<br>Confirm with `pnpm audit` that the package is not actually vulnerable, then add an exact `name@version` entry<br>to `trustPolicyExclude` with a comment saying why |
-| `Cannot find native module 'HelloNative'` | You are on web or in Expo Go. Build a dev client: `make dev-ios` or `make dev-android` |
-| The app cannot reach the API on Android | The emulator needs `10.0.2.2`. See above |
-| The dev client sits on its launcher screen | Open the `expo-development-client` deep link. See above |
-| Type errors in `src/graphql/generated/` | Do not edit it. Run `make gen-graphql`.<br>It imports `@graphql-typed-document-node/core`, which is why that package is a direct dependency |
-| A release Android build dies in `createBundleReleaseJsAndAssets` with "Cannot find module 'babel-preset-expo'" | `publicHoistPattern` in `pnpm-workspace.yaml` exists for this. Do not remove that entry. See [quality.md](quality.md) |
-| A script fails now and then with status 139, e.g. `grep failed with status 139` from `make verify-ios` | A `LC_ALL=C cmd` prefix crashing a Homebrew bash in a forked subshell (CoreFoundation is not fork-safe).<br>Write `env LC_ALL=C cmd`; `check-shell-locale` (`make check-ci`) enforces it. See the [family rules](../AGENTS.md#family-rules) |
-| `make check-release` says to run `bundle install` | You skipped the Ruby half of `make install` (`NO_BUNDLE=1`, or an older clone).<br>Re-run `make install`. Ruby gems are not committed |
+| Symptom                                                                                                        | Fix                                                                                                                                                                                                                                                                                                                                                     |
+| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Metro serves stale JS, or a module resolves oddly                                                              | `pnpm start --clear`, or `make clean` for the caches and generated projects                                                                                                                                                                                                                                                                             |
+| `Watchman` errors, or file changes are not picked up                                                           | `watchman watch-del-all`, then restart Metro. `make doctor` checks watchman is installed                                                                                                                                                                                                                                                                |
+| iOS build fails on a pod that was just added                                                                   | `make prebuild`, which reruns pod install, or delete `ios/` and let `make dev-ios` regenerate it                                                                                                                                                                                                                                                        |
+| `make check-expo-health` warns about Expo SDK drift                                                            | `pnpm expo install --check` is the fix path, once `minimumReleaseAge` lets the patch in. The drift is a warning,<br>not a failure: [ADR 0012](https://github.com/blinkbitcoin/shared-workflows/blob/main/docs/decisions/app-0012-expo-sdk-drift-is-advisory.md) says why. Genuine exceptions go in `expo.install.exclude` in `package.json`             |
+| A `pnpm install` fails on a package that is too new                                                            | `minimumReleaseAge` in `pnpm-workspace.yaml` is 1 day.<br>Wait, or add an exact `name@version` entry to `minimumReleaseAgeExclude` with a comment saying why                                                                                                                                                                                            |
+| A `pnpm install` fails with a trust-policy / provenance-downgrade error                                        | `trustPolicy: no-downgrade` in `pnpm-workspace.yaml`.<br>pnpm compares publish dates across every major of a package, so a later, stronger release can still read as a downgrade.<br>Confirm with `pnpm audit` that the package is not actually vulnerable, then add an exact `name@version` entry<br>to `trustPolicyExclude` with a comment saying why |
+| `Cannot find native module 'HelloNative'`                                                                      | You are on web or in Expo Go. Build a dev client: `make dev-ios` or `make dev-android`                                                                                                                                                                                                                                                                  |
+| The app cannot reach the API on Android                                                                        | The emulator needs `10.0.2.2`. See above                                                                                                                                                                                                                                                                                                                |
+| The dev client sits on its launcher screen                                                                     | Open the `expo-development-client` deep link. See above                                                                                                                                                                                                                                                                                                 |
+| Type errors in `src/graphql/generated/`                                                                        | Do not edit it. Run `make gen-graphql`.<br>It imports `@graphql-typed-document-node/core`, which is why that package is a direct dependency                                                                                                                                                                                                             |
+| A release Android build dies in `createBundleReleaseJsAndAssets` with "Cannot find module 'babel-preset-expo'" | `publicHoistPattern` in `pnpm-workspace.yaml` exists for this. Do not remove that entry. See [quality.md](quality.md)                                                                                                                                                                                                                                   |
+| A script fails now and then with status 139, e.g. `grep failed with status 139` from `make verify-ios`         | A `LC_ALL=C cmd` prefix crashing a Homebrew bash in a forked subshell (CoreFoundation is not fork-safe).<br>Write `env LC_ALL=C cmd`; `check-shell-locale` (`make check-ci`) enforces it. See the [family rules](../AGENTS.md#family-rules)                                                                                                             |
+| `make check-release` says to run `bundle install`                                                              | You skipped the Ruby half of `make install` (`NO_BUNDLE=1`, or an older clone).<br>Re-run `make install`. Ruby gems are not committed                                                                                                                                                                                                                   |
 
 ## Editors
 
@@ -277,10 +277,10 @@ The repo commits `.editorconfig` (LF, UTF-8, two-space indent, tabs in the
 `Makefile`, four spaces in Swift, Kotlin and Gradle files) and no editor
 settings. Biome reads it, through `formatter.useEditorconfig`.
 
-For VS Code or Cursor, install the Biome extension and the ESLint extension,
-set Biome as the default formatter, and turn format-on-save on. The two are
-not interchangeable here: Biome formats and does the generic linting, ESLint
-only carries React and Expo semantic rules. The ownership split is in
+For VS Code or Cursor, install the Biome extension and the oxc extension
+(oxlint), set Biome as the default formatter, and turn format-on-save on. The
+two are not interchangeable here: Biome formats and does the generic linting,
+oxlint only carries React and Expo semantic rules. The ownership split is in
 [quality.md](quality.md).
 
 TypeScript path aliases (`@/*` to `src/*`) come from `tsconfig.json`, so any

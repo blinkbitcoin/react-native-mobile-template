@@ -1,7 +1,7 @@
 # Store accounts and credentials
 
 How to get an account on each store, what credentials to create, and which
-repository secret or variable each one becomes. For *how a release runs* once
+repository secret or variable each one becomes. For _how a release runs_ once
 these exist, see [release-runbook.md](release-runbook.md).
 
 Links below are entry points rather than deep links, with the path to follow
@@ -12,11 +12,11 @@ stable for years and the navigation is easier to re-find than a dead anchor.
 
 Not to start with. There are three tiers, and only the last needs an account.
 
-| Repository variables set | What a push to `main` does | What it needs |
-| --- | --- | --- |
-| None | Builds both platforms unsigned, runs both verify gates, publishes a GitHub pre-release | Nothing |
-| `IOS_SIGNING_ENABLED` / `ANDROID_SIGNING_ENABLED` | Signs and exports a real `.ipa` and `.aab` | Certificates and a keystore |
-| `STORE_UPLOADS_ENABLED` | Uploads to TestFlight and Play | Full store accounts |
+| Repository variables set                          | What a push to `main` does                                                             | What it needs               |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------- |
+| None                                              | Builds both platforms unsigned, runs both verify gates, publishes a GitHub pre-release | Nothing                     |
+| `IOS_SIGNING_ENABLED` / `ANDROID_SIGNING_ENABLED` | Signs and exports a real `.ipa` and `.aab`                                             | Certificates and a keystore |
+| `STORE_UPLOADS_ENABLED`                           | Uploads to TestFlight and Play                                                         | Full store accounts         |
 
 Uploading implies signing, so the middle tier cannot be skipped by accident.
 
@@ -38,12 +38,12 @@ rotation, and — on Apple — isolates less than you would expect.
 The two stores are not equally separable, and that should drive the order you
 do things in.
 
-| | Google Play | Apple |
-| --- | --- | --- |
-| New app under an existing account | Yes | Yes |
-| Credential scoped to one app | **Yes** — per-app permissions for a service account | Partial — see below |
-| Signing material shared with production | No — each app gets its own upload key | **Yes** — distribution certificates are team-wide |
-| Verdict | Genuine isolation, do it | Workable, with one hazard to respect |
+|                                         | Google Play                                         | Apple                                             |
+| --------------------------------------- | --------------------------------------------------- | ------------------------------------------------- |
+| New app under an existing account       | Yes                                                 | Yes                                               |
+| Credential scoped to one app            | **Yes** — per-app permissions for a service account | Partial — see below                               |
+| Signing material shared with production | No — each app gets its own upload key               | **Yes** — distribution certificates are team-wide |
+| Verdict                                 | Genuine isolation, do it                            | Workable, with one hazard to respect              |
 
 ### The Apple hazard, stated plainly
 
@@ -99,15 +99,15 @@ for identifiers, devices and certificates.
 
 ### What you end up with
 
-| Value | Where it came from | Repo secret or variable |
-| --- | --- | --- |
-| Key ID | Step 3 | `ASC_KEY_ID` (secret) |
-| Issuer ID | Step 3, one per team | `ASC_ISSUER_ID` (secret) |
-| The `.p8`, base64-encoded | Step 3 | `ASC_KEY_P8_BASE64` (secret) |
-| match passphrase | Step 4 | `MATCH_PASSWORD` (secret) |
-| match repo URL and access token | Step 4 | `MATCH_GIT_URL`, `MATCH_GIT_BASIC_AUTHORIZATION` |
-| Bundle identifier | Step 1 | `IOS_BUNDLE_ID` (variable) |
-| TestFlight group name | Step 5 | `TESTFLIGHT_INTERNAL_GROUP` (variable) |
+| Value                           | Where it came from   | Repo secret or variable                          |
+| ------------------------------- | -------------------- | ------------------------------------------------ |
+| Key ID                          | Step 3               | `ASC_KEY_ID` (secret)                            |
+| Issuer ID                       | Step 3, one per team | `ASC_ISSUER_ID` (secret)                         |
+| The `.p8`, base64-encoded       | Step 3               | `ASC_KEY_P8_BASE64` (secret)                     |
+| match passphrase                | Step 4               | `MATCH_PASSWORD` (secret)                        |
+| match repo URL and access token | Step 4               | `MATCH_GIT_URL`, `MATCH_GIT_BASIC_AUTHORIZATION` |
+| Bundle identifier               | Step 1               | `IOS_BUNDLE_ID` (variable)                       |
+| TestFlight group name           | Step 5               | `TESTFLIGHT_INTERNAL_GROUP` (variable)           |
 
 Base64 the key with `base64 -i AuthKey_XXXX.p8 | tr -d '\n'` and paste the
 result. `scripts/release/decode-secrets.sh` turns it back into a file on the
@@ -130,10 +130,12 @@ check the current policy rather than taking that on trust.
    first upload.
 2. **Generate an upload keystore** (`cred-upload-keystore`), fresh for this
    app — do not reuse production's:
+
    ```bash
    keytool -genkeypair -v -keystore upload.keystore -alias upload \
      -keyalg RSA -keysize 2048 -validity 10000
    ```
+
    Then enrol in [Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756)
    (`google-play-app-signing`), which lets Google hold the release key while
    you hold only the upload key. Losing an upload key is recoverable; losing
@@ -150,13 +152,13 @@ check the current policy rather than taking that on trust.
 
 ### What you end up with
 
-| Value | Where it came from | Repo secret or variable |
-| --- | --- | --- |
-| Service account JSON | Step 3, scoped in step 4 | `PLAY_SERVICE_ACCOUNT_JSON` (secret) |
-| Upload keystore, base64-encoded | Step 2 | `ANDROID_UPLOAD_KEYSTORE_BASE64` (secret) |
-| Keystore password, key alias, key password | Step 2 | `ANDROID_UPLOAD_KEYSTORE_PASSWORD`,<br>`ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD` |
-| Application id | Step 1 | `ANDROID_PACKAGE` (variable) |
-| Upload certificate SHA-256 | `keytool -list -v -keystore upload.keystore` | `ANDROID_UPLOAD_CERT_SHA256` (variable) |
+| Value                                      | Where it came from                           | Repo secret or variable                                                                          |
+| ------------------------------------------ | -------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Service account JSON                       | Step 3, scoped in step 4                     | `PLAY_SERVICE_ACCOUNT_JSON` (secret)                                                             |
+| Upload keystore, base64-encoded            | Step 2                                       | `ANDROID_UPLOAD_KEYSTORE_BASE64` (secret)                                                        |
+| Keystore password, key alias, key password | Step 2                                       | `ANDROID_UPLOAD_KEYSTORE_PASSWORD`,<br>`ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD` |
+| Application id                             | Step 1                                       | `ANDROID_PACKAGE` (variable)                                                                     |
+| Upload certificate SHA-256                 | `keytool -list -v -keystore upload.keystore` | `ANDROID_UPLOAD_CERT_SHA256` (variable)                                                          |
 
 `ANDROID_UPLOAD_CERT_SHA256` is worth setting even though it is optional:
 without it `verify-android.sh` reports the signature check as `skip`, and the
@@ -232,12 +234,12 @@ at registration and cannot be changed afterwards, so pick it deliberately.
 
 ### What you end up with
 
-| Value | Where it came from | Repo secret or variable |
-| --- | --- | --- |
-| Client ID | Step 3 | `HUAWEI_CLIENT_ID` (secret) |
-| Client Secret | Step 3, shown once | `HUAWEI_CLIENT_SECRET` (secret) |
-| App ID | Step 2, under the app's information page | `HUAWEI_APP_ID` (variable) |
-| Uploads on or off | Your choice; off until set | `HUAWEI_UPLOADS_ENABLED` (variable) |
+| Value             | Where it came from                       | Repo secret or variable             |
+| ----------------- | ---------------------------------------- | ----------------------------------- |
+| Client ID         | Step 3                                   | `HUAWEI_CLIENT_ID` (secret)         |
+| Client Secret     | Step 3, shown once                       | `HUAWEI_CLIENT_SECRET` (secret)     |
+| App ID            | Step 2, under the app's information page | `HUAWEI_APP_ID` (variable)          |
+| Uploads on or off | Your choice; off until set               | `HUAWEI_UPLOADS_ENABLED` (variable) |
 
 The client id and secret pair is **team-level**: it authenticates against the
 Connect API for the whole developer account, and what it can reach is decided
@@ -271,13 +273,13 @@ already done and only the credential exchange is new.
 
 ## Rotation, and what to do when something leaks
 
-| Credential | Rotate by | Blast radius if leaked |
-| --- | --- | --- |
-| `ASC_KEY_P8_BASE64` | Revoke the key in App Store Connect, issue a new one | Every app the key's role can reach — narrow it to one app |
-| `MATCH_PASSWORD` | Re-encrypt the match repo with a new passphrase | The certificates in that repo, which are team-wide |
-| `PLAY_SERVICE_ACCOUNT_JSON` | Delete the key in Google Cloud, add a new one | Only the apps the account was granted in Play Console |
-| `ANDROID_UPLOAD_KEYSTORE_BASE64` | Request an upload key reset in Play Console | Uploads only, if Play App Signing is on. Otherwise the app |
-| `HUAWEI_CLIENT_SECRET` | Delete the API client in AppGallery Connect, create a new one | Whatever the client's roles reach — the pair is team-level, so scope the roles |
+| Credential                       | Rotate by                                                     | Blast radius if leaked                                                         |
+| -------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `ASC_KEY_P8_BASE64`              | Revoke the key in App Store Connect, issue a new one          | Every app the key's role can reach — narrow it to one app                      |
+| `MATCH_PASSWORD`                 | Re-encrypt the match repo with a new passphrase               | The certificates in that repo, which are team-wide                             |
+| `PLAY_SERVICE_ACCOUNT_JSON`      | Delete the key in Google Cloud, add a new one                 | Only the apps the account was granted in Play Console                          |
+| `ANDROID_UPLOAD_KEYSTORE_BASE64` | Request an upload key reset in Play Console                   | Uploads only, if Play App Signing is on. Otherwise the app                     |
+| `HUAWEI_CLIENT_SECRET`           | Delete the API client in AppGallery Connect, create a new one | Whatever the client's roles reach — the pair is team-level, so scope the roles |
 
 Two things follow from that table. Scope the App Store Connect key to one app,
 because it is the one Apple credential whose reach you control. And turn on
@@ -364,6 +366,6 @@ the plugin's `store-setup/references/walkthrough.md`: a conceptual transcript
 of one session in browser-pause mode, from the identifiers gate to a
 submittable listing.
 
-This page stays the source of truth for what each credential *is* and where
+This page stays the source of truth for what each credential _is_ and where
 it comes from; the skill is the source of truth for the order to do it in and
 how to get there.

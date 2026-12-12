@@ -1,8 +1,7 @@
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 
 test('an unknown path renders the not-found route, whose link goes home', async () => {
-  const router = renderRouter('src/app', { initialUrl: '/no-such-route' });
-  await router;
+  const router = await renderRouter('src/app', { initialUrl: '/no-such-route' });
 
   expect(screen.getByTestId('not-found-screen')).toBeOnTheScreen();
   // Pressing it, rather than only reading the label, is what pins the target:

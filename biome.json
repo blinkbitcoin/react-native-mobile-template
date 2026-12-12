@@ -1,11 +1,14 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.11/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "extends": ["@blinkbitcoin/app-tooling/expo/biome"],
   "files": {
     "includes": ["!src/graphql/generated", "!src/i18n/locales/**/messages.ts", "!**/*.po"]
   },
   "linter": {
     "rules": {
+      "correctness": {
+        "noReactNativeRawText": { "level": "error", "options": { "skip": ["AppText"] } }
+      },
       "style": {
         "noRestrictedImports": {
           "level": "error",

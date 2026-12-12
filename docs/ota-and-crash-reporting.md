@@ -3,10 +3,10 @@
 Two separate concerns that share one page because they are the two things
 people expect to find wired and find deliberately unwired.
 
-| Concern | State in this template |
-| --- | --- |
-| Over-the-air updates | Fully implemented, **off by default**. One variable turns it on |
-| Crash reporting | A typed adapter with a no-op default. No vendor, no SDK, no account |
+| Concern              | State in this template                                              |
+| -------------------- | ------------------------------------------------------------------- |
+| Over-the-air updates | Fully implemented, **off by default**. One variable turns it on     |
+| Crash reporting      | A typed adapter with a no-op default. No vendor, no SDK, no account |
 
 ## OTA updates
 
@@ -43,11 +43,11 @@ nothing phones home until you decide otherwise.
 
 Three call sites already report into it:
 
-| Call site | Reports |
-| --- | --- |
-| `src/components/Providers.tsx` | The `ErrorBoundary`'s `onError`, so every render error is captured |
-| `src/app/_layout.tsx` | `ErrorUtils.setGlobalHandler` at module scope, with `{ isFatal }`, chaining to the previous handler |
-| `src/graphql/links/error.ts` | Network errors on a GraphQL operation, with the operation name |
+| Call site                      | Reports                                                                                             |
+| ------------------------------ | --------------------------------------------------------------------------------------------------- |
+| `src/components/Providers.tsx` | The `ErrorBoundary`'s `onError`, so every render error is captured                                  |
+| `src/app/_layout.tsx`          | `ErrorUtils.setGlobalHandler` at module scope, with `{ isFatal }`, chaining to the previous handler |
+| `src/graphql/links/error.ts`   | Network errors on a GraphQL operation, with the operation name                                      |
 
 Add `setUser` calls in your auth flow when you have a user id worth attaching.
 
@@ -63,8 +63,12 @@ module body runs.
 import { setCrashReporter } from '@/lib/crash-reporting';
 // ... vendor init here ...
 setCrashReporter({
-  captureException: (error, context) => { /* vendor call */ },
-  setUser: (id) => { /* vendor call, id === null means signed out */ },
+  captureException: (error, context) => {
+    /* vendor call */
+  },
+  setUser: (id) => {
+    /* vendor call, id === null means signed out */
+  },
 });
 ```
 
@@ -113,11 +117,11 @@ current API against the package's own documentation.
 
 This is the part people forget, so here is exactly what exists today.
 
-| Symbol kind | Where it is produced | Uploaded today |
-| --- | --- | --- |
-| iOS dSYMs | Inside the archive, at `<out>/<scheme>.xcarchive/dSYMs/` | No |
-| JavaScript source maps | Not produced or retained by any lane or script in this repo | No |
-| Android mapping | Not produced or retained by any lane or script in this repo | No |
+| Symbol kind            | Where it is produced                                        | Uploaded today |
+| ---------------------- | ----------------------------------------------------------- | -------------- |
+| iOS dSYMs              | Inside the archive, at `<out>/<scheme>.xcarchive/dSYMs/`    | No             |
+| JavaScript source maps | Not produced or retained by any lane or script in this repo | No             |
+| Android mapping        | Not produced or retained by any lane or script in this repo | No             |
 
 The dSYMs are already load-bearing for verification: the `ios verify` lane
 passes the archive's own `dSYMs/` directory to
@@ -166,12 +170,12 @@ ecosystem. Otherwise the static-frameworks tax buys nothing.
 
 ## Choosing
 
-| | Sentry | Crashlytics |
-| --- | --- | --- |
-| Native footprint | One config plugin | Firebase app plus Crashlytics, plus static frameworks on iOS |
-| JavaScript stack traces | Good, given source maps | Weaker for the JavaScript layer |
-| Cost | Paid past a free tier | Free |
-| Fits this template | Yes, adapter plus plugin | Yes, after the `expo-build-properties` change |
+|                         | Sentry                   | Crashlytics                                                  |
+| ----------------------- | ------------------------ | ------------------------------------------------------------ |
+| Native footprint        | One config plugin        | Firebase app plus Crashlytics, plus static frameworks on iOS |
+| JavaScript stack traces | Good, given source maps  | Weaker for the JavaScript layer                              |
+| Cost                    | Paid past a free tier    | Free                                                         |
+| Fits this template      | Yes, adapter plus plugin | Yes, after the `expo-build-properties` change                |
 
 Either way, the app-side change is one file: the adapter. That is the point of
 the slot.

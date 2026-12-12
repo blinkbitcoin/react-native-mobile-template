@@ -1,3 +1,5 @@
+min_version = "2026.9.7"
+
 # Tool versions for humans and CI (jdx/mise-action reads this file).
 # Node/pnpm/java/ruby are what the app, Metro, Gradle and fastlane need;
 # the rest are linters used by `make check`.
@@ -6,24 +8,21 @@ node = "24"
 pnpm = "12"
 java = "temurin-17"
 ruby = "3.3"
-# Pinned, not "latest": shared-workflows pins the same version, so the two
-# repos can never disagree about what counts as a typo.
-typos = "1.50.1"
 # The shared E2E scripts behind `make test-e2e-ios` and `make test-e2e-android`
 # read the app id and the URL scheme out of `expo config` with it. Same pin as
 # shared-workflows (packages/app-tooling/versions.json).
 yq = "4.53.6"
-# Same pin as shared-workflows (packages/app-tooling/versions.json); the
-# pre-commit hook runs it directly. actionlint, shellcheck and zizmor are not
-# pinned here: `make check-ci` runs them through the shared check-ci.sh at the
-# versions shared-workflows pins.
-gitleaks = "8.30.1"
 # Security scanners. Pinned for the same reason as the linters above: CI and a
 # laptop must agree about what counts as a finding.
 osv-scanner = "2.6.0"
 semgrep = "1.177.0"
 # The same pypi backend semgrep installs through.
 "pypi:mobsfscan" = "1.0.1"
+# app-tooling:start - the shared hooks' tools at the versions shared-workflows pins
+# (versions.json). sync-tooling rewrites these lines on every run.
+typos = "1.52.2"
+gitleaks = "8.30.1"
+# app-tooling:end
 
 [env]
 # Expo telemetry off everywhere. ANDROID_HOME is deliberately not set here: it is
@@ -39,7 +38,7 @@ LANG = "{{ env.LANG | default(value='en_US.UTF-8') }}"
 # mise evaluates these directives top to bottom, and `_.path` below reads
 # ANDROID_HOME from it.
 _.file = [".env.local"]
-# Locally installed CLIs (biome, eslint, expo, ...) on PATH, so they run without
+# Locally installed CLIs (biome, oxlint, expo, ...) on PATH, so they run without
 # a `pnpm exec` prefix. This is the useful half of a direnv `.envrc`; see
 # https://github.com/blinkbitcoin/shared-workflows/blob/main/docs/decisions/app-0007-mise-not-nix.md.
 #

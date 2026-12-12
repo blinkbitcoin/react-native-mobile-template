@@ -9,8 +9,7 @@ import { StyleSheet } from 'react-native';
 jest.mock('expo-font', () => ({ ...jest.requireActual('expo-font'), isLoaded: () => true }));
 
 test('every tab has an icon, filled on the active tab and outlined on the rest', async () => {
-  const router = renderRouter('src/app', { initialUrl: '/' });
-  await router;
+  const router = await renderRouter('src/app', { initialUrl: '/' });
 
   // The tab bar renders every icon twice, once `focused` and once not, and
   // cross-fades the two layers by opacity. The one a user sees is the layer at

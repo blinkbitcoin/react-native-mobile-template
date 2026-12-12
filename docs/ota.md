@@ -23,14 +23,14 @@ there too. This page holds what this app sets. The store path is
 
 One variable, `OTA_ENABLED`, read in three places:
 
-| Place | Effect when `OTA_ENABLED` is not `true` |
-| --- | --- |
-| `app.config.ts` | `updates: { enabled: false }`: no URL, certificate or update check is compiled into the binary |
-| `.github/workflows/cd-{internal,beta,production}.yml` | the callers pass `ota-enabled: vars.OTA_ENABLED == 'true'`; the pipeline skips its OTA job |
-| `.github/workflows/cd-ota-hotfix.yml` | the publish job is skipped |
+| Place                                                 | Effect when `OTA_ENABLED` is not `true`                                                        |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `app.config.ts`                                       | `updates: { enabled: false }`: no URL, certificate or update check is compiled into the binary |
+| `.github/workflows/cd-{internal,beta,production}.yml` | the callers pass `ota-enabled: vars.OTA_ENABLED == 'true'`; the pipeline skips its OTA job     |
+| `.github/workflows/cd-ota-hotfix.yml`                 | the publish job is skipped                                                                     |
 
 A repository variable is never automatically an environment variable, so the
-callers forward `OTA_ENABLED` and `EXPO_UPDATES_URL` through their
+callers forward `OTA_ENABLED`, `EXPO_UPDATES_URL` and `EXPO_APP_ID` through their
 `environment-variables` input. Without that, the binary would compile with
 updates off while the OTA jobs published happily, and no installed app would
 ever receive an update. Leaving OTA off is a supported end state.
@@ -62,15 +62,18 @@ ever receive an update. Leaving OTA off is a supported end state.
    only reach a binary compiled with `OTA_ENABLED=true` and the right
    certificate; turning the variable on does not retrofit apps in the field.
 
-| Name | Kind | Value |
-| --- | --- | --- |
-| `OTA_ENABLED` | repo variable | `true` |
-| `EXPO_UPDATES_URL` | repo variable | the server's public origin, byte-identical to its `EOO_BASE_URL` |
-| `OTA_CLI_VERSION` | repo variable | the exact `eoas` version; the publish script refuses to run unpinned |
-| `OTA_PUBLISH_TOKEN` | secret, per environment | one of the server's `EOO_TOKENS` |
+| Name                | Kind                    | Value                                                                |
+| ------------------- | ----------------------- | -------------------------------------------------------------------- |
+| `OTA_ENABLED`       | repo variable           | `true`                                                               |
+| `EXPO_UPDATES_URL`  | repo variable           | the server's public origin, byte-identical to its `EOO_BASE_URL`     |
+| `EXPO_APP_ID`       | repo variable           | the app's identifier on the server, sent as the `expo-app-id` header |
+| `OTA_PUBLISH_TOKEN` | secret, per environment | one of the server's `EOO_TOKENS`                                     |
 
 Scope `OTA_PUBLISH_TOKEN` to the `internal`, `beta` and `production` GitHub
-Environments, so a leaked internal token cannot publish to production.
+Environments, so a leaked internal token cannot publish to production. The
+`eoas` version is the one the shared workflows pin (their `ota-cli-version`
+default), so the callers pass none: an unset variable passed through would
+override that pin with an empty string.
 `EXPO_UPDATES_URL` also feeds the post-publish manifest check, which fails a
 publish that serves nothing.
 

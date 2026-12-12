@@ -1,12 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": [
-    "lingui.config.ts",
-    "src/app/**/*.tsx",
-    "plugins/*.ts",
-    "modules/*/index.ts",
-    "scripts/**/*.mjs"
-  ],
+  "entry": ["src/app/**/*.tsx", "plugins/*.ts", "modules/*/index.ts", "scripts/**/*.mjs"],
   "project": [
     "*.{ts,tsx}",
     "src/**/*.{ts,tsx}",
@@ -21,16 +15,17 @@
     "expo-system-ui",
     "expo-doctor",
     "@commitlint/cli",
-    "@mswjs/interceptors"
+    "@mswjs/interceptors",
+    "babel-preset-expo",
+    "babel-jest"
   ],
-  "ignoreBinaries": ["eval", "typos", "make", "mise"],
+  "ignoreBinaries": ["typos", "make", "mise"],
   "jest": {
     "config": "jest.config.ts"
   },
   "expo": true,
   "graphql-codegen": true,
   "playwright": true,
-  "ignoreUnresolved": ["babel-jest"],
   "ignoreExportsUsedInFile": true,
   "tags": ["-knipignore"]
 }

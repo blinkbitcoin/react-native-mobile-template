@@ -32,9 +32,11 @@ and `publish-store-listing.yml`. The hotfix is one call to `publish-ota.yml`.
   evaluates each pipeline the way GitHub decides it. `scripts/release-workflows.test.mjs`
   here holds what a caller still decides: the groups, the permissions, the
   inputs, the dispatch chain around them, the beta gate and the push filter.
-- **`make init --no-web`** removes the `web` input and the two Pages scopes
-  that go with it, marked together in `cd-production.yml`, instead of deleting
-  a job.
+- **`make init --no-web`** removes the `web` input from `cd-production.yml`
+  instead of deleting a job. The two Pages scopes stay: GitHub checks a called
+  job's permissions before the run starts, the web redeploy's included when
+  `web` is off, so without them every production run would be refused. (They
+  were once marked with the input, and that is the mistake this corrects.)
 
 This supersedes where 0011, 0013, 0016 and 0017 name jobs and files; their
 decisions (dispatch the chain, queue per commit, name jobs by purpose, reserve

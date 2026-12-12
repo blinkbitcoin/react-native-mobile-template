@@ -48,21 +48,21 @@ test('the boundary can be opted out of, so errors propagate to the caller', asyn
   }
 });
 
+function Hello() {
+  const { data } = useQuery<{ hello: string }>(gql`
+    query Hello {
+      hello
+    }
+  `);
+  return <AppText testID="hello">{data?.hello ?? ''}</AppText>;
+}
+
 test('apolloUri points the client at another endpoint', async () => {
   server.use(
     http.post('http://other.test/graphql', () =>
       HttpResponse.json({ data: { hello: 'from elsewhere' } }),
     ),
   );
-  function Hello() {
-    const { data } = useQuery<{ hello: string }>(gql`
-      query Hello {
-        hello
-      }
-    `);
-    return <AppText testID="hello">{data?.hello ?? ''}</AppText>;
-  }
-
   await render(
     <Providers apolloUri="http://other.test/graphql">
       <Hello />

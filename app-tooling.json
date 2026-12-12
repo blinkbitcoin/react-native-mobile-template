@@ -52,7 +52,8 @@
         "env": {
           "APP_VARIANT": "production",
           "APP_VERSION": "1.2.3",
-          "APP_BUILD_NUMBER": "42"
+          "APP_BUILD_NUMBER": "42",
+          "EXPO_APP_ID": "example-app-id"
         },
         "assert": [
           {
@@ -133,6 +134,16 @@
             "file": "android/app/src/main/AndroidManifest.xml",
             "absent": "expo.modules.updates.CODE_SIGNING_CERTIFICATE",
             "message": "AndroidManifest carries a code-signing certificate with OTA off"
+          },
+          {
+            "file": "ios/*/Supporting/Expo.plist",
+            "absent": "expo-app-id",
+            "message": "Expo.plist carries an expo-app-id update request header with OTA off"
+          },
+          {
+            "file": "android/app/src/main/AndroidManifest.xml",
+            "absent": "expo-app-id",
+            "message": "AndroidManifest carries an expo-app-id update request header with OTA off"
           }
         ]
       },
@@ -143,7 +154,8 @@
           "APP_VERSION": "1.2.3",
           "APP_BUILD_NUMBER": "42",
           "OTA_ENABLED": "true",
-          "EXPO_UPDATES_URL": "https://updates.example.com/manifest"
+          "EXPO_UPDATES_URL": "https://updates.example.com/manifest",
+          "EXPO_APP_ID": "example-app-id"
         },
         "assert": [
           {
@@ -180,6 +192,16 @@
             "file": "android/app/src/main/AndroidManifest.xml",
             "contains": "expo.modules.updates.CODE_SIGNING_CERTIFICATE",
             "message": "AndroidManifest lacks the code-signing certificate meta-data with OTA on"
+          },
+          {
+            "file": "ios/*/Supporting/Expo.plist",
+            "pattern": "<key>expo-app-id</key>\\s*<string>example-app-id</string>",
+            "message": "Expo.plist lacks the expo-app-id update request header with OTA on"
+          },
+          {
+            "file": "android/app/src/main/AndroidManifest.xml",
+            "contains": "expo-app-id&quot;:&quot;example-app-id&quot;",
+            "message": "AndroidManifest lacks the expo-app-id update request header with OTA on"
           }
         ]
       }

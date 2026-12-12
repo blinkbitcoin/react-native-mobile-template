@@ -7,6 +7,7 @@
 // the permissions, the secrets and the inputs it passes, so this file holds
 // those, plus the release chain around them (cd-release.yml, the retry
 // listener, the beta gate and the push filter).
+// biome-ignore-all lint/suspicious/noTemplateCurlyInString: these tests assert literal GitHub Actions ${{ }} expressions in the workflow files
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -494,29 +495,23 @@ describe('the CD callers are thin', () => {
     assert.equal(with_['ios-phased-release'], '${{ inputs.ios_phased_release }}');
   });
 
-  test('the production caller grants what the pipeline asks for, and no more of the Pages scopes than the web input needs', () => {
+  test('the production caller grants what the pipeline asks for, the Pages scopes included with the web input or without it', () => {
     const production = only('cd-production.yml');
+    // GitHub checks every called job's permissions before the run starts, the
+    // web redeploy's included when `web` is off, so `make init --no-web`
+    // removes the web input and leaves both Pages scopes.
     assert.deepEqual(
       {
         contents: production.permissions.contents,
         actions: production.permissions.actions,
         events: production.permissions['security-events'],
+        pages: production.permissions.pages,
+        idToken: production.permissions['id-token'],
       },
-      { contents: 'write', actions: 'read', events: 'write' },
-    );
-    // Both Pages scopes and the web input are marked together, so `make init
-    // --no-web` removes them as one: all three are there, or none is.
-    const web = [
-      production.permissions.pages,
-      production.permissions['id-token'],
-      production.with.web,
-    ];
-    assert.ok(
-      web.every((value) => value !== undefined) || web.every((value) => value === undefined),
-      `the Pages scopes and the web input must come and go together: ${web}`,
+      { contents: 'write', actions: 'read', events: 'write', pages: 'write', idToken: 'write' },
     );
     if (production.with.web !== undefined) {
-      assert.deepEqual(web, ['write', 'write', true]);
+      assert.equal(production.with.web, true);
     }
   });
 

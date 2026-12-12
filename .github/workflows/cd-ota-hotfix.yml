@@ -24,12 +24,12 @@ on:
         description: Rollout percentage 0-100
         type: string
         required: false
-        default: "10"
+        default: '10'
       baseline_tag:
         description: Release tag whose build-info.json is the fingerprint baseline (empty uses the latest release)
         type: string
         required: false
-        default: ""
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -48,7 +48,7 @@ jobs:
     # baseline release found", which reads as a hotfix problem rather than
     # "OTA is not enabled here".
     if: ${{ vars.OTA_ENABLED == 'true' }}
-    uses: blinkbitcoin/shared-workflows/.github/workflows/publish-ota.yml@b8a28fe92945c24de872699f64562a1bb7c09f75 # v0.30.0
+    uses: blinkbitcoin/shared-workflows/.github/workflows/publish-ota.yml@cc3dd966e77ccad08947ca124fbef49193ae5cd0 # v0.32.0
     permissions:
       contents: read
     with:
@@ -61,7 +61,6 @@ jobs:
       # A production hotfix goes through the same required reviewer as a store
       # release; internal and beta do not gate.
       environment: ${{ inputs.channel == 'production' && 'production' || '' }}
-      ota-cli-version: ${{ vars.OTA_CLI_VERSION }}
       # The store build currently installed on the channel is the latest
       # published release that is not a `-build.N` pre-release; publish-ota
       # resolves `latest` itself. Its build-info.json is the fingerprint
