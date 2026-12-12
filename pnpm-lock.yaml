@@ -210,8 +210,8 @@ importers:
         specifier: 2.6.9
         version: 2.6.9
       '@blinkbitcoin/app-tooling':
-        specifier: github:blinkbitcoin/shared-workflows#9c4698d877ba0383914438f7f136cd4a133b0001&path:/packages/app-tooling
-        version: https://codeload.github.com/blinkbitcoin/shared-workflows/tar.gz/9c4698d877ba0383914438f7f136cd4a133b0001#path:/packages/app-tooling(@biomejs/biome@2.6.9)(@commitlint/config-conventional@21.3.0)(@expo/fingerprint@0.22.0(supports-color@8.1.1))(@playwright/test@1.65.2)(eslint-plugin-expo@1.2.1(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(jest-expo@58.0.16(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/jest-preset@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(@types/react@19.3.3)(expo@58.1.2)(jest@30.5.2(@types/node@26.6.6)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@26.6.6)(typescript@6.0.3)))(react-native@0.88.2(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(jest@30.5.2(@types/node@26.6.6)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@26.6.6)(typescript@6.0.3)))(lefthook@2.2.4)(oxlint@1.96.0)(typescript@6.0.3)
+        specifier: github:blinkbitcoin/shared-workflows#cc3dd966e77ccad08947ca124fbef49193ae5cd0&path:/packages/app-tooling
+        version: https://codeload.github.com/blinkbitcoin/shared-workflows/tar.gz/cc3dd966e77ccad08947ca124fbef49193ae5cd0#path:/packages/app-tooling(@biomejs/biome@2.6.9)(@commitlint/config-conventional@21.3.0)(@expo/fingerprint@0.22.0(supports-color@8.1.1))(@playwright/test@1.65.2)(eslint-plugin-expo@1.2.1(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(jest-expo@58.0.16(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/jest-preset@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(@types/react@19.3.3)(expo@58.1.2)(jest@30.5.2(@types/node@26.6.6)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@26.6.6)(typescript@6.0.3)))(react-native@0.88.2(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(jest@30.5.2(@types/node@26.6.6)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@26.6.6)(typescript@6.0.3)))(lefthook@2.2.4)(oxlint@1.96.0)(typescript@6.0.3)
       '@commitlint/cli':
         specifier: 21.3.0
         version: 21.3.0(conventional-commits-parser@7.1.2)(typescript@6.0.3)
@@ -882,9 +882,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@blinkbitcoin/app-tooling@https://codeload.github.com/blinkbitcoin/shared-workflows/tar.gz/9c4698d877ba0383914438f7f136cd4a133b0001#path:/packages/app-tooling':
-    resolution: {gitHosted: true, integrity: sha512-pWGJk+BAHtsndADHT9Bxxsev/uWtENsFSMKDebXvnZks0GCvaOMEg7PCuQ0dyQ8NIumAu+CWCoQmtPDZM6DAKw==, path: /packages/app-tooling, tarball: https://codeload.github.com/blinkbitcoin/shared-workflows/tar.gz/9c4698d877ba0383914438f7f136cd4a133b0001}
-    version: 0.12.0
+  '@blinkbitcoin/app-tooling@https://codeload.github.com/blinkbitcoin/shared-workflows/tar.gz/cc3dd966e77ccad08947ca124fbef49193ae5cd0#path:/packages/app-tooling':
+    resolution: {gitHosted: true, integrity: sha512-pY8g9Lal8JKo8mOITptrh8ZAZbagaeMy3JyMe2BbNri1HyaUYDFCWRN+gbjQgu5CuJmMFTcF6OsH/wE1aWKcrw==, path: /packages/app-tooling, tarball: https://codeload.github.com/blinkbitcoin/shared-workflows/tar.gz/cc3dd966e77ccad08947ca124fbef49193ae5cd0}
+    version: 0.13.0
     engines: {node: '>=22.12'}
     hasBin: true
     peerDependencies:
@@ -7599,7 +7599,7 @@ snapshots:
   '@biomejs/cli-win32-x64@2.6.9':
     optional: true
 
-  ? '@blinkbitcoin/app-tooling@https://codeload.github.com/blinkbitcoin/shared-workflows/tar.gz/9c4698d877ba0383914438f7f136cd4a133b0001#path:/packages/app-tooling(@biomejs/biome@2.6.9)(@commitlint/config-conventional@21.3.0)(@expo/fingerprint@0.22.0(supports-color@8.1.1))(@playwright/test@1.65.2)(eslint-plugin-expo@1.2.1(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(jest-expo@58.0.16(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/jest-preset@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(@types/react@19.3.3)(expo@58.1.2)(jest@30.5.2(@types/node@26.6.6)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@26.6.6)(typescript@6.0.3)))(react-native@0.88.2(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(jest@30.5.2(@types/node@26.6.6)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@26.6.6)(typescript@6.0.3)))(lefthook@2.2.4)(oxlint@1.96.0)(typescript@6.0.3)'
+  ? '@blinkbitcoin/app-tooling@https://codeload.github.com/blinkbitcoin/shared-workflows/tar.gz/cc3dd966e77ccad08947ca124fbef49193ae5cd0#path:/packages/app-tooling(@biomejs/biome@2.6.9)(@commitlint/config-conventional@21.3.0)(@expo/fingerprint@0.22.0(supports-color@8.1.1))(@playwright/test@1.65.2)(eslint-plugin-expo@1.2.1(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(jest-expo@58.0.16(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/jest-preset@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(@types/react@19.3.3)(expo@58.1.2)(jest@30.5.2(@types/node@26.6.6)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@26.6.6)(typescript@6.0.3)))(react-native@0.88.2(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(jest@30.5.2(@types/node@26.6.6)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@26.6.6)(typescript@6.0.3)))(lefthook@2.2.4)(oxlint@1.96.0)(typescript@6.0.3)'
   : optionalDependencies:
       '@biomejs/biome': 2.6.9
       '@commitlint/config-conventional': 21.3.0
