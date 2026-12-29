@@ -26,7 +26,7 @@ jobs:
     # dispatch has no diff base, so the classifier fails open and it always
     # builds. scripts/ci-web-gate.test.mjs holds both.
     name: Web
-    uses: blinkbitcoin/shared-workflows/.github/workflows/build-web.yml@cc3dd966e77ccad08947ca124fbef49193ae5cd0 # v0.32.0
+    uses: blinkbitcoin/shared-workflows/.github/workflows/build-web.yml@6fb5c27359945a5542c4e7eba8863594041bddca # v0.35.0
     permissions:
       contents: read
       # The called workflow's `deploy` job needs these; a called job can only
