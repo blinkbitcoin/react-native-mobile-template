@@ -5,6 +5,18 @@ by [release-please](https://github.com/googleapis/release-please) from
 [Conventional Commits](https://www.conventionalcommits.org/) — edit the commit
 messages, not this file. See [docs/release-runbook.md](docs/release-runbook.md).
 
+## [0.11.0](https://github.com/blinkbitcoin/react-native-mobile-template/compare/v0.10.2...v0.11.0) (2026-12-29)
+
+
+### Features
+
+* **deps:** move to Expo SDK 58 and adopt the shared tooling of shared-workflows [#260](https://github.com/blinkbitcoin/react-native-mobile-template/issues/260) ([#151](https://github.com/blinkbitcoin/react-native-mobile-template/issues/151)) ([ff9799b](https://github.com/blinkbitcoin/react-native-mobile-template/commit/ff9799b6a7cb36a06571575a8d293b4cc485f399))
+
+
+### Bug Fixes
+
+* **release:** load the fastlane plugins by a path Dependabot can read ([#156](https://github.com/blinkbitcoin/react-native-mobile-template/issues/156)) ([9e25aef](https://github.com/blinkbitcoin/react-native-mobile-template/commit/9e25aef4b96acebd5361d52436f7136ebaef751b))
+
 ## [0.10.2](https://github.com/blinkbitcoin/react-native-mobile-template/compare/v0.10.1...v0.10.2) (2026-10-08)
 
 
