@@ -30,6 +30,38 @@ test('switchChannel overrides the header and checks for updates', async () => {
   expect(Updates.reloadAsync).not.toHaveBeenCalled();
 });
 
+test('switchChannel keeps the headers the binary was built with, expo-app-id among them', async () => {
+  jest.doMock('expo-constants', () => ({
+    __esModule: true,
+    default: {
+      expoConfig: {
+        updates: {
+          requestHeaders: { 'expo-channel-name': 'production', 'expo-app-id': 'example-app-id' },
+        },
+      },
+    },
+  }));
+  let isolated: { updates: typeof updates; Updates: typeof Updates } | undefined;
+  jest.isolateModules(() => {
+    // The pattern src/config/constants.test.ts uses: a static import would be
+    // hoisted above `jest.doMock`, so the module under the mock is required here.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const mod = require('./updates') as { updates: typeof updates };
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    isolated = { updates: mod.updates, Updates: require('expo-updates') as typeof Updates };
+  });
+  try {
+    await isolated?.updates.switchChannel('beta');
+
+    expect(isolated?.Updates.setUpdateRequestHeadersOverride).toHaveBeenCalledWith({
+      'expo-channel-name': 'beta',
+      'expo-app-id': 'example-app-id',
+    });
+  } finally {
+    jest.dontMock('expo-constants');
+  }
+});
+
 test('switchChannel fetches and reloads when the new channel has an update', async () => {
   checkForUpdateAsync.mockResolvedValueOnce(available);
 

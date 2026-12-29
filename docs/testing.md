@@ -4,19 +4,19 @@ Five runners, each with a job. Nothing here needs a network.
 
 ## The layers
 
-| Layer | Runner | Lives in | Run with |
-| --- | --- | --- | --- |
-| Unit (pure TS) | Jest, `app` project (jest-expo) | `src/**/*.test.ts` | `make test-unit` |
-| Component | Jest, RNTL 14 | `src/**/*.test.tsx` | `make test-unit` |
-| Router | Jest, `renderRouter` from `expo-router/testing-library` | `src/__tests__/app/**` (one per route),<br>`src/features/**` | `make test-unit` |
-| Apollo with a real schema | Jest, MSW over the `mocks/` executable schema | anything that renders a query | `make test-unit` |
-| Native module wrapper | Jest, the manual mock in `modules/hello-native/src/__mocks__/` | `modules/hello-native/index.test.ts` | `make test-unit` |
-| Config plugins | Jest, `plugins` project (plain node) | `plugins/*.test.ts` | `make test-unit` |
-| Node scripts | `node:test` | `scripts/**/*.test.mjs` | `make test-scripts` |
-| Shared app suites | `node:test`, shipped in `@blinkbitcoin/app-tooling` | none here: they read this app's files | `make test-app` |
-| Fastlane lanes | minitest, in shared-workflows | none here: the Fastfile only imports them | `make check-release` |
-| E2E, native | Maestro | `.maestro/flows/` | `make test-e2e-ios`, `make test-e2e-android` |
-| E2E, web | Playwright | `e2e/web/` | `make test-e2e-web` |
+| Layer                     | Runner                                                         | Lives in                                                     | Run with                                     |
+| ------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------- |
+| Unit (pure TS)            | Jest, `app` project (jest-expo)                                | `src/**/*.test.ts`                                           | `make test-unit`                             |
+| Component                 | Jest, RNTL 14                                                  | `src/**/*.test.tsx`                                          | `make test-unit`                             |
+| Router                    | Jest, `renderRouter` from `expo-router/testing-library`        | `src/__tests__/app/**` (one per route),<br>`src/features/**` | `make test-unit`                             |
+| Apollo with a real schema | Jest, MSW over the `mocks/` executable schema                  | anything that renders a query                                | `make test-unit`                             |
+| Native module wrapper     | Jest, the manual mock in `modules/hello-native/src/__mocks__/` | `modules/hello-native/index.test.ts`                         | `make test-unit`                             |
+| Config plugins            | Jest, `plugins` project (plain node)                           | `plugins/*.test.ts`                                          | `make test-unit`                             |
+| Node scripts              | `node:test`                                                    | `scripts/**/*.test.mjs`                                      | `make test-scripts`                          |
+| Shared app suites         | `node:test`, shipped in `@blinkbitcoin/app-tooling`            | none here: they read this app's files                        | `make test-app`                              |
+| Fastlane lanes            | minitest, in shared-workflows                                  | none here: the Fastfile only imports them                    | `make check-release`                         |
+| E2E, native               | Maestro                                                        | `.maestro/flows/`                                            | `make test-e2e-ios`, `make test-e2e-android` |
+| E2E, web                  | Playwright                                                     | `e2e/web/`                                                   | `make test-e2e-web`                          |
 
 `make test` is `make test-unit` plus `make check-code`. `make test-coverage` is what CI
 enforces.
@@ -27,14 +27,14 @@ Every source file has its own test file beside it, and that file alone covers
 the module at 100% (lines, branches, functions, and statements where the tool
 measures them):
 
-| Module | Its test |
-| --- | --- |
-| `scripts/init.mjs` | `scripts/init.test.mjs` |
-| `src/components/Card.tsx` | `src/components/Card.test.tsx` |
-| `src/i18n/i18n.ts` | `src/i18n/i18n.test.tsx` (a `.ts` module may be tested in JSX) |
-| `src/features/settings/NativeDemoCard.web.tsx` | `src/features/settings/NativeDemoCard.web.test.tsx` |
-| `modules/hello-native/index.ts` | `modules/hello-native/index.test.ts` |
-| `src/app/details/[id].tsx` | `src/__tests__/app/details/[id].test.tsx` |
+| Module                                         | Its test                                                       |
+| ---------------------------------------------- | -------------------------------------------------------------- |
+| `scripts/init.mjs`                             | `scripts/init.test.mjs`                                        |
+| `src/components/Card.tsx`                      | `src/components/Card.test.tsx`                                 |
+| `src/i18n/i18n.ts`                             | `src/i18n/i18n.test.tsx` (a `.ts` module may be tested in JSX) |
+| `src/features/settings/NativeDemoCard.web.tsx` | `src/features/settings/NativeDemoCard.web.test.tsx`            |
+| `modules/hello-native/index.ts`                | `modules/hello-native/index.test.ts`                           |
+| `src/app/details/[id].tsx`                     | `src/__tests__/app/details/[id].test.tsx`                      |
 
 Global coverage only says each line ran in some test. A module reached only
 through a caller's test is uncovered the day that caller changes, and nothing
@@ -112,9 +112,9 @@ coverage over `scripts/**/*.test.mjs`, gated to this repository's own
 those two globs), so a test that runs shared-workflows' scripts from `$WORKFLOWS_DIR`
 is not measured. The suites include:
 
-| Suite | Covers |
-| --- | --- |
-| `scripts/init.test.mjs` | The template rename and web-removal script behind `make init` |
+| Suite                             | Covers                                                                                                                                                                                     |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `scripts/init.test.mjs`           | The template rename and web-removal script behind `make init`                                                                                                                              |
 | `scripts/ci-suite-gates.test.mjs` | `ci.yml`'s `unit`, `e2e` and `badges` jobs evaluated together for each kind of change, and `unit` held to having<br>no gate (see [ci.md](ci.md#skipping-a-suite-the-change-cannot-affect)) |
 
 These run in `make ci` (and in CI's Unit job), **not** in `make check`, which
@@ -132,7 +132,7 @@ before pushing anything that touches `scripts/`, the Maestro flows or `ci.yml`.
 globally. There are no per-zone thresholds: with the global bar at 100% they
 would all be redundant.
 
-100% is a floor on *reachability*, not a claim that every behaviour is
+100% is a floor on _reachability_, not a claim that every behaviour is
 asserted — but it makes "this file has no test" a build failure instead of a
 number nobody reads, and it removes the arithmetic where a large untested file
 is offset by a small thoroughly tested one.
@@ -157,7 +157,7 @@ An exclusion is a claim that the file cannot be meaningfully tested, and "it is
 test infrastructure" is not that claim. `src/test/render.tsx` is an ordinary
 module with ordinary logic, so it is measured like any other file. Only the two
 setup files are excluded, and for
-a mechanical reason: every suite runs them, but they run *before* the project's
+a mechanical reason: every suite runs them, but they run _before_ the project's
 instrumentation is installed, so they report 0% however thoroughly they are
 exercised.
 
@@ -231,8 +231,8 @@ CI's `Checks / App suites` job, switched on by `app-suites: true` in
 other is skipped. They move with the shared-workflows pin, so the Dependabot PR
 that changes a suite runs it here before it merges.
 
-| Suite | What it proves here |
-| --- | --- |
+| Suite         | What it proves here                                                                                                                                                                                                                             |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `fingerprint` | `fingerprint.config.js` loads and is `createFingerprintConfig()`'s, and a release's `APP_VERSION` /<br>`APP_BUILD_NUMBER` move neither the iOS nor the Android fingerprint, so a published update stays<br>compatible with the build it targets |
 
 To turn a suite off, give the reason in `app-tooling.json`
@@ -246,7 +246,7 @@ Jest preset installs the guard in both projects, after this app's own setup
 files, from `@blinkbitcoin/app-tooling/expo/jest/console`; it imports nothing,
 so the plain-node project can load it without RNTL or MSW.
 
-`console.log` is deliberately *not* guarded. Metro, jest-expo and the Expo
+`console.log` is deliberately _not_ guarded. Metro, jest-expo and the Expo
 modules log progress through it in ways the app suite does not control.
 
 The rule earns its keep because the app logs through `src/lib/logger`, so the
@@ -337,9 +337,7 @@ Override one operation for a single test with `server.use(...)`:
 
 ```tsx
 server.use(
-  http.post('http://localhost/graphql', () =>
-    HttpResponse.json({ errors: [{ message: 'boom' }] }),
-  ),
+  http.post('http://localhost/graphql', () => HttpResponse.json({ errors: [{ message: 'boom' }] })),
 );
 ```
 
@@ -417,7 +415,7 @@ come from the Expo config, which needs `yq` (pinned in `.mise.toml`).
    after it.
 7. Never open the session's first URL. iOS puts up "Open in <app>?" for the
    first `simctl openurl` of a simulator session and, on a loaded runner, acted
-   on that first link ~40 s late — during the *next* flow. `00-launch` opens
+   on that first link ~40 s late — during the _next_ flow. `00-launch` opens
    the scheme's bare root link once so every later `openLink` is alert-free and
    immediate. A flow that opens a URL still waits with `extendedWaitUntil`; see
    [ADR 0010](https://github.com/blinkbitcoin/shared-workflows/blob/main/docs/decisions/app-0010-ios-e2e-release-build.md).
@@ -458,12 +456,12 @@ testing different bytes from the ones that deploy.
 
 CI uploads named artifacts. Download these from the run summary first:
 
-| Artifact | From | Contents |
-| --- | --- | --- |
-| `forensics-ios` | the `ios` E2E job | Maestro debug tree, simulator recording, Metro log, device log, fresh crash reports |
-| `forensics-android` | the `android` E2E job | Maestro debug tree, emulator recording, Metro log, logcat |
-| `playwright-report` | the web job | The Playwright HTML report with traces and screenshots |
-| `coverage` | the unit job | `coverage/`, uploaded on every run |
+| Artifact            | From                  | Contents                                                                            |
+| ------------------- | --------------------- | ----------------------------------------------------------------------------------- |
+| `forensics-ios`     | the `ios` E2E job     | Maestro debug tree, simulator recording, Metro log, device log, fresh crash reports |
+| `forensics-android` | the `android` E2E job | Maestro debug tree, emulator recording, Metro log, logcat                           |
+| `playwright-report` | the web job           | The Playwright HTML report with traces and screenshots                              |
+| `coverage`          | the unit job          | `coverage/`, uploaded on every run                                                  |
 
 `forensics-ios` also carries `ios-unified.log`, the simulator's unified log
 filtered to SpringBoard's alert lifecycle, FrontBoard's scene actions and any

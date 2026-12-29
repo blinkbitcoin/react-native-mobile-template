@@ -118,26 +118,26 @@ another. A release can be watched end to end before the store accounts exist.
 
 ## What is in here
 
-| Path                | Responsibility                                                                       |
-| ------------------- | ------------------------------------------------------------------------------------ |
-| `src/app/`          | expo-router routes. A file here is a screen; nothing else is                         |
-| `src/components/`   | The themed component kit, each with its own test                                     |
-| `src/features/`     | Feature modules — the screens' actual logic, kept out of the route files             |
-| `src/graphql/`      | Queries and mutations, plus the typed documents codegen writes from them             |
-| `src/config/`       | `zod`-parsed `EXPO_PUBLIC_*` env. Nothing reads `process.env` directly               |
-| `src/i18n/`         | Lingui setup and the `en` and `es` catalogs                                          |
-| `src/theme/`        | Design tokens, colours and typography                                                |
-| `src/lib/`          | Shared helpers that belong to no single feature                                      |
-| `src/services/`     | The Apollo client and its retry, auth and error links                                |
-| `modules/`          | A local Expo native module (`hello-native`) — the worked example of native code      |
-| `plugins/`          | Config plugins. `with-build-stamp.ts` shows the pattern: native config as TypeScript |
-| `fastlane/`         | A `Fastfile` that imports the shared lanes, store metadata, `Matchfile` for signing  |
+| Path                | Responsibility                                                                           |
+| ------------------- | ---------------------------------------------------------------------------------------- |
+| `src/app/`          | expo-router routes. A file here is a screen; nothing else is                             |
+| `src/components/`   | The themed component kit, each with its own test                                         |
+| `src/features/`     | Feature modules — the screens' actual logic, kept out of the route files                 |
+| `src/graphql/`      | Queries and mutations, plus the typed documents codegen writes from them                 |
+| `src/config/`       | `zod`-parsed `EXPO_PUBLIC_*` env. Nothing reads `process.env` directly                   |
+| `src/i18n/`         | Lingui setup and the `en` and `es` catalogs                                              |
+| `src/theme/`        | Design tokens, colours and typography                                                    |
+| `src/lib/`          | Shared helpers that belong to no single feature                                          |
+| `src/services/`     | The Apollo client and its retry, auth and error links                                    |
+| `modules/`          | A local Expo native module (`hello-native`) — the worked example of native code          |
+| `plugins/`          | Config plugins. `with-build-stamp.ts` shows the pattern: native config as TypeScript     |
+| `fastlane/`         | A `Fastfile` that imports the shared lanes, store metadata, `Matchfile` for signing      |
 | `scripts/`          | `init`, the E2E wrappers and this repo's own guard tests; the gates run from the package |
-| `mocks/`            | The GraphQL mock API — one schema, served to Jest via MSW and to E2E as a server     |
-| `.maestro/`, `e2e/` | Maestro flows for device E2E, Playwright specs for web                               |
-| `assets/`           | Icons, splash screens and fonts                                                      |
-| `certs/`            | The public OTA code-signing certificate. Never a private key                         |
-| `docs/`             | Thirteen pages, indexed by question in [docs/README.md](docs/README.md)              |
+| `mocks/`            | The GraphQL mock API — one schema, served to Jest via MSW and to E2E as a server         |
+| `.maestro/`, `e2e/` | Maestro flows for device E2E, Playwright specs for web                                   |
+| `assets/`           | Icons, splash screens and fonts                                                          |
+| `certs/`            | The public OTA code-signing certificate. Never a private key                             |
+| `docs/`             | Thirteen pages, indexed by question in [docs/README.md](docs/README.md)                  |
 | `.claude/`          | The `native-setup` skill, and the settings that enable the shared `store-release` plugin |
 
 Not in here, deliberately: `ios/` and `android/`. They are generated.
@@ -150,25 +150,25 @@ holds what they actually do. Job names are what the Actions graph shows.
 
 **CI** — on a pull request and on `main`
 
-| Workflow        | Jobs                                    | Fires on                                                                            |
-| --------------- | --------------------------------------- | ----------------------------------------------------------------------------------- |
-| `ci.yml`        | `Checks`<br>`Unit`<br>`E2E`<br>`Security`<br>`Badges` | Push, PR, dispatch. Each job gates the next, so a failed unit run never reaches E2E;<br>E2E skips a change it cannot affect; `Security` runs the scanners beside them |
-| `ci-codeql.yml`    | `Analyze`                               | Push, PR, weekly. Informational, never a required check                             |
-| `ci-web.yml`       | `Web`                                   | PR and release — the web export and Playwright suite, skipped on a PR it cannot affect |
-| `ci-pr-title.yml`  | `Title`                                 | Conventional Commits on the PR title                                                |
-| `ci-pr-closed.yml` | `Cleanup`                               | Cancels the closed PR's runs, drops its badges                                      |
+| Workflow           | Jobs                                                  | Fires on                                                                                                                                                              |
+| ------------------ | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ci.yml`           | `Checks`<br>`Unit`<br>`E2E`<br>`Security`<br>`Badges` | Push, PR, dispatch. Each job gates the next, so a failed unit run never reaches E2E;<br>E2E skips a change it cannot affect; `Security` runs the scanners beside them |
+| `ci-codeql.yml`    | `Analyze`                                             | Push, PR, weekly. Informational, never a required check                                                                                                               |
+| `ci-web.yml`       | `Web`                                                 | PR and release — the web export and Playwright suite, skipped on a PR it cannot affect                                                                                |
+| `ci-pr-title.yml`  | `Title`                                               | Conventional Commits on the PR title                                                                                                                                  |
+| `ci-pr-closed.yml` | `Cleanup`                                             | Cancels the closed PR's runs, drops its badges                                                                                                                        |
 
 **CD** — on a merge, a release, or a deliberate dispatch
 
-| Workflow                 | Jobs                                                                                                                                         | Fires on                                                                              |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `cd-release.yml`     | `Release`<br>`Store notes`                                                                                                                     | Push to `main`. Maintains the version PR and drafts the store notes into it; dispatches beta and web at a cut release           |
-| `cd-internal.yml`   | `Internal / Prepare`<br>`Internal / Build iOS`<br>`Internal / Build Android`<br>`Internal / Upload iOS`<br>`Internal / Upload Android`<br>`Internal / Upload Huawei`<br>`Internal / Pre-release`<br>`Internal / OTA` | Push to `main`, once CI is green for that sha. TestFlight, the Play internal track<br>and, when it is on, Huawei AppGallery |
-| `cd-beta.yml`       | `Beta / Prepare`<br>`Beta / Promote iOS`<br>`Beta / Promote Android`<br>`Beta / Promote Huawei`<br>`Beta / Release`<br>`Beta / Attach store notes`<br>`Beta / OTA` | Dispatched by `cd-release.yml` at the tag. Promotes the internal build rather than rebuilding |
-| `cd-production.yml` | `Production / Prepare`<br>`Production / Security`<br>`Production / Release iOS`<br>`Production / Release Android`<br>`Production / Release Huawei`<br>`Production / Phased iOS`<br>`Production / Rollout Android`<br>`Production / Halt Android`<br>`Production / Release`<br>`Production / Attach stage note`<br>`Production / OTA`<br>`Production / Web` | Dispatch only, carrying the action: `release`, `rollout`, `halt`, `resume` or `complete`.<br>`Security` checks the release's binaries first; phased release and staged rollout, with a halt |
-| `cd-store-listing.yml` | `Store listing`                                                                                                                         | Dispatch. Pushes the store text and screenshots in `fastlane/` to the consoles, or pulls what they hold |
-| `cd-beta-retry.yml`      | `Retry Beta`                                                                                                                                 | A failed beta run. Retries it without a human                                         |
-| `cd-ota-hotfix.yml`         | `Publish`                                                                                                                       | Dispatch. Ships JS without a store round trip, gated on the native fingerprint        |
+| Workflow               | Jobs                                                                                                                                                                                                                                                                                                                                                       | Fires on                                                                                                                                                                                    |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cd-release.yml`       | `Release`<br>`Store notes`                                                                                                                                                                                                                                                                                                                                 | Push to `main`. Maintains the version PR and drafts the store notes into it; dispatches beta and web at a cut release                                                                       |
+| `cd-internal.yml`      | `Internal / Prepare`<br>`Internal / Build iOS`<br>`Internal / Build Android`<br>`Internal / Upload iOS`<br>`Internal / Upload Android`<br>`Internal / Upload Huawei`<br>`Internal / Pre-release`<br>`Internal / OTA`                                                                                                                                       | Push to `main`, once CI is green for that sha. TestFlight, the Play internal track<br>and, when it is on, Huawei AppGallery                                                                 |
+| `cd-beta.yml`          | `Beta / Prepare`<br>`Beta / Promote iOS`<br>`Beta / Promote Android`<br>`Beta / Promote Huawei`<br>`Beta / Release`<br>`Beta / Attach store notes`<br>`Beta / OTA`                                                                                                                                                                                         | Dispatched by `cd-release.yml` at the tag. Promotes the internal build rather than rebuilding                                                                                               |
+| `cd-production.yml`    | `Production / Prepare`<br>`Production / Security`<br>`Production / Release iOS`<br>`Production / Release Android`<br>`Production / Release Huawei`<br>`Production / Phased iOS`<br>`Production / Rollout Android`<br>`Production / Halt Android`<br>`Production / Release`<br>`Production / Attach stage note`<br>`Production / OTA`<br>`Production / Web` | Dispatch only, carrying the action: `release`, `rollout`, `halt`, `resume` or `complete`.<br>`Security` checks the release's binaries first; phased release and staged rollout, with a halt |
+| `cd-store-listing.yml` | `Store listing`                                                                                                                                                                                                                                                                                                                                            | Dispatch. Pushes the store text and screenshots in `fastlane/` to the consoles, or pulls what they hold                                                                                     |
+| `cd-beta-retry.yml`    | `Retry Beta`                                                                                                                                                                                                                                                                                                                                               | A failed beta run. Retries it without a human                                                                                                                                               |
+| `cd-ota-hotfix.yml`    | `Publish`                                                                                                                                                                                                                                                                                                                                                  | Dispatch. Ships JS without a store round trip, gated on the native fingerprint                                                                                                              |
 
 ## Shipping
 

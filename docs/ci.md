@@ -124,13 +124,13 @@ submission are never open against the same app at once.
 
 ### Everyday CI
 
-| File | Trigger | Calls | Notes |
-| --- | --- | --- | --- |
-| `ci.yml` | `push` to `main` (all paths), `pull_request` (`opened`, `synchronize`, `reopened`, `labeled`), `workflow_dispatch` | `check.yml`, `test-unit.yml`, `test-e2e.yml`, `check-security.yml`, `publish-badges.yml` | `unit`, `e2e` and `security` all `needs: checks`. `unit` runs on every change; `e2e` skips<br>when `checks` reports `e2e-changed` false, on a push as well as a PR<br>([Skipping a suite](#skipping-a-suite-the-change-cannot-affect)); `security` skips on `docs-only`<br>and when `SECURITY_ENABLED` is `false` ([security.md](security.md)); `badges` needs all three,<br>runs under `always()` and publishes this branch's badges (see [Badges](#badges)) |
-| `ci-web.yml` | `pull_request`, `workflow_dispatch` (`deploy`) | `build-web.yml` | PR = production export + Playwright smoke, skipped by the called workflow's `Changes` job<br>when `web-changed` is false; a `deploy` dispatch from `cd-release.yml` at the tag = the same<br>export + Pages deploy (never skipped: a dispatch has no diff base, so the classifier fails open),<br>with `base-url` = `/<repo>` unless a custom domain is set, and `+not-found.html` copied to<br>`404.html` so a deep link boots the router |
-| `ci-pr-closed.yml` | `pull_request: closed` | `pr-closed.yml` | cancels the closed PR's in-flight runs and drops its `gh-pages` badge directory; needs `actions: write` and `contents: write` |
-| `ci-pr-title.yml` | `pull_request: edited` (only when the title changed) | `pr-title.yml` | `opened`/`synchronize` are already covered by `check.yml`'s `commits` |
-| `ci-codeql.yml` | `push` to `main`, `pull_request` to `main`, `schedule` (Mon 06:17 UTC) | `check-code-scanning.yml` | CodeQL advanced setup. Informational — **never** a required check.<br>Config in `.github/codeql/codeql-config.yml`; `make check-code-scanning` runs the same queries locally |
+| File               | Trigger                                                                                                            | Calls                                                                                    | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ci.yml`           | `push` to `main` (all paths), `pull_request` (`opened`, `synchronize`, `reopened`, `labeled`), `workflow_dispatch` | `check.yml`, `test-unit.yml`, `test-e2e.yml`, `check-security.yml`, `publish-badges.yml` | `unit`, `e2e` and `security` all `needs: checks`. `unit` runs on every change; `e2e` skips<br>when `checks` reports `e2e-changed` false, on a push as well as a PR<br>([Skipping a suite](#skipping-a-suite-the-change-cannot-affect)); `security` skips on `docs-only`<br>and when `SECURITY_ENABLED` is `false` ([security.md](security.md)); `badges` needs all three,<br>runs under `always()` and publishes this branch's badges (see [Badges](#badges)) |
+| `ci-web.yml`       | `pull_request`, `workflow_dispatch` (`deploy`)                                                                     | `build-web.yml`                                                                          | PR = production export + Playwright smoke, skipped by the called workflow's `Changes` job<br>when `web-changed` is false; a `deploy` dispatch from `cd-release.yml` at the tag = the same<br>export + Pages deploy (never skipped: a dispatch has no diff base, so the classifier fails open),<br>with `base-url` = `/<repo>` unless a custom domain is set, and `+not-found.html` copied to<br>`404.html` so a deep link boots the router                    |
+| `ci-pr-closed.yml` | `pull_request: closed`                                                                                             | `pr-closed.yml`                                                                          | cancels the closed PR's in-flight runs and drops its `gh-pages` badge directory; needs `actions: write` and `contents: write`                                                                                                                                                                                                                                                                                                                                 |
+| `ci-pr-title.yml`  | `pull_request: edited` (only when the title changed)                                                               | `pr-title.yml`                                                                           | `opened`/`synchronize` are already covered by `check.yml`'s `commits`                                                                                                                                                                                                                                                                                                                                                                                         |
+| `ci-codeql.yml`    | `push` to `main`, `pull_request` to `main`, `schedule` (Mon 06:17 UTC)                                             | `check-code-scanning.yml`                                                                | CodeQL advanced setup. Informational — **never** a required check.<br>Config in `.github/codeql/codeql-config.yml`; `make check-code-scanning` runs the same queries locally                                                                                                                                                                                                                                                                                  |
 
 `push` is deliberately scoped to `main` only: a PR branch in this repo would
 otherwise fire both `push` and `pull_request` and run the whole suite twice for
@@ -187,13 +187,13 @@ break. The expensive half, the native matrix, still skips.
 The same `changes` job also classifies the diff per suite, and a suite's gate
 reads its own class rather than `docs-only`:
 
-| Output | Gates | `false` when every changed file is docs or one of |
-| --- | --- | --- |
-| `e2e-changed` | `e2e` | `__tests__/`, `__snapshots__/`, `*.test.*`, `jest.config.*`, `e2e/web/`, `playwright.config.*`, `fastlane/` |
-| `web-changed` | `ci-web.yml`'s Build, E2E and Deploy | `.maestro/`, `__snapshots__/`, `jest.config.*`, `fastlane/`, `Gemfile`, `Gemfile.lock` |
+| Output        | Gates                                | `false` when every changed file is docs or one of                                                           |
+| ------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `e2e-changed` | `e2e`                                | `__tests__/`, `__snapshots__/`, `*.test.*`, `jest.config.*`, `e2e/web/`, `playwright.config.*`, `fastlane/` |
+| `web-changed` | `ci-web.yml`'s Build, E2E and Deploy | `.maestro/`, `__snapshots__/`, `jest.config.*`, `fastlane/`, `Gemfile`, `Gemfile.lock`                      |
 
 The lists are shared-workflows' (its `docs/consumer-guide.md`, "The suite
-classes"), and each is an *ignore* list: a path on none of them, a new directory
+classes"), and each is an _ignore_ list: a path on none of them, a new directory
 included, runs the suite. Nothing under `.github/` is on any of them, so a
 change to a caller workflow or a Dependabot pin bump runs everything.
 
@@ -212,7 +212,7 @@ or a diff the classifier could not read, runs the suite. Three consequences
 follow:
 
 - **E2E gates the way the consumer guide shows.** Under `!cancelled()` it
-  needs a green `checks`, a `unit` result of `success` *or* `skipped`, and
+  needs a green `checks`, a `unit` result of `success` _or_ `skipped`, and
   `e2e-changed`: a failed unit run still keeps E2E from starting, and a
   skipped one would not, should `unit` ever be gated again.
 - **The web export gates itself.** `build-web.yml` runs the same classifier in
@@ -231,15 +231,15 @@ empty and quietly run every suite.
 
 ### Release and OTA
 
-| File | Trigger | Calls | Notes |
-| --- | --- | --- | --- |
-| `cd-release.yml` | `push` to `main` (all paths), `workflow_dispatch` | `pr-release.yml` (release-please), `pr-store-notes.yml` | Keeps one release PR open, dispatches `ci.yml` on its branch and drafts the<br>`## Store notes` section into its body (the only job that may call an LLM).<br>On a cut release, dispatches `cd-beta.yml` and `ci-web.yml` at the tag |
-| `cd-internal.yml` | `push` to `main` (skipping `docs/**`, `**.md`), `workflow_dispatch` | `publish-internal.yml` (prepare, builds, uploads, pre-release, OTA) | The only workflow that builds binaries |
-| `cd-beta.yml` | `workflow_dispatch` (`tag`), from `cd-release.yml` or by hand | `publish-beta.yml` (prepare, promotions, release, notes, OTA) | Promotes the binary internal already built and tested. Never builds |
-| `cd-production.yml` | `workflow_dispatch` (`tag`, `action`) | `publish-production.yml` (prepare, security, releases, rollout lanes, latest, OTA, web) | `action` selects release, rollout, halt, resume or complete;<br>on `release` the store jobs wait for `security`, and `web` redeploys Pages<br>with the same `base-url` as `ci-web.yml` |
-| `cd-beta-retry.yml` | `workflow_run` on a completed `CD / Internal` (its display name) for `main` | `publish-retry.yml`, which re-runs a failed beta run | Closes the hole where the beta dispatch arrives once, before internal is green |
-| `cd-ota-hotfix.yml` | `workflow_dispatch` (`channel`, `ref`, rollout) | `publish-ota.yml` | JavaScript-only fixes. The fingerprint gate rejects anything native |
-| `cd-store-listing.yml` | `workflow_dispatch` (`direction`, `platforms`, `dry_run`) | `publish-store-listing.yml` (iOS and Android) | The store *page*, not a release: `sync_metadata` pushes `fastlane/metadata/**`<br>to App Store Connect and Play, `pull_metadata` reports what they hold. Both<br>jobs run on the `production` environment, behind its reviewers, and are gated<br>on `STORE_METADATA_SYNC_ENABLED` |
+| File                   | Trigger                                                                     | Calls                                                                                   | Notes                                                                                                                                                                                                                                                                              |
+| ---------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cd-release.yml`       | `push` to `main` (all paths), `workflow_dispatch`                           | `pr-release.yml` (release-please), `pr-store-notes.yml`                                 | Keeps one release PR open, dispatches `ci.yml` on its branch and drafts the<br>`## Store notes` section into its body (the only job that may call an LLM).<br>On a cut release, dispatches `cd-beta.yml` and `ci-web.yml` at the tag                                               |
+| `cd-internal.yml`      | `push` to `main` (skipping `docs/**`, `**.md`), `workflow_dispatch`         | `publish-internal.yml` (prepare, builds, uploads, pre-release, OTA)                     | The only workflow that builds binaries                                                                                                                                                                                                                                             |
+| `cd-beta.yml`          | `workflow_dispatch` (`tag`), from `cd-release.yml` or by hand               | `publish-beta.yml` (prepare, promotions, release, notes, OTA)                           | Promotes the binary internal already built and tested. Never builds                                                                                                                                                                                                                |
+| `cd-production.yml`    | `workflow_dispatch` (`tag`, `action`)                                       | `publish-production.yml` (prepare, security, releases, rollout lanes, latest, OTA, web) | `action` selects release, rollout, halt, resume or complete;<br>on `release` the store jobs wait for `security`, and `web` redeploys Pages<br>with the same `base-url` as `ci-web.yml`                                                                                             |
+| `cd-beta-retry.yml`    | `workflow_run` on a completed `CD / Internal` (its display name) for `main` | `publish-retry.yml`, which re-runs a failed beta run                                    | Closes the hole where the beta dispatch arrives once, before internal is green                                                                                                                                                                                                     |
+| `cd-ota-hotfix.yml`    | `workflow_dispatch` (`channel`, `ref`, rollout)                             | `publish-ota.yml`                                                                       | JavaScript-only fixes. The fingerprint gate rejects anything native                                                                                                                                                                                                                |
+| `cd-store-listing.yml` | `workflow_dispatch` (`direction`, `platforms`, `dry_run`)                   | `publish-store-listing.yml` (iOS and Android)                                           | The store _page_, not a release: `sync_metadata` pushes `fastlane/metadata/**`<br>to App Store Connect and Play, `pull_metadata` reports what they hold. Both<br>jobs run on the `production` environment, behind its reviewers, and are gated<br>on `STORE_METADATA_SYNC_ENABLED` |
 
 The four release callers are each one `uses:` of a shared **pipeline workflow**
 (`publish-internal.yml`, `publish-beta.yml`, `publish-production.yml`,
@@ -262,13 +262,13 @@ Everything CI runs has a local equivalent. The reusable workflows call
 the `make` targets wrap — so a green `make check && make test-unit && make test-e2e-ios`
 locally means the same commands passed the same way in CI.
 
-| CI job | Scripts it runs | Local equivalent |
-| --- | --- | --- |
-| `check.yml` | `check:types`, `check:lint`, `check:format`, `check:unused`, `check:spell`, `check:generated`,<br>`check:expo-health`, `check:audit`, `check:licenses`, commitlint, `check:ci`, `check:docs`, `check:release`,<br>`check:secrets`, `test:app`. `check:ci` also runs the shell-locale, workflow-name and ignored-directories guards,<br>`check:docs` the make-target-name guard (all from `@blinkbitcoin/app-tooling`) | `make check-code`, `make check-generated`, `make check-expo-health`, `make check-audit`,<br>`make check-licenses`, `make check-ci`, `make check-docs`, `make check-release`,<br>`make check-secrets` (`make check` runs all of it), `make test-app` |
-| `test-unit.yml` | `test:coverage`, `test:scripts` | `make test-coverage`, `make test-scripts` (`make test-unit` runs `test` + `test:scripts`);<br>both gate coverage at 100%; `test:scripts` includes the `make setup` suite |
-| `test-e2e.yml` | Maestro flows in `.maestro/` against a debug build | `make test-e2e-ios` / `make test-e2e-android` (after `make dev-api`, `make dev`, `make dev-ios`/`make dev-android`) |
-| `build-web.yml` | `build:web`, `test:e2e:web` | `make build-web`, `make test-e2e-web` |
-| `check-code-scanning.yml` | no consumer script: the CodeQL action reads `.github/codeql/codeql-config.yml` | `make check-code-scanning` (same config, same suite, same packs) |
+| CI job                    | Scripts it runs                                                                                                                                                                                                                                                                                                                                                                                                       | Local equivalent                                                                                                                                                                                                                                    |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `check.yml`               | `check:types`, `check:lint`, `check:format`, `check:unused`, `check:spell`, `check:generated`,<br>`check:expo-health`, `check:audit`, `check:licenses`, commitlint, `check:ci`, `check:docs`, `check:release`,<br>`check:secrets`, `test:app`. `check:ci` also runs the shell-locale, workflow-name and ignored-directories guards,<br>`check:docs` the make-target-name guard (all from `@blinkbitcoin/app-tooling`) | `make check-code`, `make check-generated`, `make check-expo-health`, `make check-audit`,<br>`make check-licenses`, `make check-ci`, `make check-docs`, `make check-release`,<br>`make check-secrets` (`make check` runs all of it), `make test-app` |
+| `test-unit.yml`           | `test:coverage`, `test:scripts`                                                                                                                                                                                                                                                                                                                                                                                       | `make test-coverage`, `make test-scripts` (`make test-unit` runs `test` + `test:scripts`);<br>both gate coverage at 100%; `test:scripts` includes the `make setup` suite                                                                            |
+| `test-e2e.yml`            | Maestro flows in `.maestro/` against a debug build                                                                                                                                                                                                                                                                                                                                                                    | `make test-e2e-ios` / `make test-e2e-android` (after `make dev-api`, `make dev`, `make dev-ios`/`make dev-android`)                                                                                                                                 |
+| `build-web.yml`           | `build:web`, `test:e2e:web`                                                                                                                                                                                                                                                                                                                                                                                           | `make build-web`, `make test-e2e-web`                                                                                                                                                                                                               |
+| `check-code-scanning.yml` | no consumer script: the CodeQL action reads `.github/codeql/codeql-config.yml`                                                                                                                                                                                                                                                                                                                                        | `make check-code-scanning` (same config, same suite, same packs)                                                                                                                                                                                    |
 
 Two script-contract details are load-bearing:
 
@@ -321,7 +321,7 @@ test-scripts`.
 
 Android runs on every run whose change can affect E2E (`android` defaults to `true`).
 
-`macos-runner` is passed as `${{ vars.WORKFLOWS_MACOS_RUNNER || 'macos-26' }}`:
+`macos-runner` is passed as `${{ vars.WORKFLOWS_MACOS_RUNNER || 'xcode-27' }}`:
 set the repo variable `WORKFLOWS_MACOS_RUNNER` to move iOS onto a different (e.g.
 self-hosted) macOS label without editing the workflow. `WORKFLOWS_MACOS_RUNNER` is a
 convention documented by the workflows repo, not a default any workflow applies
@@ -386,12 +386,12 @@ shared scripts wait on and reverse onto an Android device is the workflow's
 A failed run uploads its evidence as named artifacts — download these from the
 run's summary page first:
 
-| Artifact | From | Contents |
-| --- | --- | --- |
-| `forensics-ios` | `test-e2e.yml`'s `ios` job | Maestro's `--debug-output` tree (per-flow `commands-*.json`, failure screenshots, `maestro.log`),<br>the simulator screen recording, Metro's log, the device system log,<br>and any crash report from `DiagnosticReports` newer than the run's start stamp<br>(older ones are filtered out so a previous job's crash on the same runner cannot be misread as this one's) |
-| `forensics-android` | `test-e2e.yml`'s `android` job | The same Maestro debug tree, the emulator screen recording, Metro's log and `logcat` |
-| `playwright-report` | `build-web.yml`'s `e2e` job | The Playwright HTML report (traces, screenshots) |
-| `coverage` | `test-unit.yml` | `coverage/`, uploaded on every run (30-day retention) |
+| Artifact            | From                           | Contents                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `forensics-ios`     | `test-e2e.yml`'s `ios` job     | Maestro's `--debug-output` tree (per-flow `commands-*.json`, failure screenshots, `maestro.log`),<br>the simulator screen recording, Metro's log, the device system log,<br>and any crash report from `DiagnosticReports` newer than the run's start stamp<br>(older ones are filtered out so a previous job's crash on the same runner cannot be misread as this one's) |
+| `forensics-android` | `test-e2e.yml`'s `android` job | The same Maestro debug tree, the emulator screen recording, Metro's log and `logcat`                                                                                                                                                                                                                                                                                     |
+| `playwright-report` | `build-web.yml`'s `e2e` job    | The Playwright HTML report (traces, screenshots)                                                                                                                                                                                                                                                                                                                         |
+| `coverage`          | `test-unit.yml`                | `coverage/`, uploaded on every run (30-day retention)                                                                                                                                                                                                                                                                                                                    |
 
 The two E2E jobs also pass their builds between jobs as `ios-app` and
 `android-apk`; those are plumbing, not forensics.
@@ -413,11 +413,11 @@ gh-pages
     └── <branch>/…
 ```
 
-| Badge | Source |
-| --- | --- |
-| `unit.svg` | the `unit` job's result (`success` → passing, `failure` → failing; `cancelled` and `skipped` publish nothing) |
-| `e2e.svg` | the `e2e` job's result, same map |
-| `coverage.svg` | `coverage/coverage-summary.json` from the `coverage` artifact — Jest's `json-summary` reporter, never scraped HTML |
+| Badge          | Source                                                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `unit.svg`     | the `unit` job's result (`success` → passing, `failure` → failing; `cancelled` and `skipped` publish nothing)                         |
+| `e2e.svg`      | the `e2e` job's result, same map                                                                                                      |
+| `coverage.svg` | `coverage/coverage-summary.json` from the `coverage` artifact — Jest's `json-summary` reporter, never scraped HTML                    |
 | `security.svg` | `check-security.yml`'s `verdict` output — the verdict's own word from `.security/verdict.json`,<br>never the job's result (see below) |
 
 Rendering and publishing are both the workflows repo's: `publish-badges.yml`
@@ -430,20 +430,20 @@ to preview them locally.
 These details are deliberate:
 
 - **The job runs under `always()`** so a red Unit still gets a red badge — but
-  it skips when an upstream job was *cancelled*, when both suites skipped
+  it skips when an upstream job was _cancelled_, when both suites skipped
   (a red `checks`), on release events, and on PRs from forks (which have no
   write token). A docs-only change runs `Unit`, so it publishes: `ci.yml`
   deliberately passes no `docs-only`, which `publish-badges.yml` would skip on.
 - **A skipped suite keeps its published badge.** When `Unit` ran and `E2E`
   skipped, `publish-badges.sh` republishes only `Unit`'s. A grey `skipped`
   would overwrite the branch's last real answer with "this run did not look".
-- **Only a Unit *failure* writes the red coverage placeholder.** A *skipped*
+- **Only a Unit _failure_ writes the red coverage placeholder.** A _skipped_
   Unit renders no coverage badge at all, so a red `checks` leaves the branch's
   published coverage badge exactly as it was instead of blanking it.
 - **Closing a PR removes `badges/<branch>/`** (`pr-closed.yml`), which is why
   that caller grants `contents: write`.
 - **A `checks` failure leaves the badges as they were.** `unit` and `e2e` both
-  `needs: checks`, so a red lint run makes them *skip*, and a run where both
+  `needs: checks`, so a red lint run makes them _skip_, and a run where both
   skipped publishes nothing. The README goes on showing the last suites that
   ran. The red run is visible where CI is: the PR's checks and the Actions tab.
 
@@ -452,14 +452,14 @@ succeeds on `pass`, `informational` and `skipped` alike, so its result cannot
 tell them apart; `ci.yml` hands `publish-badges.yml` the `verdict` output
 instead (see [where the verdict goes](https://github.com/blinkbitcoin/shared-workflows/blob/main/docs/security.md#where-the-verdict-goes)):
 
-| Verdict | Badge |
-| --- | --- |
-| `pass` | green `passing` |
-| `informational` | `<highest> findings`: yellow for low or medium, orange for high or critical |
-| `skipped` | grey `skipped` |
-| `fail` (findings block, a scanner crashed, or the Security run broke before its verdict) | red `failing` |
-| `disabled` (`SECURITY_ENABLED=false`, or `"enabled": false` in `security-settings.json`) | grey `disabled` |
-| nothing could block (`severity` is `none` or `failOn` is empty) | the message above plus `(advisory)` |
+| Verdict                                                                                  | Badge                                                                       |
+| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `pass`                                                                                   | green `passing`                                                             |
+| `informational`                                                                          | `<highest> findings`: yellow for low or medium, orange for high or critical |
+| `skipped`                                                                                | grey `skipped`                                                              |
+| `fail` (findings block, a scanner crashed, or the Security run broke before its verdict) | red `failing`                                                               |
+| `disabled` (`SECURITY_ENABLED=false`, or `"enabled": false` in `security-settings.json`) | grey `disabled`                                                             |
+| nothing could block (`severity` is `none` or `failOn` is empty)                          | the message above plus `(advisory)`                                         |
 
 - **A skipped Security keeps its published badge.** A docs-only change skips
   the `security` job, hands over no verdict, and `gen-badges` writes no
@@ -469,7 +469,7 @@ instead (see [where the verdict goes](https://github.com/blinkbitcoin/shared-wor
 - **A cancelled Security publishes nothing,** like a cancelled suite.
 
 **Coexistence with the web target.** `ci-web.yml` deploys the web export to GitHub
-Pages through `actions/deploy-pages`, which is an *artifact* deploy and does not
+Pages through `actions/deploy-pages`, which is an _artifact_ deploy and does not
 read any branch. The badges live on a `gh-pages` branch and are served from
 `raw.githubusercontent.com`, not from the Pages site, so the two do not collide
 — **as long as the repo's Pages source stays "GitHub Actions"**. Switching it to
@@ -525,7 +525,7 @@ reaches its scripts through `$WORKFLOWS_DIR`. Nothing in this repo references
 ignores it, in every place the consumer guide's
 [`.workflows/` ignore list](https://github.com/blinkbitcoin/shared-workflows/blob/main/docs/consumer-guide.md#workflows-ignore-list-for-consumers)
 names: `biome.json` (`!**/.workflows`, from the shared preset it extends),
-`eslint.config.mjs` (`.workflows/**`, from the shared preset),
+`oxlint.config.mts` (`.workflows/**`, from the shared preset),
 `tsconfig.json` (`exclude`), `knip.json` (every glob is rooted, so none reaches
 it), `typos.toml` (`extend-exclude`), `jest.config.ts`
 (`testPathIgnorePatterns`, `modulePathIgnorePatterns` and

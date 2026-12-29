@@ -17,13 +17,13 @@ trigger, concurrency group, permissions, secrets and inputs this app wants
 ([decision 0026](decisions/0026-cd-pipelines-from-shared-workflows.md); [ci.md](ci.md)
 maps each file to its job). The tiers:
 
-| Caller | Runs when | Reaches |
-| --- | --- | --- |
-| `cd-internal.yml` | every push to `main` that is not docs only | TestFlight internal, Play internal, the `vX.Y.Z-build.N` pre-release |
-| `cd-release.yml` | every push to `main` | keeps the release PR open and drafts its store notes; at a cut release, dispatches beta |
-| `cd-beta.yml` | dispatched at a cut release | TestFlight external group, Play open beta |
-| `cd-production.yml` | dispatched by hand, behind reviewers | App Store, Play, Huawei AppGallery, OTA production |
-| `cd-store-listing.yml` | dispatched by hand | the store listing, outside a release |
+| Caller                 | Runs when                                  | Reaches                                                                                 |
+| ---------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------- |
+| `cd-internal.yml`      | every push to `main` that is not docs only | TestFlight internal, Play internal, the `vX.Y.Z-build.N` pre-release                    |
+| `cd-release.yml`       | every push to `main`                       | keeps the release PR open and drafts its store notes; at a cut release, dispatches beta |
+| `cd-beta.yml`          | dispatched at a cut release                | TestFlight external group, Play open beta                                               |
+| `cd-production.yml`    | dispatched by hand, behind reviewers       | App Store, Play, Huawei AppGallery, OTA production                                      |
+| `cd-store-listing.yml` | dispatched by hand                         | the store listing, outside a release                                                    |
 
 Merge the release PR with a squash, and never edit a version by hand
 ([AGENTS.md](../AGENTS.md)).
@@ -86,14 +86,14 @@ carry no `.dev` suffix and match them.
 **Toggles**, each turning on one more tier (all unset is an unsigned build that
 needs no store account):
 
-| Variable | Turns on | Needs |
-| --- | --- | --- |
-| `IOS_SIGNING_ENABLED` | a signed `.ipa` | certificates through `fastlane match` |
-| `ANDROID_SIGNING_ENABLED` | an upload-key-signed `.aab` | the upload keystore |
-| `STORE_UPLOADS_ENABLED` | TestFlight and Play uploads (implies both signings) | full store accounts |
-| `HUAWEI_UPLOADS_ENABLED` | the AppGallery upload, on top of `STORE_UPLOADS_ENABLED` | the Huawei API client |
-| `STORE_METADATA_SYNC_ENABLED` | the store listing sync | the same store accounts |
-| `OTA_ENABLED` | over-the-air updates, see [ota.md](ota.md) | a signing key and an update server |
+| Variable                      | Turns on                                                 | Needs                                 |
+| ----------------------------- | -------------------------------------------------------- | ------------------------------------- |
+| `IOS_SIGNING_ENABLED`         | a signed `.ipa`                                          | certificates through `fastlane match` |
+| `ANDROID_SIGNING_ENABLED`     | an upload-key-signed `.aab`                              | the upload keystore                   |
+| `STORE_UPLOADS_ENABLED`       | TestFlight and Play uploads (implies both signings)      | full store accounts                   |
+| `HUAWEI_UPLOADS_ENABLED`      | the AppGallery upload, on top of `STORE_UPLOADS_ENABLED` | the Huawei API client                 |
+| `STORE_METADATA_SYNC_ENABLED` | the store listing sync                                   | the same store accounts               |
+| `OTA_ENABLED`                 | over-the-air updates, see [ota.md](ota.md)               | a signing key and an update server    |
 
 **Needed by a CI build**, read and validated by `src/config/env.ts`:
 `EXPO_PUBLIC_API_URL` (a URL) and `EXPO_PUBLIC_APP_NAME`. Also
@@ -125,12 +125,12 @@ add the secrets, turn on signing, rehearse with `DRY_RUN=1`, and only then set
 
 Settings, then Environments:
 
-| Environment | Protection | Purpose |
-| --- | --- | --- |
-| `internal` | none | Scopes the signing and store credentials used by `cd-internal` |
-| `beta` | none | Scopes the credentials used by `cd-beta` |
-| `production` | **Required reviewers**, "prevent self-review" on, deployments limited to the tag pattern `v*` | Gates every store job in `cd-production.yml` and a production OTA hotfix |
-| `github-pages` | GitHub creates it, allowing `main` only; **add a tag policy `v*`** | Used by the `ci-web.yml` deploy job, which runs at the release tag |
+| Environment    | Protection                                                                                    | Purpose                                                                  |
+| -------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `internal`     | none                                                                                          | Scopes the signing and store credentials used by `cd-internal`           |
+| `beta`         | none                                                                                          | Scopes the credentials used by `cd-beta`                                 |
+| `production`   | **Required reviewers**, "prevent self-review" on, deployments limited to the tag pattern `v*` | Gates every store job in `cd-production.yml` and a production OTA hotfix |
+| `github-pages` | GitHub creates it, allowing `main` only; **add a tag policy `v*`**                            | Used by the `ci-web.yml` deploy job, which runs at the release tag       |
 
 On a private repository, required reviewers need a Team plan or above.
 

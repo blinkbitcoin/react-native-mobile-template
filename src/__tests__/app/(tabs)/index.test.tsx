@@ -7,8 +7,7 @@ test('the index route is the home screen', () => {
 });
 
 test('the real route tree mounts the tab layout at the index route', async () => {
-  const router = renderRouter('src/app', { initialUrl: '/' });
-  await router;
+  const router = await renderRouter('src/app', { initialUrl: '/' });
 
   expect(router.getPathname()).toBe('/');
   expect(screen.getByTestId('home-screen')).toBeOnTheScreen();

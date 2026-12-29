@@ -7,12 +7,12 @@ wrong one is the usual source of pain.
 
 ## Which mechanism
 
-| You need to... | Use | Example here |
-| --- | --- | --- |
-| Change generated native project files: Info.plist keys, manifest entries, Gradle blocks, entitlements | A **config plugin** in `plugins/` | `with-build-stamp.ts`, `with-android-release-signing.ts`, `with-android-release-abis.ts`, `with-android-gradle-jvm-args.ts` |
-| Call platform code from JavaScript: a Swift or Kotlin API with no library, or one you want to wrap | A **local Expo module** in `modules/` | `hello-native` |
-| Change build settings only: iOS deployment target, `useFrameworks`, Android `compileSdkVersion`, NDK bits | **`expo-build-properties`** | Not installed. Add with `pnpm expo install expo-build-properties` and configure it in `app.config.ts` |
-| Use an existing native library | Install it, add its plugin to `app.config.ts` if it has one | The `expo-*` entries in `app.config.ts` |
+| You need to...                                                                                            | Use                                                         | Example here                                                                                                                |
+| --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Change generated native project files: Info.plist keys, manifest entries, Gradle blocks, entitlements     | A **config plugin** in `plugins/`                           | `with-build-stamp.ts`, `with-android-release-signing.ts`, `with-android-release-abis.ts`, `with-android-gradle-jvm-args.ts` |
+| Call platform code from JavaScript: a Swift or Kotlin API with no library, or one you want to wrap        | A **local Expo module** in `modules/`                       | `hello-native`                                                                                                              |
+| Change build settings only: iOS deployment target, `useFrameworks`, Android `compileSdkVersion`, NDK bits | **`expo-build-properties`**                                 | Not installed. Add with `pnpm expo install expo-build-properties` and configure it in `app.config.ts`                       |
+| Use an existing native library                                                                            | Install it, add its plugin to `app.config.ts` if it has one | The `expo-*` entries in `app.config.ts`                                                                                     |
 
 Two rules apply to all four:
 
@@ -25,17 +25,17 @@ Two rules apply to all four:
 A local Expo module that proves the whole path: JavaScript to Swift and Kotlin,
 plus a value the config plugin wrote into the native project.
 
-| File | Role |
-| --- | --- |
-| `expo-module.config.json` | Declares the platforms and the native class names |
-| `ios/HelloNativeModule.swift` | The Swift module: `Name("HelloNative")`, a `platformName` constant, a sync `hello` function, an async `getBuildStamp` |
-| `ios/HelloNative.podspec` | The pod that gets picked up by autolinking during prebuild |
-| `android/src/main/java/expo/modules/hellonative/HelloNativeModule.kt` | The Kotlin twin of the Swift module |
-| `src/HelloNativeModule.ts` | `requireNativeModule<HelloNativeModuleType>('HelloNative')` and nothing else |
-| `src/HelloNative.types.ts` | The shared TypeScript contract |
-| `src/__mocks__/HelloNativeModule.ts` | The Jest manual mock |
-| `index.ts` | The wrapper every caller imports |
-| `index.test.ts` | The wrapper's tests, beside it |
+| File                                                                  | Role                                                                                                                  |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `expo-module.config.json`                                             | Declares the platforms and the native class names                                                                     |
+| `ios/HelloNativeModule.swift`                                         | The Swift module: `Name("HelloNative")`, a `platformName` constant, a sync `hello` function, an async `getBuildStamp` |
+| `ios/HelloNative.podspec`                                             | The pod that gets picked up by autolinking during prebuild                                                            |
+| `android/src/main/java/expo/modules/hellonative/HelloNativeModule.kt` | The Kotlin twin of the Swift module                                                                                   |
+| `src/HelloNativeModule.ts`                                            | `requireNativeModule<HelloNativeModuleType>('HelloNative')` and nothing else                                          |
+| `src/HelloNative.types.ts`                                            | The shared TypeScript contract                                                                                        |
+| `src/__mocks__/HelloNativeModule.ts`                                  | The Jest manual mock                                                                                                  |
+| `index.ts`                                                            | The wrapper every caller imports                                                                                      |
+| `index.test.ts`                                                       | The wrapper's tests, beside it                                                                                        |
 
 The native side reads the build stamp the config plugin wrote:
 `Bundle.main.object(forInfoDictionaryKey: "AppBuildStamp")` on iOS,
@@ -86,11 +86,11 @@ The stamp itself is computed in `app.config.ts` as
 
 The other plugins are worth reading for their own patterns:
 
-| Plugin | Pattern |
-| --- | --- |
+| Plugin                            | Pattern                                                                                                                                                                                                                                                                                                                                        |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `with-android-release-signing.ts` | `withAppBuildGradle` plus `CodeGenerator.mergeContents` with a tag, which recognizes its own block and is idempotent.<br>It rewrites the release build type to use the release `signingConfig`,<br>and **throws** when the template it expects is not found.<br>A silent no-op there would ship a release build signed with the debug keystore |
-| `with-android-release-abis.ts` | `withGradleProperties`, setting `reactNativeArchitectures` to `armeabi-v7a,arm64-v8a`.<br>CI overrides it for x86 emulator builds with `-PreactNativeArchitectures=x86_64`, which wins over `gradle.properties` |
-| `with-android-gradle-jvm-args.ts` | `withGradleProperties`, replacing `org.gradle.jvmargs` with `-Xmx4096m -XX:MaxMetaspaceSize=1024m`.<br>The template's 512 MB Metaspace cap is what `lintVitalAnalyzeRelease` exhausts on a release build;<br>the daemon then hangs instead of failing |
+| `with-android-release-abis.ts`    | `withGradleProperties`, setting `reactNativeArchitectures` to `armeabi-v7a,arm64-v8a`.<br>CI overrides it for x86 emulator builds with `-PreactNativeArchitectures=x86_64`, which wins over `gradle.properties`                                                                                                                                |
+| `with-android-gradle-jvm-args.ts` | `withGradleProperties`, replacing `org.gradle.jvmargs` with `-Xmx4096m -XX:MaxMetaspaceSize=1024m`.<br>The template's 512 MB Metaspace cap is what `lintVitalAnalyzeRelease` exhausts on a release build;<br>the daemon then hangs instead of failing                                                                                          |
 
 Order matters: plugins run in the order listed in `app.config.ts`, and a later
 plugin sees what an earlier one wrote.
@@ -119,10 +119,10 @@ copies the repo (minus `node_modules`, `ios`, `android` and `.git`) into a temp
 directory twice and prebuilds both platforms with
 `expo prebuild --platform all --clean --no-install`:
 
-| Pass | Environment | Asserts |
-| --- | --- | --- |
+| Pass    | Environment                                                    | Asserts                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | default | `APP_VARIANT=production APP_VERSION=1.2.3 APP_BUILD_NUMBER=42` | `AppBuildStamp` and `ITSAppUsesNonExemptEncryption` in the Info.plist, `AppBuildStamp` meta-data in the manifest,<br>the release signing block and its debug-keystore warning, `signingConfig signingConfigs.release`,<br>arm-only `reactNativeArchitectures`, the injected version and versionCode, `UIAppFonts`, the splash colorset,<br>and that updates are **off** with no certificate anywhere |
-| OTA on | plus `OTA_ENABLED=true EXPO_UPDATES_URL=...` | `EXUpdatesEnabled` true, the update URL, and the embedded code-signing certificate and metadata on both platforms |
+| OTA on  | plus `OTA_ENABLED=true EXPO_UPDATES_URL=...`                   | `EXUpdatesEnabled` true, the update URL, and the embedded code-signing certificate and metadata on both platforms                                                                                                                                                                                                                                                                                    |
 
 Add an assertion to this script whenever you add a plugin. A plugin with no
 prebuild assertion is a plugin nobody will notice breaking.
@@ -132,12 +132,12 @@ prebuilds. Run it before pushing a native change.
 
 ## Testing native work
 
-| What | How |
-| --- | --- |
-| The TypeScript wrapper | `jest.mock('../src/HelloNativeModule')` for the happy path,<br>and `jest.doMock` with a throwing factory inside `jest.isolateModulesAsync` for the "native module absent" path |
-| A config plugin | Call the plugin, take the mod off `config.mods.ios.infoPlist` or `config.mods.android.manifest`,<br>invoke it with a stub `modResults`, assert the output and that a second run changes nothing |
-| The generated projects | `make check-prebuild` |
-| The user-visible result | A Maestro assertion on the ids the feature renders |
+| What                    | How                                                                                                                                                                                             |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The TypeScript wrapper  | `jest.mock('../src/HelloNativeModule')` for the happy path,<br>and `jest.doMock` with a throwing factory inside `jest.isolateModulesAsync` for the "native module absent" path                  |
+| A config plugin         | Call the plugin, take the mod off `config.mods.ios.infoPlist` or `config.mods.android.manifest`,<br>invoke it with a stub `modResults`, assert the output and that a second run changes nothing |
+| The generated projects  | `make check-prebuild`                                                                                                                                                                           |
+| The user-visible result | A Maestro assertion on the ids the feature renders                                                                                                                                              |
 
 `modules/*/index.ts` and `plugins/**` both sit in the 100% coverage zone
 (`jest.config.ts`). The Swift and Kotlin sources are not covered by Jest; the
@@ -152,19 +152,19 @@ current API against the package's own documentation before wiring it: the
 notes below are about which package to reach for, not about its call
 signatures.
 
-| Capability | Package | Notes |
-| --- | --- | --- |
-| Biometric unlock | `expo-local-authentication` | Needs an iOS Face ID usage description, set through the package's config plugin props |
-| Camera, QR and barcode scanning | `expo-camera` | Camera and microphone usage descriptions through the plugin. Ask for permission at the point of use, not on launch |
-| Push notifications | `expo-notifications` | Android delivery goes through Firebase.<br>Adding the Firebase SDKs on iOS is what forces static frameworks,<br>which is an `expo-build-properties` setting and affects every other pod |
-| Share sheet | React Native's own `Share` API | No extra dependency |
-| Clipboard | `expo-clipboard` | |
-| Haptics | `expo-haptics` | |
-| Permissions | The owning module's own request API | There is no central permissions module.<br>Usage strings belong in the module's plugin props in `app.config.ts`, so prebuild writes them |
-| In-app browser | `expo-web-browser` | Prefer it over an external browser for OAuth flows |
-| Embedded web content | `react-native-webview` | Not an Expo package, but autolinked. Treat any page it loads as untrusted |
-| File system and picking | `expo-file-system`, `expo-document-picker`, `expo-sharing` | |
-| Screenshot and recording guard | `expo-screen-capture` | Android can block capture outright; iOS can only detect it after the fact |
+| Capability                      | Package                                                    | Notes                                                                                                                                                                                   |
+| ------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Biometric unlock                | `expo-local-authentication`                                | Needs an iOS Face ID usage description, set through the package's config plugin props                                                                                                   |
+| Camera, QR and barcode scanning | `expo-camera`                                              | Camera and microphone usage descriptions through the plugin. Ask for permission at the point of use, not on launch                                                                      |
+| Push notifications              | `expo-notifications`                                       | Android delivery goes through Firebase.<br>Adding the Firebase SDKs on iOS is what forces static frameworks,<br>which is an `expo-build-properties` setting and affects every other pod |
+| Share sheet                     | React Native's own `Share` API                             | No extra dependency                                                                                                                                                                     |
+| Clipboard                       | `expo-clipboard`                                           |                                                                                                                                                                                         |
+| Haptics                         | `expo-haptics`                                             |                                                                                                                                                                                         |
+| Permissions                     | The owning module's own request API                        | There is no central permissions module.<br>Usage strings belong in the module's plugin props in `app.config.ts`, so prebuild writes them                                                |
+| In-app browser                  | `expo-web-browser`                                         | Prefer it over an external browser for OAuth flows                                                                                                                                      |
+| Embedded web content            | `react-native-webview`                                     | Not an Expo package, but autolinked. Treat any page it loads as untrusted                                                                                                               |
+| File system and picking         | `expo-file-system`, `expo-document-picker`, `expo-sharing` |                                                                                                                                                                                         |
+| Screenshot and recording guard  | `expo-screen-capture`                                      | Android can block capture outright; iOS can only detect it after the fact                                                                                                               |
 
 Already shipped, so do not add a second implementation: secure storage and
 key/value storage (`src/lib/`), deep links (`src/lib/native-intent.ts`),

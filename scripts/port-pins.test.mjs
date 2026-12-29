@@ -55,14 +55,16 @@ test('.mise.toml exports the base and never a derived port', () => {
 // sees the actual numbers. It is on the guard's ALLOWED list for exactly that
 // reason, so pin it here instead - strictly stronger than the grep, which only
 // ever asked "is there a literal", not "is it the right literal".
+// Biome pads every Markdown table column to its widest cell, so a cell may be
+// followed by more than one space.
 test("docs/local-dev.md's port table matches the table", () => {
   const doc = read('docs/local-dev.md');
   const ports = resolvePorts({});
-  assert.match(doc, new RegExp(`\\| \`${BASE_VAR}\` \\| \`${BASE_DEFAULT}\` \\|`));
+  assert.match(doc, new RegExp(`\\| \`${BASE_VAR}\` +\\| \`${BASE_DEFAULT}\` +\\|`));
   for (const [key, { offset, env: name }] of Object.entries(SERVICES)) {
     assert.match(
       doc,
-      new RegExp(`\\| \`${name}\` \\| \`${ports[key]}\` \\| \\+${offset} \\|`),
+      new RegExp(`\\| \`${name}\` +\\| \`${ports[key]}\` +\\| \\+${offset} +\\|`),
       `docs/local-dev.md must document ${name} as ${ports[key]} (base+${offset})`,
     );
   }

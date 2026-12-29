@@ -1,3 +1,4 @@
+import Constants from 'expo-constants';
 import * as Updates from 'expo-updates';
 import { useEffect, useState } from 'react';
 import { logger } from '@/lib/logger';
@@ -27,9 +28,16 @@ export const updates = {
       return false;
     }
   },
-  /** Dev/QA only: point the running binary at another release channel. */
+  /**
+   * Dev/QA only: point the running binary at another release channel. An
+   * override replaces every header the binary was built with, so it carries
+   * them on (`expo-app-id` among them) and changes only the channel.
+   */
   async switchChannel(channel: Channel) {
-    Updates.setUpdateRequestHeadersOverride({ 'expo-channel-name': channel });
+    Updates.setUpdateRequestHeadersOverride({
+      ...Constants.expoConfig?.updates?.requestHeaders,
+      'expo-channel-name': channel,
+    });
     const check = await Updates.checkForUpdateAsync().catch((e: unknown) => {
       logger.warn('update check failed', { e: String(e) });
       return { isAvailable: false };
