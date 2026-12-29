@@ -3,3 +3,10 @@
 # with no reason is not mergeable (docs/quality.md, "Suppressing something,
 # correctly"). These mirror auditConfig.ignoreGhsas in pnpm-workspace.yaml.
 
+[[IgnoredVulns]]
+id = "GHSA-9qhm-wq3j-j774"
+reason = "node-forge@1.4.6 through @expo/cli: the host name check of forge.http, which @expo/cli and @expo/code-signing-certificates never call. The fix, 1.5.0, is a minor published 2026-12-27 and waits 7 days; take it on or after 2027-01-03."
+
+[[IgnoredVulns]]
+id = "GHSA-wp8c-jm64-5g84"
+reason = "parse5@7.3.0 through jest-expo > jest-environment-jsdom > jsdom@26, which takes parse5 7 only. Only jest-expo's web preset loads jsdom, and neither Jest project here uses it. Look again when jest-environment-jsdom takes a newer jsdom."

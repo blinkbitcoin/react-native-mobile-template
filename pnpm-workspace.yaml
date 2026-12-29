@@ -103,7 +103,20 @@ auditConfig:
   # shorten. Keep each run of comment lines under 32 - pnpm's YAML parser
   # rejects more ("too many consecutive comments"), and that is a parse error.
   #
-  ignoreGhsas: []
+  ignoreGhsas:
+    # node-forge@1.4.6, high, through `expo` > `@expo/cli` and its
+    # `@expo/code-signing-certificates`. The host name check of `forge.http`,
+    # which neither calls: they use only pki, md, random and util, on a
+    # developer machine or CI runner. The fix, 1.5.0, is a minor published
+    # 2026-12-27 and waits 7 days; on or after 2027-01-03 run
+    # `pnpm update --depth 100 node-forge` and delete this entry.
+    - GHSA-9qhm-wq3j-j774
+    # parse5@7.3.0, high, through `jest-expo` > `jest-environment-jsdom` >
+    # `jsdom@26`, which takes parse5 7 only; 8 is fixed. Two lone surrogates in
+    # HTML make the parser throw. Unreachable: only jest-expo's web preset loads
+    # jsdom, and neither Jest project here uses it. Look again when
+    # `jest-environment-jsdom` takes a newer jsdom.
+    - GHSA-wp8c-jm64-5g84
 
 # babel.config.js names `babel-preset-expo`, and @babel/core resolves a preset
 # from the config file's own directory -- which pnpm's strict node_modules does
