@@ -10,5 +10,6 @@ source 'https://rubygems.org'
 gem 'cocoapods', '~> 1.16'
 gem 'fastlane', '~> 2.238'
 
-plugins_path = File.join(File.dirname(__FILE__), 'fastlane', 'Pluginfile')
-eval_gemfile(plugins_path) if File.exist?(plugins_path)
+# A plain path, not fastlane's own two-line snippet: Dependabot reads this file
+# without running it and stops at a variable.
+eval_gemfile 'fastlane/Pluginfile'
